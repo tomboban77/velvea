@@ -29,6 +29,10 @@ import { thankYouGiftsHospitalStaff } from "./thank-you-gifts-hospital-staff";
 import { specialBirthdayGift } from "./special-birthday-gift";
 import { anniversarySurprise } from "./anniversary-surprise";
 import { sameDayDeliveryGta } from "./same-day-delivery-gta";
+import { holidaySeasonGifts } from "./holiday-season-gifts";
+import { sendBirthdayGiftFromAbroad } from "./send-birthday-gift-from-abroad";
+import { specialOccasionGifts } from "./special-occasion-gifts";
+import { spaGiftHampers } from "./spa-gift-hampers";
 
 /**
  * Guides cross-link to each other, so adding one means checking the others
@@ -66,6 +70,10 @@ export const GUIDES: GuideSeed[] = [
   specialBirthdayGift,
   anniversarySurprise,
   sameDayDeliveryGta,
+  holidaySeasonGifts,
+  sendBirthdayGiftFromAbroad,
+  specialOccasionGifts,
+  spaGiftHampers,
 ];
 
 /**

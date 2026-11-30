@@ -165,6 +165,11 @@ const REVIEWS: Row[] = [
   // Emma Lecour left stars only on Google (28 Oct 2026). The owner added that
   // she also bought this hatbox; her earlier rating on the Lavender bouquet stays.
   { product: "Sweet & Savoury Snack Hatbox", author: "Emma Lecour", rating: 5, date: "2026-10-28", body: "" },
+
+  // Sixth list, supplied 29 Nov 2026 from the Google profile. The owner said
+  // which basket each goes on; Ricci's text calls hers a custom hamper.
+  { product: "Love You Always Gift Hamper", author: "Ricci Tria", rating: 5, date: "2026-11-29", body: "Really happy with the custom hamper from Velvea ❤️. Loved the selection of chocolates and cookies, and it was so beautifully put together that it almost felt a shame to unwrap it. Would definitely order again! 🥹❤️" },
+  { product: "Cozy New Beginnings Housewarming Basket", author: "Keshav Yadav", rating: 5, date: "2026-11-27", body: "Bought Cozy New Beginnings Housewarming Basket for my friend new house and they have absolutely loved it and my gifts kind of stand out amongst all of gifts they received which makes me really happy 😊 . Highly recommend for any kind of gifts 🎁" },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */

@@ -25,14 +25,14 @@ export type GoogleReview = {
 };
 
 /** The figures Google shows at the top of the profile. */
-export const GOOGLE_RATING = { average: 5.0, count: 23 };
+export const GOOGLE_RATING = { average: 5.0, count: 27 };
 
 /**
  * The carousel shows these in this order, so the list is the running order:
  * the owner picks which reviews lead. The first seven are from 29 Oct 2026;
- * the next five were added 8 Nov 2026, five more on 14 Nov 2026 and the last
- * six on 22 Nov 2026, each time to the end of the list. Names Google shows in
- * capitals or lowercase (PRACHI PAL, ADARSH REDDY, angela binny) are written in
+ * the next five were added 8 Nov 2026, five more on 14 Nov 2026, six on
+ * 22 Nov 2026 and the last five on 29 Nov 2026, each time to the end of the list. Names Google shows in
+ * capitals or lowercase (PRACHI PAL, ADARSH REDDY, angela binny, keshav yadav) are written in
  * normal case so the cards match.
  */
 export const GOOGLE_REVIEWS: GoogleReview[] = [
@@ -128,12 +128,6 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     text: "Had a custom hamper made by Velvea, and it turned out better than expected! Beautifully arranged, exactly how I wanted it, and great customer service throughout. Really happy with the experience!",
   },
   {
-    author: "Brix",
-    date: "2026-11-13",
-    rating: 5,
-    text: "We got a small batch of corporate gifts from Velvea, and everything turned out great. The packaging was neat, the gifts looked lovely, and the whole process was smooth. Really happy with the service!",
-  },
-  {
     author: "GrowMint",
     date: "2026-11-13",
     rating: 5,
@@ -179,5 +173,36 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     date: "2026-11-19",
     rating: 5,
     text: "Absolutely loved the gift hamper! ❤️ Everything was beautifully arranged with so much attention to detail. From the packaging to the presentation, every little element was thoughtfully put together. You can truly see the effort, creativity, and passion behind the work. It made the gift feel even more special. Highly recommend for anyone looking to make their loved ones feel extra special! 💝",
+  },
+  {
+    author: "Alaa Al",
+    date: "2026-11-23",
+    rating: 5,
+    text: "The owners are so kind and wonderful and very helpful. Would always recommend them to anyone for gift baskets and items for sure!",
+  },
+  {
+    author: "Sneha Johny",
+    date: "2026-11-23",
+    rating: 5,
+    text: "Such a cute Christmas hamper! Loved the little Santa and the selection of goodies. Velvea did a lovely job. Customer service was great. Will definitely order again",
+  },
+  {
+    author: "Akshat Shah",
+    date: "2026-11-24",
+    rating: 5,
+    text: "Loved how neatly everything was put together. Such a lovely birthday gift from Velvea!",
+  },
+  {
+    author: "Keshav Yadav",
+    date: "2026-11-27",
+    rating: 5,
+    product: "Cozy New Beginnings Housewarming Basket",
+    text: "Bought Cozy New Beginnings Housewarming Basket for my friend new house and they have absolutely loved it and my gifts kind of stand out amongst all of gifts they received which makes me really happy 😊 . Highly recommend for any kind of gifts 🎁",
+  },
+  {
+    author: "Ricci Tria",
+    date: "2026-11-29",
+    rating: 5,
+    text: "Really happy with the custom hamper from Velvea ❤️. Loved the selection of chocolates and cookies, and it was so beautifully put together that it almost felt a shame to unwrap it. Would definitely order again! 🥹❤️",
   },
 ];
