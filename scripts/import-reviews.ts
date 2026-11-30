@@ -170,6 +170,12 @@ const REVIEWS: Row[] = [
   // which basket each goes on; Ricci's text calls hers a custom hamper.
   { product: "Love You Always Gift Hamper", author: "Ricci Tria", rating: 5, date: "2026-11-29", body: "Really happy with the custom hamper from Velvea ❤️. Loved the selection of chocolates and cookies, and it was so beautifully put together that it almost felt a shame to unwrap it. Would definitely order again! 🥹❤️" },
   { product: "Cozy New Beginnings Housewarming Basket", author: "Keshav Yadav", rating: 5, date: "2026-11-27", body: "Bought Cozy New Beginnings Housewarming Basket for my friend new house and they have absolutely loved it and my gifts kind of stand out amongst all of gifts they received which makes me really happy 😊 . Highly recommend for any kind of gifts 🎁" },
+
+  // Seventh list, supplied 29 Nov 2026. The brand was typed "Velvéa"; stored in
+  // the current spelling. Rosmy's text was drafted for her and went in only
+  // after the owner confirmed she approved it (her row was stars only first).
+  { product: "Christmas Red & Gold Gourmet Gift Box", author: "Cyril Zazharia", rating: 5, date: "2026-11-26", body: "Bought this gift box for Christmas. Loved the festive packaging and the beautiful presentation. Highly recommend Velvea!" },
+  { product: "Christmas Red & Gold Gourmet Gift Box", author: "Rosmy Joseph", rating: 5, date: "2026-11-27", body: "Such a lovely Christmas gift box! Beautifully packed and thoughtfully put together. Really happy with it!" },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */

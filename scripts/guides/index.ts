@@ -33,6 +33,7 @@ import { holidaySeasonGifts } from "./holiday-season-gifts";
 import { sendBirthdayGiftFromAbroad } from "./send-birthday-gift-from-abroad";
 import { specialOccasionGifts } from "./special-occasion-gifts";
 import { spaGiftHampers } from "./spa-gift-hampers";
+import { corporateClientsStory } from "./corporate-clients-story";
 
 /**
  * Guides cross-link to each other, so adding one means checking the others
@@ -74,6 +75,7 @@ export const GUIDES: GuideSeed[] = [
   sendBirthdayGiftFromAbroad,
   specialOccasionGifts,
   spaGiftHampers,
+  corporateClientsStory,
 ];
 
 /**
@@ -84,6 +86,7 @@ export const GUIDES: GuideSeed[] = [
 export const LIVE_ONLY_GUIDE_SLUGS = [
   "birthday-gifts-for-someone-who-doesnt-want-anything",
   "what-to-send-when-a-friend-has-a-baby",
+  "inara-candles-corporate-gifts",
 ];
 
 export type { GuideSeed };
