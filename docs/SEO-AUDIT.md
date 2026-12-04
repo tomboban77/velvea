@@ -120,6 +120,31 @@ search engine and an assistant both read as one entity covering both.
 Business Profile search terms; the monthly five-question assistant check, now including
 "christmas hampers mississauga", "wedding hampers brampton" and "gift hampers etobicoke".
 
+## Status, 3 Dec 2026: re-audit
+
+Fresh crawl of production (354 sitemap URLs, 62 products, 46 guides). One velvea.ca page now
+shows in web search; still no third-party mention of the brand.
+
+**Done in code (needs deploy; `tsc` and 351 tests pass):**
+- `llms.txt` courier lines lead with the zone name. It printed "Ontario" five times at five
+  prices once the rural tiers existed. The summary sentence now builds its province list from the
+  zones (it had never picked up Quebec).
+- `/reviews` title and description name the brand, the product and the cities (EN + FR).
+
+**Done live:** all 354 sitemap URLs submitted through IndexNow (accepted, 200).
+
+**Found, still open:**
+- Product JSON-LD: no `shippingDetails` on any of 62 products, 37 without a rating, one image each.
+- Every storefront page is served `no-store` (TTFB 0.3 to 1.0 s), the homepage included although
+  it sets `revalidate = 3600`.
+- No named author or founder: guides are authored by the organisation, `/about` is 232 words.
+- No Merchant Center account or product feed.
+- Christmas H1 reads "Christmas gift baskets"; the target phrase is "Christmas hampers" (collection
+  name in admin).
+- Competitors ranking for the target searches that the October audit did not name: Epic Baskets,
+  Nutcracker Sweet, MyBaskets, The Gift Marche, Gift Baskets 4 Mississauga, Making Dream. BBB's
+  gift-basket directory and Yelp's Mississauga top 10 appear in most of those results: list there.
+
 ---
 
 ## 1. Summary

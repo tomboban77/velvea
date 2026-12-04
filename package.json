@@ -17,6 +17,7 @@
     "db:reset": "prisma migrate reset",
     "audit:alcohol": "tsx scripts/audit-alcohol.ts",
     "seed:guides": "tsx scripts/seed-guides.ts",
+    "indexnow:submit": "tsx scripts/indexnow-submit.ts",
     "diwali:collection": "tsx scripts/diwali-collection.ts",
     "occasions:collections": "tsx scripts/occasion-collections.ts",
     "check:stripe": "tsx --env-file=.env scripts/check-stripe.ts",

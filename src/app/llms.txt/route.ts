@@ -76,14 +76,30 @@ export async function GET() {
     return `- [${c.name.en}](${url(`/delivery/${c.slug}`)}): ${note}`;
   }).join("\n");
   const provinceName = (code: string) => (PROVINCE_NAMES as Record<string, { en: string }>)[code as ProvinceCode]?.en;
-  const courierLines = zones
-    .filter((z) => z.kind === "SHIPPING" && z.provinces.length > 0)
-    .map((z) => `- ${z.provinces.map(provinceName).filter(Boolean).join(", ")}: tracked courier, ${z.minLeadDays} to ${z.maxLeadDays} business days, ${money(z.baseFeeCents)} for the first basket`)
+  // Each line leads with the zone's own name ("Rural Ontario", "Northern
+  // Ontario"). Naming only the province printed "Ontario" five times at five
+  // prices, which reads as a contradiction to an assistant; the zone name is
+  // what tells a city rate from a rural one.
+  const courierZones = zones.filter((z) => z.kind === "SHIPPING" && z.provinces.length > 0);
+  const courierLines = courierZones
+    .map((z) => {
+      const name = tc(z.name, "en");
+      const provinces = z.provinces.map(provinceName).filter(Boolean).join(", ");
+      const label = name && name !== provinces ? `${name} (${provinces})` : provinces;
+      return `- ${label}: tracked courier, ${z.minLeadDays} to ${z.maxLeadDays} business days, ${money(z.baseFeeCents)} for the first basket`;
+    })
     .join("\n");
+  // The provinces named in the summary come from the same zones, so opening or
+  // closing one (Quebec opened 15 Nov 2026 and this sentence never caught up)
+  // cannot leave the summary disagreeing with the list below it.
+  const courierProvinces = [...new Set(courierZones.flatMap((z) => z.provinces.map(provinceName).filter((n): n is string => Boolean(n))))];
+  const courierSentence = courierProvinces.length
+    ? `Baskets that travel well are shipped by tracked courier across ${joinNames(courierProvinces, "en")}.`
+    : "Baskets that travel well are shipped by tracked courier across Canada.";
 
   const body = `# Velvea
 
-> Velvea is a gift-basket and gift-hamper studio in Mississauga, Ontario, Canada. Every basket is composed by hand after the order is placed. ${sameDayLine} Baskets that travel well are shipped by tracked courier to the rest of Ontario, the Atlantic provinces, the Prairies and British Columbia. The business is online-only (no walk-in shop); free pickup from the Mississauga studio is by appointment. No alcohol is sold: every basket is alcohol-free. The site is bilingual: English at ${origin}/ and French at ${origin}/fr.
+> Velvea is a gift-basket and gift-hamper studio in Mississauga, Ontario, Canada. Every basket is composed by hand after the order is placed. ${sameDayLine} ${courierSentence} The business is online-only (no walk-in shop); free pickup from the Mississauga studio is by appointment. No alcohol is sold: every basket is alcohol-free. The site is bilingual: English at ${origin}/ and French at ${origin}/fr.
 
 ## Key pages
 
