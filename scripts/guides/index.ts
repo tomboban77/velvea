@@ -34,6 +34,12 @@ import { sendBirthdayGiftFromAbroad } from "./send-birthday-gift-from-abroad";
 import { specialOccasionGifts } from "./special-occasion-gifts";
 import { spaGiftHampers } from "./spa-gift-hampers";
 import { corporateClientsStory } from "./corporate-clients-story";
+import { sendGiftFromAustralia } from "./send-gift-from-australia";
+import { sendGiftFromIndia } from "./send-gift-from-india";
+import { sendGiftFromChina } from "./send-gift-from-china";
+import { sendGiftFromJapan } from "./send-gift-from-japan";
+import { sendGiftFromSouthKorea } from "./send-gift-from-south-korea";
+import { sendGiftFromPhilippines } from "./send-gift-from-philippines";
 
 /**
  * Guides cross-link to each other, so adding one means checking the others
@@ -76,6 +82,12 @@ export const GUIDES: GuideSeed[] = [
   specialOccasionGifts,
   spaGiftHampers,
   corporateClientsStory,
+  sendGiftFromAustralia,
+  sendGiftFromIndia,
+  sendGiftFromChina,
+  sendGiftFromJapan,
+  sendGiftFromSouthKorea,
+  sendGiftFromPhilippines,
 ];
 
 /**

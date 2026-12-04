@@ -55,6 +55,8 @@ export const sendBirthdayGiftFromAbroad: GuideSeed = {
 
 <p>Velvea is a gift studio in Mississauga, Ontario. Our drivers deliver across Mississauga, Toronto and the Greater Toronto Area, and a tracked courier carries baskets to the rest of Ontario and most of Canada. You order on the site from wherever you are, in Canadian dollars, with your own card.</p>
 
+<p>If you are ordering from one of these countries, there is a separate guide for each with the time difference, card advice and the dates that differ: <a href="/guides/send-a-gift-to-canada-from-australia">Australia</a>, <a href="/guides/send-a-gift-to-canada-from-india">India</a>, <a href="/guides/send-a-gift-to-canada-from-china">China and Hong Kong</a>, <a href="/guides/send-a-gift-to-canada-from-japan">Japan</a>, <a href="/guides/send-a-gift-to-canada-from-south-korea">South Korea</a> and <a href="/guides/send-a-gift-to-canada-from-the-philippines">the Philippines</a>.</p>
+
 <h2>Their birthday runs on their clock</h2>
 
 <p>The mistake people make from abroad is counting in their own time. If you are in Mumbai, your daughter's birthday begins in Toronto when your morning is nearly over, and it is still her birthday when you wake up the next day. That works in your favour. For addresses in the GTA, an order placed before noon Toronto time can be delivered the same day, and noon in Toronto is later than you would guess:</p>
@@ -147,6 +149,8 @@ export const sendBirthdayGiftFromAbroad: GuideSeed = {
 <p>Vous pouvez poster un colis de chez vous, et pour un objet fait main, c'est ce qu'il faut faire. Pour tout ce qui s'achète, c'est la voie lente et coûteuse. Un colis venu de l'étranger doit passer la douane canadienne, où un cadeau de plus de 60 $ CA peut entraîner des droits et des taxes, et c'est la personne qui le reçoit qui doit payer. Un cadeau commandé dans une boutique canadienne et livré à une adresse canadienne ne croise aucune frontière. Il arrive en quelques jours, sans rien à payer à la porte.</p>
 
 <p>Velvea est un atelier de cadeaux situé à Mississauga, en Ontario. Nos livreurs desservent Mississauga, Toronto et le Grand Toronto, et un messager avec suivi apporte les paniers dans le reste de l'Ontario et la plus grande partie du Canada. Vous commandez sur le site d'où que vous soyez, en dollars canadiens, avec votre propre carte.</p>
+
+<p>Si vous commandez depuis l'un de ces pays, un guide distinct donne pour chacun le décalage horaire, des conseils pour le paiement par carte et les dates qui diffèrent : <a href="/fr/guides/send-a-gift-to-canada-from-australia">l'Australie</a>, <a href="/fr/guides/send-a-gift-to-canada-from-india">l'Inde</a>, <a href="/fr/guides/send-a-gift-to-canada-from-china">la Chine et Hong Kong</a>, <a href="/fr/guides/send-a-gift-to-canada-from-japan">le Japon</a>, <a href="/fr/guides/send-a-gift-to-canada-from-south-korea">la Corée du Sud</a> et <a href="/fr/guides/send-a-gift-to-canada-from-the-philippines">les Philippines</a>.</p>
 
 <h2>Son anniversaire suit son horloge, pas la vôtre</h2>
 

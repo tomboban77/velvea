@@ -68,6 +68,8 @@ export const sendGiftToCanada: GuideSeed = {
 
 <p>This is what we do. Velvea is a gift studio in Mississauga, Ontario. Our own drivers deliver across Mississauga, Toronto and the Greater Toronto Area, and a tracked courier takes baskets to the rest of Ontario, Quebec, the Atlantic provinces, the Prairies and British Columbia. We do not deliver to the Northwest Territories or Nunavut, and Yukon is quoted individually. The <a href="/shipping">delivery page</a> lists every area, with costs and times.</p>
 
+<p>If you are ordering from one of these countries, there is a separate guide for each with the time difference, card advice and the dates that differ: <a href="/guides/send-a-gift-to-canada-from-australia">Australia</a>, <a href="/guides/send-a-gift-to-canada-from-india">India</a>, <a href="/guides/send-a-gift-to-canada-from-china">China and Hong Kong</a>, <a href="/guides/send-a-gift-to-canada-from-japan">Japan</a>, <a href="/guides/send-a-gift-to-canada-from-south-korea">South Korea</a> and <a href="/guides/send-a-gift-to-canada-from-the-philippines">the Philippines</a>.</p>
+
 <h2>Paying from another country</h2>
 
 <p>Prices on the site are in Canadian dollars. You pay with your own card, the charge is made in Canadian dollars, and your bank converts it at its rate that day. Some banks add a foreign transaction fee, often two or three percent, and that is the only extra to expect. We add nothing for an overseas card.</p>
@@ -166,6 +168,8 @@ export const sendGiftToCanada: GuideSeed = {
 <p>Un cadeau acheté d'une entreprise canadienne et livré à une adresse canadienne ne traverse aucune frontière. Il n'y a ni déclaration à remplir ni droits, et personne n'a rien à payer à l'arrivée. Il faut aussi compter des jours, pas des semaines, ce qui compte si décembre est déjà commencé.</p>
 
 <p>C'est ce que nous faisons. Velvea est un atelier de cadeaux situé à Mississauga, en Ontario. Nos propres livreurs desservent Mississauga, Toronto et la région du Grand Toronto, et un messager offrant le suivi apporte les paniers dans le reste de l'Ontario, au Québec, dans les provinces de l'Atlantique, dans les Prairies et en Colombie-Britannique. Nous ne livrons pas dans les Territoires du Nord-Ouest ni au Nunavut, et le Yukon fait l'objet d'un prix sur demande. La <a href="/fr/shipping">page de livraison</a> présente chaque secteur, avec les tarifs et les délais.</p>
+
+<p>Si vous commandez depuis l'un de ces pays, un guide distinct donne pour chacun le décalage horaire, des conseils pour le paiement par carte et les dates qui diffèrent : <a href="/fr/guides/send-a-gift-to-canada-from-australia">l'Australie</a>, <a href="/fr/guides/send-a-gift-to-canada-from-india">l'Inde</a>, <a href="/fr/guides/send-a-gift-to-canada-from-china">la Chine et Hong Kong</a>, <a href="/fr/guides/send-a-gift-to-canada-from-japan">le Japon</a>, <a href="/fr/guides/send-a-gift-to-canada-from-south-korea">la Corée du Sud</a> et <a href="/fr/guides/send-a-gift-to-canada-from-the-philippines">les Philippines</a>.</p>
 
 <h2>Payer depuis un autre pays</h2>
 
