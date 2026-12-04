@@ -47,3 +47,7 @@ next-env.d.ts
 /import/images/
 /import/_done/
 /import/products.json
+
+# Review import script: holds the record of customer reviews collected off-site.
+# Kept on the owner's machine only, so it has no backup in git.
+/scripts/import-reviews.ts

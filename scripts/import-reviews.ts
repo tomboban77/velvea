@@ -176,6 +176,11 @@ const REVIEWS: Row[] = [
   // after the owner confirmed she approved it (her row was stars only first).
   { product: "Christmas Red & Gold Gourmet Gift Box", author: "Cyril Zazharia", rating: 5, date: "2026-11-26", body: "Bought this gift box for Christmas. Loved the festive packaging and the beautiful presentation. Highly recommend Velvea!" },
   { product: "Christmas Red & Gold Gourmet Gift Box", author: "Rosmy Joseph", rating: 5, date: "2026-11-27", body: "Such a lovely Christmas gift box! Beautifully packed and thoughtfully put together. Really happy with it!" },
+
+  // Eighth list, supplied 3 Dec 2026; the owner gave the review dates afterwards.
+  { product: "Serenity & Comfort Luxury Spa Hamper", author: "Jeff Hope", rating: 5, date: "2026-11-30", body: "The hamper looks beautiful and great. Thanks" },
+  { product: "Serenity & Comfort Luxury Spa Hamper", author: "Darren Sammy", rating: 5, date: "2026-11-30", body: "The organic items are really nicely mixed up and my client loved it. Definately recommend" },
+  { product: "Royal Indulgence Gourmet Gift Box", author: "Subin Varghese", rating: 5, date: "2026-12-01", body: "Bought this as a chritsmas present for my friend and she loved it. Thanks Velvea" },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */
