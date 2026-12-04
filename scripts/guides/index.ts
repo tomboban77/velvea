@@ -40,6 +40,8 @@ import { sendGiftFromChina } from "./send-gift-from-china";
 import { sendGiftFromJapan } from "./send-gift-from-japan";
 import { sendGiftFromSouthKorea } from "./send-gift-from-south-korea";
 import { sendGiftFromPhilippines } from "./send-gift-from-philippines";
+import { christmasCardMessages } from "./christmas-card-messages";
+import { newYearGiftsAndWishes } from "./new-year-gifts-and-wishes";
 
 /**
  * Guides cross-link to each other, so adding one means checking the others
@@ -88,6 +90,8 @@ export const GUIDES: GuideSeed[] = [
   sendGiftFromJapan,
   sendGiftFromSouthKorea,
   sendGiftFromPhilippines,
+  christmasCardMessages,
+  newYearGiftsAndWishes,
 ];
 
 /**
