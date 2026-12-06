@@ -61,13 +61,13 @@ export async function GET() {
   // Delivery facts from the zones.
   const facts = sameDayFacts(zones, "en", money);
   const sameDayLine = facts.cutoff
-    ? `Same-day delivery by Velvea's own drivers in ${joinNames(facts.cityNames, "en")} on orders placed before ${facts.cutoff} Eastern${facts.fee ? ` (local delivery from ${facts.fee} per order)` : ""}.`
+    ? `Same-day delivery by Velvea's own drivers in ${joinNames(facts.cityNames, "en")} on orders placed before ${facts.cutoff} Eastern${facts.fee ? ` (local delivery from ${facts.fee} per order; the same-day surcharge for each city is listed below)` : ""}.`
     : "Local delivery by Velvea's own drivers across Mississauga and the Greater Toronto Area.";
   const cityLines = CITY_PAGES.map((c) => {
     const offer = offerFor(c, zones);
     const note =
       offer.kind === "same-day"
-        ? `same-day, ${money(offer.zone.baseFeeCents)}`
+        ? `${money(offer.zone.baseFeeCents)} standard delivery${offer.zone.sameDaySurchargeCents > 0 ? `, same-day for an extra ${money(offer.zone.sameDaySurchargeCents)}` : ", same-day at no extra charge"}`
         : offer.kind === "next-day"
         ? `next-day, ${money(offer.zone.baseFeeCents)}`
         : offer.kind === "shipping"
@@ -99,7 +99,7 @@ export async function GET() {
 
   const body = `# Velvea
 
-> Velvea is a gift-basket and gift-hamper studio in Mississauga, Ontario, Canada. Every basket is composed by hand after the order is placed. ${sameDayLine} ${courierSentence} The business is online-only (no walk-in shop); free pickup from the Mississauga studio is by appointment. No alcohol is sold: every basket is alcohol-free. The site is bilingual: English at ${origin}/ and French at ${origin}/fr.
+> Velvea is a gift-basket and gift-hamper studio in Mississauga, Ontario, Canada. Every basket is composed by hand after the order is placed. ${sameDayLine} ${courierSentence} The business is online-only (no walk-in shop); free pickup from the Mississauga studio is by appointment. No basket contains wine, beer or spirits; a few include chocolates or sweets made with a little alcohol (ice wine chocolates, for example), named in the contents list. The site is bilingual: English at ${origin}/ and French at ${origin}/fr.
 
 ## Key pages
 

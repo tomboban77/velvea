@@ -24,7 +24,8 @@ const EN = {
 
   localH: "Local delivery",
   localLead: "We drive these ourselves:",
-  localSameDay: (cutoff: string) => `, same-day on orders placed before ${cutoff} ET`,
+  localSameDay: (cutoff: string, surcharge?: string) =>
+    `, same-day on orders placed before ${cutoff} ET${surcharge ? ` for an extra ${surcharge}` : ""}`,
   localNextDay: ", next available day",
   localNote:
     "The same-day cutoff for each area is listed above and shown again at checkout alongside the price. Same-day orders arrive between 7 and 11 pm on weekdays; on Saturdays and Sundays we deliver through the day, and the time depends on that day's orders. We take a limited number of deliveries each day, so once a day is full, checkout offers the next open one. Bouquets and some flower baskets need extra preparation time, shown on their product page, so they are not available same-day. Orders of 3 or more baskets also need 2 days, and an online order holds up to 10 baskets. For anything larger, request a corporate quote and we'll arrange it.",
@@ -41,7 +42,7 @@ const EN = {
 
   handH: "Hand-packed to order",
   handA:
-    "Every basket is assembled after you order and finished by hand, so it arrives exactly as it appeared online. Orders placed after ",
+    "Every basket is assembled after you order and finished by hand in the style shown online. If an item is unavailable, we replace it with one of equal or greater value. Orders placed after ",
   handB: " ET begin their preparation the following day.",
 
   finalH: "All sales are final",
@@ -67,7 +68,8 @@ const FR: typeof EN = {
 
   localH: "Livraison locale",
   localLead: "Nous les livrons nous-mêmes :",
-  localSameDay: (cutoff: string) => `, le jour même pour les commandes passées avant ${cutoff} (HE)`,
+  localSameDay: (cutoff: string, surcharge?: string) =>
+    `, le jour même pour les commandes passées avant ${cutoff} (HE)${surcharge ? `, avec un supplément de ${surcharge}` : ""}`,
   localNextDay: ", le prochain jour disponible",
   localNote:
     "L'heure limite du jour même pour chaque secteur est indiquée ci-dessus et de nouveau à la caisse, à côté du prix. Les commandes du jour même arrivent entre 19 h et 23 h en semaine; le samedi et le dimanche, nous livrons tout au long de la journée et l'heure dépend des commandes du jour. Nous acceptons un nombre limité de livraisons par jour : lorsqu'une journée est complète, la caisse propose la suivante. Les bouquets et certains paniers fleuris demandent plus de temps de préparation, indiqué sur leur page de produit, et ne sont donc pas offerts le jour même. Les commandes de 3 paniers ou plus demandent aussi 2 jours, et une commande en ligne peut contenir jusqu'à 10 paniers. Pour une commande plus importante, demandez un devis d'entreprise et nous l'organiserons.",
@@ -84,7 +86,7 @@ const FR: typeof EN = {
 
   handH: "Emballé à la main, sur commande",
   handA:
-    "Chaque panier est assemblé après votre commande et fini à la main, de sorte qu'il arrive exactement tel qu'il apparaissait en ligne. Les commandes passées après ",
+    "Chaque panier est assemblé après votre commande et fini à la main dans le style présenté en ligne. Si un article n'est pas disponible, nous le remplaçons par un autre de valeur égale ou supérieure. Les commandes passées après ",
   handB: " (HE) commencent leur préparation le jour suivant.",
 
   finalH: "Toutes les ventes sont finales",
@@ -156,7 +158,11 @@ export default async function ShippingPage({ params }: { params: Promise<{ local
             {local.map((z) => (
               <li key={z.id}>
                 <strong>{t(z.name, locale)}</strong>: {money(z.baseFeeCents)}
-                {z.sameDayCutoff ? c.localSameDay(z.sameDayCutoff) : c.localNextDay}
+                {/* The surcharge is what checkout adds for same-day (pricing.ts); naming
+                    only the base fee here made the city pages look like they disagreed. */}
+                {z.sameDayCutoff
+                  ? c.localSameDay(z.sameDayCutoff, z.sameDaySurchargeCents > 0 ? money(z.sameDaySurchargeCents) : undefined)
+                  : c.localNextDay}
               </li>
             ))}
           </ul>

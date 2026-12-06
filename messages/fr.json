@@ -154,6 +154,7 @@
     "tabUnder": "Moins de {amount}",
     "tabFeatured": "En vedette",
     "seeAll": "Voir tout : {label}",
+    "seeAllBaskets": "Voir tous les paniers",
     "lede2": "Chaque panier est composé après votre commande, fini à la main et livré avec votre message sur une carte."
   },
   "build": {
@@ -292,7 +293,7 @@
       },
       {
         "q": "Vos paniers contiennent-ils de l'alcool ?",
-        "a": "Non. Tous les paniers Velvea sont sans alcool, un choix simple pour des équipes variées et pour des clients dont vous ne connaissez pas les habitudes."
+        "a": "Aucun panier ne contient de vin, de bière ni de spiritueux, un choix simple pour des équipes variées et pour des clients dont vous ne connaissez pas les habitudes. Quelques-uns comprennent des chocolats ou des confiseries préparés avec un peu d'alcool, comme les chocolats au vin de glace; la liste de contenu les nomme, et nous pouvons les retirer sur demande."
       }
     ],
     "ctaTitle": "Vous préférez qu'on s'en occupe ?",
@@ -303,8 +304,8 @@
     "eyebrow": "Notre histoire",
     "title": "Un petit atelier à Mississauga, fondé sur une conviction",
     "body1": "Le bon cadeau ne dépend jamais du prix. Il dépend du moment, et de quelqu'un qui prend le temps de trouver le ton juste.",
-    "body2": "Velvea a été fondée en 2026 pour faire exactement cela : composer des paniers à la main, uniquement avec des produits que nous offririons nous-mêmes, et les livrer pour qu'ils arrivent exactement comme en ligne.",
-    "sign": "Fondatrice, Velvea",
+    "body2": "Soumya Thomas a fondé Velvea en 2026 pour faire exactement cela : composer des paniers à la main, uniquement avec des produits que nous offririons nous-mêmes, et les livrer dans le style présenté en ligne.",
+    "sign": "Soumya Thomas, fondatrice et propriétaire",
     "cta": "Lire notre histoire",
     "badge": "Entreprise détenue par une femme · Mississauga, Ontario"
   },
@@ -364,7 +365,7 @@
       },
       {
         "q": "Les paniers sont-ils préfabriqués ou préparés à la commande ?",
-        "a": "Chaque panier est assemblé après votre commande, fini à la main et arrangé pour arriver exactement comme en ligne."
+        "a": "Chaque panier est assemblé après votre commande et fini à la main dans le style présenté en ligne. Si un article n'est pas disponible, nous le remplaçons par un autre de valeur égale ou supérieure qui respecte l'allure du panier."
       },
       {
         "q": "Puis-je composer mon propre panier ?",
@@ -393,7 +394,7 @@
       },
       {
         "q": "Vos paniers-cadeaux contiennent-ils de l'alcool ?",
-        "a": "Non. Chaque panier Velvea est sans alcool : il peut donc aller à n'importe quel collègue, client, famille ou foyer sans hésitation. La page de chaque panier indique exactement ce qu'il contient."
+        "a": "Aucun panier ne contient de vin, de bière ni de spiritueux. Quelques-uns comprennent des chocolats ou des confiseries préparés avec un peu d'alcool, comme les chocolats au vin de glace, et la liste de contenu les nomme. La page de chaque panier indique exactement ce qu'il contient."
       }
     ]
   },
@@ -455,7 +456,7 @@
     "emptyTitle": "Votre sac est vide",
     "emptyLede": "Découvrez des paniers composés à la main pour chaque occasion.",
     "premiumCard": "Carte de vœux premium",
-    "footerNote": "Livraison et taxes calculées à la caisse. Carte-message incluse · aucun prix sur le bordereau.",
+    "footerNote": "Livraison calculée à la caisse. Carte-message incluse · aucun prix sur le bordereau.",
     "orderLimit": "Les commandes en ligne sont limitées à {max} paniers. Pour une commande plus importante, <quote>demandez un devis</quote> et nous l'organiserons.",
     "largeOrder": "Les commandes de {min} paniers ou plus demandent {days} jours de préparation et ne peuvent donc pas partir le jour même.",
     "deliveryNote": "La livraison est calculée au paiement selon le code postal. Le ramassage à notre atelier de Mississauga est toujours gratuit.",
@@ -642,7 +643,7 @@
     "partnersTitle": "Marques partenaires : vendez vos produits dans nos paniers-cadeaux",
     "partnersDescription": "Artisans et marques canadiennes : faites entrer votre chocolat, thé, café, soins ou bougies dans les paniers-cadeaux Velvea, livrés à Mississauga, à Toronto et partout au Canada.",
     "aboutTitle": "Notre histoire",
-    "aboutDescription": "Velvea est une petite boutique de cadeaux en ligne et un atelier à Mississauga, en Ontario, qui compose chaque panier-cadeau et coffret à la main avec des produits que nous offririons nous-mêmes.",
+    "aboutDescription": "Velvea est une petite boutique de cadeaux en ligne et un atelier à Mississauga, en Ontario, fondé par Soumya Thomas, qui compose chaque panier-cadeau et coffret à la main avec des produits que nous offririons nous-mêmes.",
     "guidesTitle": "Guides cadeaux et conseils",
     "guidesDescription": "Des conseils sur les cadeaux d'entreprise, les paniers de sympathie, les idées saisonnières et le ton juste pour chaque destinataire.",
     "guideFallbackTitle": "Guide cadeau",
@@ -719,7 +720,7 @@
     "glanceNextDay": "Velvea livre des paniers-cadeaux à toute adresse de {city} pour {fee}, par notre propre équipe, le prochain jour disponible.",
     "glanceShipping": "Velvea expédie des paniers-cadeaux à {city} par transporteur avec suivi pour {fee}, livrés en {min} à {max} jours ouvrables.",
     "occasionHampersH": "Des paniers pour chaque occasion à {city}",
-    "occasionHampersLede": "Les mêmes paniers, choisis pour le moment. Chacun est emballé à la main à Mississauga après votre commande, et aucun ne contient d'alcool.",
+    "occasionHampersLede": "Les mêmes paniers, choisis pour le moment. Chacun est emballé à la main à Mississauga après votre commande.",
     "occChristmas": "Paniers de Noël",
     "occChristmasSub": "Paniers gourmet, chocolat et café pour la famille, les voisins, les clients et les équipes, livrés à {city} tout le mois de décembre.",
     "occBirthday": "Paniers d'anniversaire",

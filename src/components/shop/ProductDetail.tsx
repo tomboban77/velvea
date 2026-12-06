@@ -282,7 +282,7 @@ export function ProductDetail({
                   <span className="badge badge-soft">{t("youSave", { amount: money(savingsCents) })}</span>
                 </>
               )}
-              <span className="text-xs text-muted">{fr ? "CAD · taxes calculées à la caisse" : "CAD · taxes calculated at checkout"}</span>
+              <span className="text-xs text-muted">{fr ? "CAD · livraison calculée à la caisse" : "CAD · delivery calculated at checkout"}</span>
             </div>
 
             {/* variants */}

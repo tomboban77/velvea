@@ -366,6 +366,7 @@ export async function getReviewStats(): Promise<{ count: number; avg: number }> 
 export async function getPublishedArticles(opts?: {
   category?: string;
   limit?: number;
+  skip?: number;
 }) {
   try {
     return await prisma.article.findMany({
@@ -375,9 +376,21 @@ export async function getPublishedArticles(opts?: {
       },
       orderBy: { publishedAt: "desc" },
       take: opts?.limit ?? 12,
+      skip: opts?.skip ?? 0,
     });
   } catch {
     return [];
+  }
+}
+
+/** How many guides the hub has to page through. 0 when the DB is unreachable. */
+export async function countPublishedArticles(category?: string): Promise<number> {
+  try {
+    return await prisma.article.count({
+      where: { status: "PUBLISHED", ...(category ? { category: category as never } : {}) },
+    });
+  } catch {
+    return 0;
   }
 }
 

@@ -15,8 +15,12 @@ Resend (email) · Cloudinary (images) · Upstash Redis (rate limiting, REST) · 
   there (`sk_live_`). Local `.env` uses test keys. `npm run check:stripe` prints only key prefixes.
 - Tests must never touch the DB or Stripe: mock `@/lib/prisma` and `@/lib/stripe`
   (`tests/helpers/setup.ts` also points `DATABASE_URL` at an unroutable address as a backstop).
-- **No alcohol products**: the business holds no AGCO licence. Run `npm run audit:alcohol` after
-  any catalogue change (`scripts/audit-alcohol.ts`; `-- --fix` takes flagged items off sale).
+- **No alcoholic drinks in any product**: no bottles of wine, beer or spirits (owner's rule,
+  confirmed 5 Dec 2026). The one exception is confectionery made with alcohol (ice wine chocolates,
+  liqueur chocolates, wine gums). Run `npm run audit:alcohol` after any catalogue change
+  (`scripts/audit-alcohol.ts`; `-- --fix` takes flagged items off sale; add cleared sweets to its
+  `CLEARED` list). Site copy says "no wine, beer or spirits", not "alcohol-free", because of the
+  confectionery.
 - Gift cards are built but **paused** behind `GIFT_CARDS_ENABLED = false` in `src/lib/features.ts`
   (no issuance/redemption exists yet). Don't re-enable without implementing both.
 - The **custom basket builder is paused** behind `CUSTOM_BUILDER_ENABLED = false` (same file): every

@@ -3,17 +3,33 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getPublishedArticles } from "@/lib/queries";
+import { notFound } from "next/navigation";
+import { Pagination } from "@/components/shop/Pagination";
+import { countPublishedArticles, getPublishedArticles } from "@/lib/queries";
 import { t as tc } from "@/lib/i18n-content";
 import { cn } from "@/lib/utils";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, parsePage, totalPages } from "@/lib/seo";
+
+/**
+ * The hub used to take the newest 24 and stop, with no way to page: once there
+ * were more guides than that, the older ones had no link from here at all.
+ */
+const GUIDES_PER_PAGE = 24;
 
 export const dynamic = "force-dynamic";
-export async function generateMetadata({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ category?: string }> }) {
-  const [{ locale }, { category }] = await Promise.all([params, searchParams]);
+export async function generateMetadata({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ category?: string; page?: string }> }) {
+  const [{ locale }, { category, page: rawPage }] = await Promise.all([params, searchParams]);
   const t = await getTranslations({ locale, namespace: "meta" });
-  // A category filter is an uncurated subset of the same list: crawlable, not indexed.
-  return pageMetadata({ locale, path: "/guides", title: t("guidesTitle"), description: t("guidesDescription"), index: !category });
+  const page = parsePage(rawPage) ?? 1;
+  // Page 2 is its own page with its own canonical, same policy as the product
+  // listings. A category filter is an uncurated subset: crawlable, not indexed.
+  return pageMetadata({
+    locale,
+    path: `/guides${page > 1 ? `?page=${page}` : ""}`,
+    title: t("guidesTitle"),
+    description: t("guidesDescription"),
+    index: !category,
+  });
 }
 
 export default async function GuidesPage({
@@ -21,14 +37,18 @@ export default async function GuidesPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; page?: string }>;
 }) {
   const { locale } = await params;
-  const { category } = await searchParams;
+  const { category, page: rawPage } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("guides");
   const tp = await getTranslations("pdp");
-  const articles = await getPublishedArticles({ category, limit: 24 });
+  const page = parsePage(rawPage);
+  const total = await countPublishedArticles(category);
+  const pages = totalPages(total, GUIDES_PER_PAGE);
+  if (page === null || (page > 1 && page > pages)) notFound();
+  const articles = await getPublishedArticles({ category, limit: GUIDES_PER_PAGE, skip: (page - 1) * GUIDES_PER_PAGE });
   const cats = ["CORPORATE", "SYMPATHY", "OCCASIONS", "RECIPIENTS", "SEASONAL", "ETIQUETTE"];
 
   return (
@@ -70,6 +90,7 @@ export default async function GuidesPage({
             ))}
           </div>
         )}
+        <Pagination page={page} totalPages={pages} basePath="/guides" params={{ category }} />
       </div>
     </div>
   );

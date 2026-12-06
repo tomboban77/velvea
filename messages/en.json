@@ -154,6 +154,7 @@
     "tabUnder": "Under {amount}",
     "tabFeatured": "Featured",
     "seeAll": "See all {label}",
+    "seeAllBaskets": "See all baskets",
     "lede2": "Every basket is composed after you order, finished by hand and delivered with your message on a card."
   },
   "build": {
@@ -292,7 +293,7 @@
       },
       {
         "q": "Do your baskets contain alcohol?",
-        "a": "No. Every Velvea basket is alcohol-free, which makes it an easy choice for mixed teams and for clients whose habits you don't know."
+        "a": "No basket contains wine, beer or spirits, which makes them an easy choice for mixed teams and for clients whose habits you don't know. A few include chocolates or sweets made with a little alcohol, such as ice wine chocolates, and the contents list names them, so we can leave those out on request."
       }
     ],
     "ctaTitle": "Rather have us put it together?",
@@ -303,8 +304,8 @@
     "eyebrow": "Our story",
     "title": "A small atelier in Mississauga, founded on one belief",
     "body1": "The right gift never depends on price. It depends on the moment, and on someone taking the time to get the tone right.",
-    "body2": "Velvea was founded in 2026 to do exactly that: compose baskets by hand, only ever with products we would give ourselves, and deliver them so they arrive exactly as they looked online.",
-    "sign": "Founder, Velvea",
+    "body2": "Soumya Thomas founded Velvea in 2026 to do exactly that: compose baskets by hand, only ever with products we would give ourselves, and deliver them looking the way they did online.",
+    "sign": "Soumya Thomas, Founder and Owner",
     "cta": "Read our story",
     "badge": "Woman-owned · Mississauga, Ontario"
   },
@@ -364,7 +365,7 @@
       },
       {
         "q": "Are baskets pre-made or packed to order?",
-        "a": "Every basket is assembled after you order, finished by hand and arranged to arrive exactly as it appeared online."
+        "a": "Every basket is assembled after you order and finished by hand in the style shown online. If an item is unavailable, we replace it with one of equal or greater value that keeps the look of the basket."
       },
       {
         "q": "Can I build my own basket?",
@@ -393,7 +394,7 @@
       },
       {
         "q": "Do your gift hampers contain alcohol?",
-        "a": "No. Every Velvea hamper is alcohol-free, so it can go to any colleague, client, family or household without a second thought. Each basket's page lists exactly what is inside."
+        "a": "No hamper contains wine, beer or spirits. A few include chocolates or sweets made with a little alcohol, such as ice wine chocolates, and the contents list names them. Each basket's page lists exactly what is inside."
       }
     ]
   },
@@ -455,7 +456,7 @@
     "emptyTitle": "Your bag is empty",
     "emptyLede": "Discover beautifully hand-packed baskets for every occasion.",
     "premiumCard": "Premium greeting card",
-    "footerNote": "Shipping & taxes calculated at checkout. Message card included · no prices on the slip.",
+    "footerNote": "Delivery calculated at checkout. Message card included · no prices on the slip.",
     "orderLimit": "Online orders are limited to {max} baskets. For a larger order, <quote>request a quote</quote> and we'll arrange it.",
     "largeOrder": "Orders of {min} or more baskets need {days} days to prepare, so they can't go out same-day.",
     "deliveryNote": "Delivery is calculated at checkout from the postal code. Pickup from our Mississauga studio is always free.",
@@ -642,7 +643,7 @@
     "partnersTitle": "Brand partners: sell your products in our gift baskets",
     "partnersDescription": "Canadian makers and brands: get your chocolate, tea, coffee, skincare or candles into hand-packed Velvea gift baskets delivered across Mississauga, Toronto and Canada.",
     "aboutTitle": "Our story",
-    "aboutDescription": "Velvea is a small online gift shop and atelier in Mississauga, Ontario, composing every gift basket and hamper by hand with products we would give ourselves.",
+    "aboutDescription": "Velvea is a small online gift shop and atelier in Mississauga, Ontario, founded by Soumya Thomas, composing every gift basket and hamper by hand with products we would give ourselves.",
     "guidesTitle": "Gift guides and gifting advice",
     "guidesDescription": "Advice on corporate gifting, sympathy baskets, seasonal ideas and finding the right tone for every recipient.",
     "guideFallbackTitle": "Gift guide",
@@ -719,7 +720,7 @@
     "glanceNextDay": "Velvea delivers gift baskets and hampers to any {city} address for {fee}, by our own team, on the next available day.",
     "glanceShipping": "Velvea ships gift baskets and hampers to {city} by tracked courier for {fee}, arriving in {min} to {max} business days.",
     "occasionHampersH": "Hampers for every occasion in {city}",
-    "occasionHampersLede": "The same baskets, chosen for the moment. Every one is packed by hand in Mississauga after you order, and none contain alcohol.",
+    "occasionHampersLede": "The same baskets, chosen for the moment. Every one is packed by hand in Mississauga after you order.",
     "occChristmas": "Christmas hampers",
     "occChristmasSub": "Gourmet, chocolate and coffee hampers for family, neighbours, clients and teams, delivered in {city} through December.",
     "occBirthday": "Birthday hampers",

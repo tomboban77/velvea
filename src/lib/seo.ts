@@ -318,6 +318,9 @@ export function organizationJsonLd(opts: {
     alternateName: "Velvea",
     url: `${origin}/`,
     logo: `${origin}/brand/velvea-logo.png`,
+    // Named on /about too (messages "atelier"). Keep the two in step.
+    founder: { "@type": "Person", name: "Soumya Thomas" },
+    foundingDate: "2026",
     // The brand entity. The studio's map listing (pickup by appointment) is
     // described separately by localBusinessJsonLd on the homepage and /contact.
     areaServed: { "@type": "Country", name: "Canada" },

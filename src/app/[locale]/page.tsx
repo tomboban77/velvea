@@ -70,7 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const view = (rows: typeof all) => rows.slice(0, home.collectionLimit).map((p) => toProductView(p, locale));
   const money = (c: number) => formatMoney(c, locale === "fr" ? "fr-CA" : "en-CA").replace(/[.,]00/, "");
   const candidates: (CollectionTab & { count: number })[] = [
-    { key: "all", label: t("tabAll"), href: "/baskets", seeAll: t("seeAll", { label: t("tabAll").toLowerCase() }), products: view(all), count: all.length },
+    { key: "all", label: t("tabAll"), href: "/baskets", seeAll: t("seeAllBaskets"), products: view(all), count: all.length },
     {
       key: "best",
       label: t("tabBest"),

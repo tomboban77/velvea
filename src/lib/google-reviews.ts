@@ -127,12 +127,9 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     text: "Had a custom hamper made by Velvea, and it turned out better than expected! Beautifully arranged, exactly how I wanted it, and great customer service throughout. Really happy with the experience!",
   },
-  {
-    author: "GrowMint",
-    date: "2026-11-13",
-    rating: 5,
-    text: "Really happy with team Velvea. The hamper was beautifully put together, the service was friendly, and everything went smoothly. Would definitely recommend!",
-  },
+  // The GrowMint review (13 Nov 2026) is left out on purpose: the owner is
+  // connected to that business, so it is not shown as a customer review.
+  // GOOGLE_RATING.count still counts it while it stays on the Google profile.
   {
     author: "Nancy Ortiz",
     date: "2026-11-14",

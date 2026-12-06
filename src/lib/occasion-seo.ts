@@ -93,8 +93,8 @@ export const OCCASION_SEO: OccasionSeo[] = [
       fr: "Paniers de Noël et paniers-cadeaux, le jour même à Mississauga et dans le Grand Toronto",
     },
     description: {
-      en: "Christmas hampers and gift baskets packed by hand in Mississauga. Same-day delivery across Mississauga, Brampton, Toronto, Etobicoke, Oakville and Milton; tracked shipping across Canada. Alcohol-free.",
-      fr: "Paniers de Noël et paniers-cadeaux emballés à la main à Mississauga. Livraison le jour même à Mississauga, Brampton, Toronto, Etobicoke, Oakville et Milton; expédition suivie partout au Canada. Sans alcool.",
+      en: "Christmas hampers and gift baskets packed by hand in Mississauga. Same-day delivery across Mississauga, Brampton, Toronto, Etobicoke, Oakville and Milton; tracked shipping across Canada.",
+      fr: "Paniers de Noël et paniers-cadeaux emballés à la main à Mississauga. Livraison le jour même à Mississauga, Brampton, Toronto, Etobicoke, Oakville et Milton; expédition suivie partout au Canada.",
     },
     heading: {
       en: "Christmas hampers, delivered across Mississauga and the GTA",
@@ -102,11 +102,11 @@ export const OCCASION_SEO: OccasionSeo[] = [
     },
     intro: {
       en: [
-        "A Christmas hamper is the one gift that works for everyone on the list: the family you are visiting, the neighbour who took in your parcels, the client who stuck with you, the team that got you through December. Ours are packed by hand in Mississauga after you order, with chocolate, coffee, savoury snacks, sweets and self-care products from brands people already know, in a box or basket that looks right under a tree. None of them contain alcohol, so a hamper can go to any colleague, client or household without a second thought.",
+        "A Christmas hamper is the one gift that works for everyone on the list: the family you are visiting, the neighbour who took in your parcels, the client who stuck with you, the team that got you through December. Ours are packed by hand in Mississauga after you order, with chocolate, coffee, savoury snacks, sweets and self-care products from brands people already know, in a box or basket that looks right under a tree. Each basket's page lists exactly what is inside, so you can choose with a colleague, a client or a whole household in mind.",
         "Local orders go out with our own drivers: order before {cutoff} and a Christmas hamper is delivered the same day in {cities}, or pick a December date at checkout. Baskets that travel well ship by tracked courier to the rest of Ontario, the Prairies, British Columbia and Atlantic Canada, so a hamper can reach family across the country. The dates still open are shown at checkout; December fills up, and an early order gets the day you want.",
       ],
       fr: [
-        "Le panier de Noël est le cadeau qui convient à tout le monde sur la liste : la famille chez qui vous passez les fêtes, le voisin qui a gardé vos colis, le client fidèle, l'équipe qui vous a fait traverser décembre. Les nôtres sont emballés à la main à Mississauga après votre commande, avec du chocolat, du café, des collations salées, des sucreries et des produits de soin de marques que les gens connaissent déjà, dans une boîte ou un panier qui a sa place sous le sapin. Aucun ne contient d'alcool : un panier peut donc aller à n'importe quel collègue, client ou foyer sans hésitation.",
+        "Le panier de Noël est le cadeau qui convient à tout le monde sur la liste : la famille chez qui vous passez les fêtes, le voisin qui a gardé vos colis, le client fidèle, l'équipe qui vous a fait traverser décembre. Les nôtres sont emballés à la main à Mississauga après votre commande, avec du chocolat, du café, des collations salées, des sucreries et des produits de soin de marques que les gens connaissent déjà, dans une boîte ou un panier qui a sa place sous le sapin. La page de chaque panier indique exactement ce qu'il contient, pour choisir en pensant à un collègue, à un client ou à tout un foyer.",
         "Les commandes locales partent avec nos propres livreurs : commandez avant {cutoff} et un panier de Noël est livré le jour même à {cities}, ou choisissez une date de décembre à la caisse. Les paniers qui voyagent bien sont expédiés par transporteur avec suivi dans le reste de l'Ontario, les Prairies, la Colombie-Britannique et les provinces de l'Atlantique, pour rejoindre la famille partout au pays. Les dates encore ouvertes s'affichent à la caisse; décembre se remplit vite, et une commande hâtive obtient le jour voulu.",
       ],
     },
@@ -129,8 +129,8 @@ export const OCCASION_SEO: OccasionSeo[] = [
       {
         q: { en: "Do your Christmas hampers contain alcohol?", fr: "Vos paniers de Noël contiennent-ils de l'alcool ?" },
         a: {
-          en: "No. Every Velvea hamper is alcohol-free, and each basket's page lists exactly what is inside, so you can check for nuts, dairy or gelatine before you send it.",
-          fr: "Non. Chaque panier Velvea est sans alcool, et la page de chaque panier indique exactement ce qu'il contient, pour vérifier la présence de noix, de produits laitiers ou de gélatine avant de l'envoyer.",
+          en: "No hamper contains wine, beer or spirits. A few include ice wine chocolates or similar sweets, named in the contents, and each basket's page lists exactly what is inside, so you can also check for nuts, dairy or gelatine before you send it.",
+          fr: "Aucun panier ne contient de vin, de bière ni de spiritueux. Quelques-uns comprennent des chocolats au vin de glace ou des confiseries semblables, nommés dans le contenu, et la page de chaque panier précise exactement ce qu'il contient, pour vérifier aussi la présence de noix, de produits laitiers ou de gélatine avant de l'envoyer.",
         },
       },
       {
@@ -149,17 +149,17 @@ export const OCCASION_SEO: OccasionSeo[] = [
       fr: "Paniers-cadeaux du temps des fêtes, livrés à Mississauga et dans le Grand Toronto",
     },
     description: {
-      en: "Holiday gift hampers and baskets for family, friends, clients and teams, packed by hand in Mississauga. Same-day delivery in the GTA, tracked shipping across Canada. Alcohol-free.",
-      fr: "Paniers-cadeaux du temps des fêtes pour la famille, les amis, les clients et les équipes, emballés à la main à Mississauga. Livraison le jour même dans le Grand Toronto, expédition suivie partout au Canada. Sans alcool.",
+      en: "Holiday gift hampers and baskets for family, friends, clients and teams, packed by hand in Mississauga. Same-day delivery in the GTA, tracked shipping across Canada.",
+      fr: "Paniers-cadeaux du temps des fêtes pour la famille, les amis, les clients et les équipes, emballés à la main à Mississauga. Livraison le jour même dans le Grand Toronto, expédition suivie partout au Canada.",
     },
     heading: { en: "Holiday hampers for the whole season", fr: "Des paniers pour toute la saison des fêtes" },
     intro: {
       en: [
-        "The holiday season runs from Diwali and Thanksgiving through Christmas, Hanukkah and New Year, and this collection holds every basket that suits it: gourmet and chocolate hampers to share, coffee and tea boxes for a quiet morning, spa baskets for someone who needs a rest after hosting. Everything is alcohol-free, which keeps the choice simple for mixed teams and families.",
+        "The holiday season runs from Diwali and Thanksgiving through Christmas, Hanukkah and New Year, and this collection holds every basket that suits it: gourmet and chocolate hampers to share, coffee and tea boxes for a quiet morning, spa baskets for someone who needs a rest after hosting. Each basket's page lists exactly what is inside, which keeps the choice simple for mixed teams and families.",
         "We pack each basket after you order and deliver locally with our own drivers, same day in {cities} when you order before {cutoff}. Courier shipping reaches the rest of Canada in a few business days. For an office or a client list, the corporate page explains volume pricing, branded cards and delivery to many addresses.",
       ],
       fr: [
-        "La saison des fêtes va de Diwali et de l'Action de grâce jusqu'à Noël, Hanoukka et le Nouvel An, et cette collection réunit tous les paniers qui lui conviennent : paniers gourmet et chocolat à partager, coffrets café et thé pour un matin tranquille, paniers spa pour la personne qui a besoin de souffler après avoir reçu. Tout est sans alcool, ce qui simplifie le choix pour les équipes et les familles.",
+        "La saison des fêtes va de Diwali et de l'Action de grâce jusqu'à Noël, Hanoukka et le Nouvel An, et cette collection réunit tous les paniers qui lui conviennent : paniers gourmet et chocolat à partager, coffrets café et thé pour un matin tranquille, paniers spa pour la personne qui a besoin de souffler après avoir reçu. La page de chaque panier indique exactement ce qu'il contient, ce qui simplifie le choix pour les équipes et les familles.",
         "Nous emballons chaque panier après votre commande et livrons localement avec nos propres livreurs, le jour même à {cities} si vous commandez avant {cutoff}. L'expédition par transporteur rejoint le reste du Canada en quelques jours ouvrables. Pour un bureau ou une liste de clients, la page entreprise explique les prix de volume, les cartes à votre image et la livraison à plusieurs adresses.",
       ],
     },
@@ -287,18 +287,18 @@ export const OCCASION_SEO: OccasionSeo[] = [
       fr: "Paniers-cadeaux de mariage, livrés à Mississauga, Brampton et dans le Grand Toronto",
     },
     description: {
-      en: "Wedding gift hampers and baskets for the couple, the hosts and the wedding party, packed by hand in Mississauga and delivered across the GTA. Alcohol-free, shipped across Canada.",
-      fr: "Paniers-cadeaux de mariage pour les mariés, les hôtes et le cortège, emballés à la main à Mississauga et livrés dans le Grand Toronto. Sans alcool, expédiés partout au Canada.",
+      en: "Wedding gift hampers and baskets for the couple, the hosts and the wedding party, packed by hand in Mississauga and delivered across the GTA. Shipped across Canada.",
+      fr: "Paniers-cadeaux de mariage pour les mariés, les hôtes et le cortège, emballés à la main à Mississauga et livrés dans le Grand Toronto. Expédiés partout au Canada.",
     },
     heading: { en: "Wedding hampers for the couple, the families and the party", fr: "Paniers de mariage pour les mariés, les familles et le cortège" },
     intro: {
       en: [
         "Wedding hampers are sent for more reasons than the wedding itself: a gift for the couple when you cannot attend, a thank-you to the parents who hosted, welcome baskets for out-of-town guests at the hotel, an engagement or roka gift, a basket for the mehndi or the sangeet, something for the bridal party on the morning of. This collection holds baskets that suit all of those: gourmet trays to share, chocolate and roses, spa baskets for the bride, grooming boxes for the groom.",
-        "Everything is alcohol-free, which makes a hamper an easy gift at a mixed or dry wedding, and each basket's page lists exactly what is inside. We deliver by hand in {cities}, same day before {cutoff}, including to hotels and banquet halls, and ship across Canada for the couple who have already moved away.",
+        "No hamper contains wine, beer or spirits, which makes one an easy gift at a mixed or dry wedding, and each basket's page lists exactly what is inside. We deliver by hand in {cities}, same day before {cutoff}, including to hotels and banquet halls, and ship across Canada for the couple who have already moved away.",
       ],
       fr: [
         "On envoie un panier de mariage pour bien plus que le mariage lui-même : un cadeau aux mariés quand on ne peut pas être là, un merci aux parents qui ont reçu, des paniers de bienvenue pour les invités de l'extérieur à l'hôtel, un cadeau de fiançailles ou de roka, un panier pour le mehndi ou le sangeet, une attention pour le cortège le matin même. Cette collection réunit des paniers pour chacune de ces occasions : plateaux gourmet à partager, chocolat et roses, paniers spa pour la mariée, coffrets de toilette pour le marié.",
-        "Tout est sans alcool, ce qui fait du panier un cadeau facile pour un mariage mixte ou sans alcool, et la page de chaque panier indique exactement ce qu'il contient. Nous livrons en main propre à {cities}, le jour même avant {cutoff}, y compris dans les hôtels et les salles de réception, et nous expédions partout au Canada pour le couple déjà parti vivre ailleurs.",
+        "Aucun panier ne contient de vin, de bière ni de spiritueux, ce qui en fait un cadeau facile pour un mariage mixte ou sans alcool, et la page de chaque panier indique exactement ce qu'il contient. Nous livrons en main propre à {cities}, le jour même avant {cutoff}, y compris dans les hôtels et les salles de réception, et nous expédions partout au Canada pour le couple déjà parti vivre ailleurs.",
       ],
     },
     faq: [
@@ -340,11 +340,11 @@ export const OCCASION_SEO: OccasionSeo[] = [
     intro: {
       en: [
         "Congratulations covers a lot of ground: a graduation, a new job or promotion, a new home, a baby, an engagement, a retirement, a business opening, a puja or housewarming function with a house full of guests. The baskets here are chosen to be shared, with gourmet snacks, chocolate, sweets and coffee that go round a room, plus a few spa and grooming boxes for a gift to one person.",
-        "Order before {cutoff} and the basket is delivered by hand the same day in {cities}; for a function on a set date, pick the day at checkout. Shippable baskets travel across Canada by tracked courier. Nothing we sell contains alcohol, so a hamper is a safe gift for any household.",
+        "Order before {cutoff} and the basket is delivered by hand the same day in {cities}; for a function on a set date, pick the day at checkout. Shippable baskets travel across Canada by tracked courier. Each basket's page lists exactly what is inside, so you know what you are sending.",
       ],
       fr: [
         "Les félicitations couvrent bien des moments : un diplôme, un nouvel emploi ou une promotion, une nouvelle maison, un bébé, des fiançailles, une retraite, l'ouverture d'un commerce, une puja ou une pendaison de crémaillère avec une maison pleine d'invités. Les paniers ici sont choisis pour être partagés, avec des collations gourmet, du chocolat, des sucreries et du café qui font le tour de la pièce, plus quelques coffrets spa et de toilette pour un cadeau à une seule personne.",
-        "Commandez avant {cutoff} et le panier est remis en main propre le jour même à {cities}; pour une fête à date fixe, choisissez le jour à la caisse. Les paniers expédiables voyagent partout au Canada par transporteur avec suivi. Rien de ce que nous vendons ne contient d'alcool : un panier est un cadeau sûr pour n'importe quel foyer.",
+        "Commandez avant {cutoff} et le panier est remis en main propre le jour même à {cities}; pour une fête à date fixe, choisissez le jour à la caisse. Les paniers expédiables voyagent partout au Canada par transporteur avec suivi. La page de chaque panier indique exactement ce qu'il contient : vous savez ce que vous envoyez.",
       ],
     },
     faq: [
@@ -412,8 +412,8 @@ export const OCCASION_SEO: OccasionSeo[] = [
       {
         q: { en: "Do your housewarming hampers include alcohol?", fr: "Vos paniers de crémaillère contiennent-ils de l'alcool ?" },
         a: {
-          en: "No. Every Velvea basket is alcohol-free, and the contents are listed on each basket's page.",
-          fr: "Non. Chaque panier Velvea est sans alcool, et le contenu est indiqué sur la page de chaque panier.",
+          en: "No. No Velvea basket contains wine, beer or spirits, and the contents are listed on each basket's page.",
+          fr: "Non. Aucun panier Velvea ne contient de vin, de bière ni de spiritueux, et le contenu est indiqué sur la page de chaque panier.",
         },
       },
     ],

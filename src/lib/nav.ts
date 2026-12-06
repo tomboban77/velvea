@@ -36,10 +36,9 @@ export const RECIPIENTS: NavLink[] = [
   { slug: "a-friend", en: "A Friend", fr: "Un ami" },
 ];
 
-// No alcohol category: reselling liquor in Ontario needs AGCO authorisation
-// that we do not hold, so nothing alcoholic is listed or sold. If that ever
-// changes, the licence comes first — see the builder add-on that is disabled
-// for the same reason.
+// No alcohol category: nothing with a bottle of wine, beer or spirits is
+// listed or sold (owner's rule, confirmed 5 Dec 2026). Chocolates and sweets
+// made with alcohol, such as ice wine chocolates, are the one exception.
 export const CATEGORIES: NavLink[] = [
   { slug: "gourmet", en: "Gourmet & Snacks", fr: "Gourmet & collations" },
   { slug: "chocolate", en: "Chocolate", fr: "Chocolat" },
