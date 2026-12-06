@@ -46,6 +46,12 @@ export async function Hero({ products }: { products: HeroProduct[] }) {
 
   return (
     <section className="hero">
+      {/* The phone hero plate is a CSS background (globals.css, .hero), so the
+          browser only found it after the stylesheet had loaded, and on phones it
+          is the largest paint on the page (Lighthouse, 5 Dec 2026). React hoists
+          this link into <head>. The media query must stay the same as the CSS
+          one, or desktops would download a plate they never draw. */}
+      <link rel="preload" as="image" href="/images/bg_mobile.webp" type="image/webp" media="(max-width: 767px)" fetchPriority="high" />
       <div className="container-x hero-stage">
         <div className="hero-copy anim-rise">
           <p className="inline-flex items-center gap-2 rounded-full border border-violet-deep/15 bg-white/70 px-3.5 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-violet-deep">
