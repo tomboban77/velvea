@@ -467,6 +467,16 @@ export function ProductDetail({
                   {product.leadTimeDays > 1 && <> · {t("leadTime", { days: product.leadTimeDays })}</>}
                 </span>
               </p>
+              {/* Owner's rule (5 Dec 2026): a hamper with fresh flowers may still be
+                  shipped, but the buyer is told the flowers can fade in transit and
+                  can ask for artificial ones. Bouquets are local-only, so they never
+                  reach this line. */}
+              {product.hasFlowers && product.shippable && (
+                <p className="info-row">
+                  <Package strokeWidth={1.6} />
+                  <span>{t("flowersShipped")}</span>
+                </p>
+              )}
               <p className="info-row">
                 <BadgePercent strokeWidth={1.6} />
                 <span>{t("deliveryAtCheckout")}</span>
@@ -517,7 +527,7 @@ export function ProductDetail({
               )}
               <Accordion title={t("tabShipping")} open={openSection === "shipping"} onToggle={() => setOpenSection(openSection === "shipping" ? null : "shipping")}>
                 <ul className="space-y-2 text-[0.95rem] leading-relaxed text-ink-soft">
-                  <li>{t("shippingLocal")}</li>
+                  <li>{product.leadTimeDays > 1 ? t("shippingLocalLead", { days: product.leadTimeDays }) : t("shippingLocal")}</li>
                   <li>{product.shippable ? t("shippingCanada") : t("shippingLocalOnly")}</li>
                   <li>{t("shippingPickup")}</li>
                   <li className="pt-1 text-muted">{t("returns")}</li>
@@ -558,7 +568,14 @@ export function ProductDetail({
             {[
               { icon: Gift, title: t("a1"), sub: t("a1Sub") },
               { icon: PenLine, title: t("a2"), sub: t("a2Sub") },
-              { icon: Truck, title: t("a3"), sub: t("a3Sub") },
+              // Built from this product's own flags. One fixed line here used to
+              // promise same-day and Canada-wide shipping on every product,
+              // including local-only baskets and ones that need two days.
+              {
+                icon: Truck,
+                title: product.shippable ? t("a3") : t("a3LocalTitle"),
+                sub: `${product.leadTimeDays > 1 ? t("a3Lead", { days: product.leadTimeDays }) : t("a3SameDay")} ${product.shippable ? t("a3Ship") : t("a3Local")}`,
+              },
             ].map((s) => (
               <div key={s.title} className="rounded-lg border border-line bg-white p-6">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-lilac text-violet-deep">

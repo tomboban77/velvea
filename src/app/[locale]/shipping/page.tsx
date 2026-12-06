@@ -28,7 +28,7 @@ const EN = {
     `, same-day on orders placed before ${cutoff} ET${surcharge ? ` for an extra ${surcharge}` : ""}`,
   localNextDay: ", next available day",
   localNote:
-    "The same-day cutoff for each area is listed above and shown again at checkout alongside the price. Same-day orders arrive between 7 and 11 pm on weekdays; on Saturdays and Sundays we deliver through the day, and the time depends on that day's orders. We take a limited number of deliveries each day, so once a day is full, checkout offers the next open one. Bouquets and some flower baskets need extra preparation time, shown on their product page, so they are not available same-day. Orders of 3 or more baskets also need 2 days, and an online order holds up to 10 baskets. For anything larger, request a corporate quote and we'll arrange it.",
+    "The same-day cutoff for each area is listed above and shown again at checkout alongside the price. Same-day orders arrive between 7 and 11 pm on weekdays, or during business hours when the gift is going to an office (say so in the delivery notes at checkout); on Saturdays and Sundays we deliver through the day, and the time depends on that day's orders. We take a limited number of deliveries each day, so once a day is full, checkout offers the next open one. Bouquets and some flower baskets need extra preparation time, shown on their product page, so they are not available same-day. Orders of 3 or more baskets also need 2 days, and an online order holds up to 10 baskets. For anything larger, request a corporate quote and we'll arrange it.",
 
   shipH: "Shipping across Canada",
   shipArriving: (min: number, max: number) => `, arriving in roughly ${min}–${max} business days`,
@@ -38,7 +38,7 @@ const EN = {
 
   noShipH: "Baskets we cannot ship",
   noShipP:
-    "Some baskets are too perishable to travel: anything fresh, chilled or heavy on chocolate. Those are marked on their product page and are available for local delivery and pickup only. If one is in your bag and you have entered an address we would have to ship to, checkout will tell you before you pay rather than after.",
+    "Some baskets are too perishable to travel: anything fresh, chilled or heavy on chocolate. Those are marked on their product page and are available for local delivery and pickup only. If one is in your bag and you have entered an address we would have to ship to, checkout will tell you before you pay rather than after. Bouquets are local only. A hamper that includes fresh flowers can be shipped, but the flowers may fade on the way, so on a courier order you can ask for artificial flowers instead in the delivery notes at checkout.",
 
   handH: "Hand-packed to order",
   handA:
@@ -72,7 +72,7 @@ const FR: typeof EN = {
     `, le jour même pour les commandes passées avant ${cutoff} (HE)${surcharge ? `, avec un supplément de ${surcharge}` : ""}`,
   localNextDay: ", le prochain jour disponible",
   localNote:
-    "L'heure limite du jour même pour chaque secteur est indiquée ci-dessus et de nouveau à la caisse, à côté du prix. Les commandes du jour même arrivent entre 19 h et 23 h en semaine; le samedi et le dimanche, nous livrons tout au long de la journée et l'heure dépend des commandes du jour. Nous acceptons un nombre limité de livraisons par jour : lorsqu'une journée est complète, la caisse propose la suivante. Les bouquets et certains paniers fleuris demandent plus de temps de préparation, indiqué sur leur page de produit, et ne sont donc pas offerts le jour même. Les commandes de 3 paniers ou plus demandent aussi 2 jours, et une commande en ligne peut contenir jusqu'à 10 paniers. Pour une commande plus importante, demandez un devis d'entreprise et nous l'organiserons.",
+    "L'heure limite du jour même pour chaque secteur est indiquée ci-dessus et de nouveau à la caisse, à côté du prix. Les commandes du jour même arrivent entre 19 h et 23 h en semaine, ou pendant les heures ouvrables lorsque le cadeau est destiné à un bureau (indiquez-le dans les consignes de livraison à la caisse); le samedi et le dimanche, nous livrons tout au long de la journée et l'heure dépend des commandes du jour. Nous acceptons un nombre limité de livraisons par jour : lorsqu'une journée est complète, la caisse propose la suivante. Les bouquets et certains paniers fleuris demandent plus de temps de préparation, indiqué sur leur page de produit, et ne sont donc pas offerts le jour même. Les commandes de 3 paniers ou plus demandent aussi 2 jours, et une commande en ligne peut contenir jusqu'à 10 paniers. Pour une commande plus importante, demandez un devis d'entreprise et nous l'organiserons.",
 
   shipH: "Expédition au Canada",
   shipArriving: (min: number, max: number) => `, livraison en environ ${min} à ${max} jours ouvrables`,
@@ -82,7 +82,7 @@ const FR: typeof EN = {
 
   noShipH: "Paniers que nous ne pouvons pas expédier",
   noShipP:
-    "Certains paniers sont trop périssables pour voyager : tout ce qui est frais, réfrigéré ou riche en chocolat. Ils sont indiqués comme tels sur leur page de produit et sont offerts uniquement pour la livraison locale et le ramassage. Si l'un d'eux est dans votre sac et que vous avez saisi une adresse vers laquelle nous devrions expédier, la caisse vous en avisera avant le paiement, et non après.",
+    "Certains paniers sont trop périssables pour voyager : tout ce qui est frais, réfrigéré ou riche en chocolat. Ils sont indiqués comme tels sur leur page de produit et sont offerts uniquement pour la livraison locale et le ramassage. Si l'un d'eux est dans votre sac et que vous avez saisi une adresse vers laquelle nous devrions expédier, la caisse vous en avisera avant le paiement, et non après. Les bouquets sont réservés à la livraison locale. Un panier qui comprend des fleurs fraîches peut être expédié, mais les fleurs peuvent se faner en route : pour une commande par messager, vous pouvez demander des fleurs artificielles dans les consignes de livraison à la caisse.",
 
   handH: "Emballé à la main, sur commande",
   handA:

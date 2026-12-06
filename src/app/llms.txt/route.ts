@@ -106,7 +106,7 @@ export async function GET() {
 - [All gift baskets and hampers](${url("/baskets")}): the full catalogue with prices in Canadian dollars
 - [Custom gift hampers](${url("/custom-basket")}): describe the products you want in a basket and receive a final price by email or phone; nothing is charged until the quote is approved
 - [Corporate gifting](${url("/corporate")}): volume pricing from 10 baskets, branded cards, multi-address delivery; [request a quote](${url("/corporate/quote")})
-- [Brand partners](${url("/partners")}): Canadian makers and brands can propose products for Velvea gift baskets (no alcohol)
+- [Brand partners](${url("/partners")}): Canadian makers and brands can propose products for Velvea gift baskets (no alcoholic drinks)
 - [Delivery areas](${url("/delivery")}): which cities get same-day, next-day or courier delivery, with fees and cutoffs
 - [Delivery policy](${url("/shipping")}): costs, cutoffs, pickup and what cannot be shipped
 - [FAQ](${url("/faq")}): delivery cities, Canada-wide shipping, gift messages, how baskets are packed, custom and corporate orders, and why all sales are final
@@ -122,7 +122,8 @@ ${cityLines}
 
 ${courierLines || "- Tracked courier shipping on baskets marked shippable; the exact rate appears at checkout."}
 - Yukon and remote fly-in communities are priced by hand. No delivery to the Northwest Territories or Nunavut. United States: by request only, contact us for a quote.
-- Fresh, chilled and flower baskets are local delivery only.
+- Fresh and chilled baskets and flower bouquets are local delivery only. Hampers that include fresh flowers get them on GTA delivery; shipped by courier the flowers may fade, and artificial flowers are available on request.
+- Weekday same-day deliveries arrive between 7 and 11 pm, or during business hours when the gift is going to an office.
 
 ## Hampers by occasion
 

@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const money = (c: number) => formatMoney(c, fr ? "fr-CA" : "en-CA").replace(/[.,]00/, "");
   const description =
     offer.kind === "same-day"
-      ? t("cityDescriptionSameDay", { city: name, time: formatCutoff(offer.cutoff, locale), fee: money(offer.zone.baseFeeCents) })
+      ? t("cityDescriptionSameDay", { city: name, time: formatCutoff(offer.cutoff, locale), fee: money(offer.zone.baseFeeCents), sameDayFee: money(offer.zone.baseFeeCents + offer.zone.sameDaySurchargeCents) })
       : offer.kind === "next-day"
       ? t("cityDescriptionNextDay", { city: name, fee: money(offer.zone.baseFeeCents) })
       : offer.kind === "shipping"
@@ -120,7 +120,7 @@ export default async function CityDeliveryPage({ params }: { params: Promise<{ s
   // resolved zone as the facts below it.
   const glance =
     offer.kind === "same-day"
-      ? t("glanceSameDay", { city: name, fee: money(offer.zone.baseFeeCents), time: formatCutoff(offer.cutoff, locale) })
+      ? t("glanceSameDay", { city: name, fee: money(offer.zone.baseFeeCents), sameDayFee: money(offer.zone.baseFeeCents + offer.zone.sameDaySurchargeCents), time: formatCutoff(offer.cutoff, locale) })
       : offer.kind === "next-day"
       ? t("glanceNextDay", { city: name, fee: money(offer.zone.baseFeeCents) })
       : offer.kind === "shipping"

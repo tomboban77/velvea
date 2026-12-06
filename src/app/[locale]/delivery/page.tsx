@@ -57,7 +57,9 @@ export default async function DeliveryHubPage({ params }: { params: Promise<{ lo
   const label = (offer: CityOffer) => {
     switch (offer.kind) {
       case "same-day":
-        return `${t("cardSameDay", { time: formatCutoff(offer.cutoff, locale) })} · ${t("cardFee", { fee: money(offer.zone.baseFeeCents) })}`;
+        // Same-day costs the base fee plus the zone's surcharge (pricing.ts), so
+        // the card quotes that total and the standard fee separately.
+        return `${t("cardSameDay", { time: formatCutoff(offer.cutoff, locale), sameDayFee: money(offer.zone.baseFeeCents + offer.zone.sameDaySurchargeCents) })} · ${t("cardFee", { fee: money(offer.zone.baseFeeCents) })}`;
       case "next-day":
         return t("cardNextDay", { fee: money(offer.zone.baseFeeCents) });
       case "shipping":
