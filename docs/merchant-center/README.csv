@@ -1,0 +1,16 @@
+file,zone,first_basket_cad,transit_min,transit_max,prefix_count,how_defined
+01-on-ground.txt,"Ontario (ground shipping)",37.99,2,4,446,every K/L/N prefix not in another zone
+02-qc-ground.txt,"Quebec",38.99,3,5,539,every G/H/J prefix not in another zone
+03-on-north.txt,"Northern Ontario",48.99,2,5,176,every P prefix not in another zone
+04-on-ground-rural.txt,"Rural Ontario",49.99,3,6,60,exact list
+05-prairies.txt,"Prairies",49.99,3,5,540,every R/S/T prefix not in another zone
+06-atlantic.txt,"Nova Scotia, New Brunswick and PEI",55.99,3,6,559,every B/C/E prefix not in another zone
+07-qc-rural.txt,"Rural Quebec",58.99,4,7,58,exact list
+08-on-northwest.txt,"Northwestern Ontario",59.99,4,6,4,exact list
+09-bc.txt,"British Columbia",59.99,4,6,180,every V prefix not in another zone
+10-on-north-rural.txt,"Rural northern Ontario",63.99,4,6,18,exact list
+11-atlantic-rural.txt,"Rural Nova Scotia and PEI",66.99,4,8,40,exact list
+12-nl.txt,"Newfoundland and Labrador",67.99,5,7,179,every A prefix not in another zone
+13-bc-rural.txt,"Rural British Columbia",70.99,6,9,19,exact list
+14-nl-rural.txt,"Rural Newfoundland and Labrador",74.99,6,9,19,exact list
+15-prairies-rural.txt,"Rural Prairies",82.99,5,7,59,exact list

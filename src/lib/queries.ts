@@ -422,6 +422,19 @@ export function getSitemapArticles() {
   });
 }
 
+/**
+ * Everything on sale, for the Merchant Center feed (src/lib/merchant-feed.ts
+ * decides what is eligible). Rethrows like the sitemap reads: an empty feed
+ * would tell Google the catalogue is gone.
+ */
+export async function getMerchantFeedProducts() {
+  return prisma.product.findMany({
+    where: { status: "ACTIVE", ...notHidden },
+    include: productInclude,
+    orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+  });
+}
+
 /** Collections with how many *sellable* products each holds, so empty ones can be left out. */
 export async function getSitemapCollections() {
   const rows = await prisma.collection.findMany({
