@@ -57,6 +57,9 @@ describe("buildMerchantFeed", () => {
   it("uses the French name and the /fr link in the French feed", () => {
     const feed = buildMerchantFeed([product()], { locale: "fr", origin: ORIGIN });
     expect(feed).toContain("<title>Coffret Heure Dorée</title>");
+    // Its own id: the same id in both feeds made Merchant Center merge them.
+    expect(feed).toContain("<g:id>prod1-fr</g:id>");
+    expect(feed).not.toContain("<g:id>prod1</g:id>");
     expect(feed).toContain(`<link>${ORIGIN}/fr/products/golden-hour-box</link>`);
   });
 

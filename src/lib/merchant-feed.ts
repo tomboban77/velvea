@@ -64,6 +64,17 @@ function plain(value: string, max: number): string {
 
 const money = (cents: number) => `${(cents / 100).toFixed(2)} CAD`;
 
+/**
+ * The French feed needs ids of its own. With the same id in both feeds,
+ * Merchant Center treated the two entries as one product ("Item uploaded
+ * through multiple feeds") even though the sources were set to different
+ * languages, and whichever feed was read last took all 44 products from the
+ * other (5 Dec 2026). English keeps the bare id so its listings are stable.
+ */
+export function feedItemId(productId: string, locale: MerchantFeedLocale): string {
+  return locale === "fr" ? `${productId}-fr` : productId;
+}
+
 /** Products this feed may list for the given language. */
 export function feedEligible(p: MerchantFeedProduct, locale: MerchantFeedLocale): boolean {
   if (!p.shippable) return false;
@@ -83,7 +94,7 @@ function itemXml(p: MerchantFeedProduct, locale: MerchantFeedLocale, origin: str
   const [first, ...rest] = p.images;
 
   const lines = [
-    `<g:id>${xml(p.id)}</g:id>`,
+    `<g:id>${xml(feedItemId(p.id, locale))}</g:id>`,
     `<title>${xml(plain(name, MAX_TITLE))}</title>`,
     `<description>${xml(description)}</description>`,
     `<link>${xml(absoluteUrl(locale, `/products/${p.slug}`, origin))}</link>`,
