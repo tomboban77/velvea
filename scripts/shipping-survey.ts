@@ -204,7 +204,7 @@ const FROM = {
   state: "ON",
   countryCode: "CA",
   postalCode: "L4Z3X7",
-  phone: "431 726 1706",
+  phone: "647 453 3398",
   residential: false,
 };
 

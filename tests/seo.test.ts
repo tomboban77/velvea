@@ -455,7 +455,7 @@ describe("LocalBusiness", () => {
   it("matches the Business Profile and points at the Organization", () => {
     const ld = localBusinessJsonLd({
       origin: ORIGIN,
-      contact: { phone: "+1 (431) 726-1706", addressLine: "5105 Hurontario Street", city: "Mississauga", province: "ON", postalCode: "L4Z 0C9", hours: "Mon–Sat, 8am–8pm · Sun, 8am–7pm ET" },
+      contact: { phone: "+1 (647) 453-3398", addressLine: "5105 Hurontario Street", city: "Mississauga", province: "ON", postalCode: "L4Z 0C9", hours: "Mon–Sat, 8am–8pm · Sun, 8am–7pm ET" },
       mapUrl: "https://maps.app.goo.gl/abc?g_st=ic",
       areaServed: ["Mississauga", "Toronto"],
     });

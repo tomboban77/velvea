@@ -88,7 +88,7 @@ export type SiteSettings = {
 export const DEFAULT_SETTINGS: SiteSettings = {
   contact: {
     email: "giftsvelvea@gmail.com",
-    phone: "+1 (431) 726-1706",
+    phone: "+1 (647) 453-3398",
     addressLine: "5105 Hurontario Street",
     city: "Mississauga",
     province: "ON",

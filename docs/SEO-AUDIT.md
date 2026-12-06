@@ -361,7 +361,7 @@ the website to the map listing. Recommended: keep the Organization node and add 
   "alternateName": "Velvea",
   "url": "https://www.velvea.ca/",
   "image": "https://www.velvea.ca/brand/velvea-og.png",
-  "telephone": "+1-431-726-1706",
+  "telephone": "+1-647-453-3398",
   "priceRange": "$59–$499",
   "address": { "...": "same as Organization" },
   "geo": { "@type": "GeoCoordinates", "latitude": 43.6090, "longitude": -79.6549 },
@@ -430,7 +430,7 @@ Google cross-checks name, address/area and phone across the web, and Bing, Apple
 tools read their own sources. Use the exact same details everywhere:
 
 > **Velvea** · 5105 Hurontario Street, Mississauga, ON L4Z 0C9 (hidden where the platform allows) ·
-> +1 (431) 726-1706 · https://www.velvea.ca/ · Mon–Sun 8 am–6 pm
+> +1 (647) 453-3398 · https://www.velvea.ca/ · Mon–Sun 8 am–6 pm
 
 In order:
 
