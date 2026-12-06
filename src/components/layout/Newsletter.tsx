@@ -17,6 +17,11 @@ export function Newsletter({ tone = "light" }: { tone?: "light" | "dark" }) {
   // Turnstile tokens are single-use, so the widget is remounted after a failure.
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileKey, setTurnstileKey] = useState(0);
+  // This form is in the footer of every page. Mounting the widget on load made
+  // every visitor run Cloudflare's challenge script (seconds of main-thread
+  // time in Lighthouse, 5 Dec 2026) whether or not they ever subscribed, so it
+  // waits until someone actually reaches for the field.
+  const [armed, setArmed] = useState(false);
   /** Set when the confirm/unsubscribe links bounce the visitor back here. */
   const [outcome, setOutcome] = useState<string | null>(null);
   const dark = tone === "dark";
@@ -32,6 +37,12 @@ export function Newsletter({ tone = "light" }: { tone?: "light" | "dark" }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!email) return;
+    // Submitted before the widget was armed (autofill then Enter, say): arm it
+    // and let the visitor submit again once the token arrives.
+    if (TURNSTILE_ENABLED && !turnstileToken) {
+      setArmed(true);
+      return;
+    }
     setState("loading");
     try {
       const res = await fetch("/api/newsletter", {
@@ -84,20 +95,26 @@ export function Newsletter({ tone = "light" }: { tone?: "light" | "dark" }) {
           {banner}
         </div>
       ) : (
-        <form onSubmit={submit} className="relative flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+        <form onSubmit={submit} onFocusCapture={() => setArmed(true)} className="relative flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <Honeypot value={company} onChange={setCompany} />
           <input
             type="email"
             required
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              // Autofill changes the value without focusing the field.
+              setArmed(true);
+              setEmail(e.target.value);
+            }}
             placeholder={t("placeholder")}
             className={cn("field min-h-[52px] min-w-0 flex-1", dark && "border-white/25 bg-white/10 text-white placeholder:text-white/60 focus:border-white focus:shadow-none")}
             aria-label={t("placeholder")}
           />
           <button
             type="submit"
-            disabled={state === "loading" || (TURNSTILE_ENABLED && !turnstileToken)}
+            // Live until the widget is armed, so the button never looks dead on
+            // a page where nobody has touched the form yet.
+            disabled={state === "loading" || (TURNSTILE_ENABLED && armed && !turnstileToken)}
             className={cn("btn min-h-[52px] shrink-0 disabled:cursor-not-allowed disabled:opacity-60", dark ? "btn-light" : "btn-primary")}
           >
             {state === "loading" ? "…" : t("cta")}
@@ -106,13 +123,15 @@ export function Newsletter({ tone = "light" }: { tone?: "light" | "dark" }) {
           {/* Invisible unless Cloudflare needs the visitor to interact; then it takes the full row.
               The form wraps so this full-width basis lands on its own row rather than
               squeezing the email input beside it. */}
-          <Turnstile
-            key={turnstileKey}
-            action="newsletter"
-            theme={dark ? "dark" : "light"}
-            onToken={setTurnstileToken}
-            className="basis-full empty:hidden"
-          />
+          {armed && (
+            <Turnstile
+              key={turnstileKey}
+              action="newsletter"
+              theme={dark ? "dark" : "light"}
+              onToken={setTurnstileToken}
+              className="basis-full empty:hidden"
+            />
+          )}
         </form>
       )}
       <p className={cn("mt-3 text-xs", dark ? "text-white/55" : "text-muted")}>

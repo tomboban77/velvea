@@ -248,11 +248,11 @@ export const OCCASION_SEO: OccasionSeo[] = [
     intro: {
       en: [
         "Anniversary gifts split two ways. For your own anniversary, the hamper stands in for the evening you may not get to have: chocolate and roses, a self-care basket for two, a gourmet tray to open together. For your parents or a couple you know, a shared hamper of gourmet food and coffee says congratulations without guessing at tastes. The anniversary guide in our journal walks through ideas year by year.",
-        "Every basket is composed after you order and delivered by hand in {cities}, same day before {cutoff}, so a forgotten date can still end well. Shippable baskets travel by tracked courier across Canada. Baskets with fresh flowers need extra preparation time, shown on their page, so order those a couple of days ahead.",
+        "Every basket is composed after you order and delivered by hand in {cities}, same day before {cutoff}, so a forgotten date can still end well. Shippable baskets travel by tracked courier across Canada. Bouquets and some baskets with fresh flowers need extra preparation time, shown on their page, so order those a couple of days ahead.",
       ],
       fr: [
         "Les cadeaux d'anniversaire de mariage se divisent en deux. Pour le vôtre, le panier remplace la soirée que vous n'aurez peut-être pas : chocolat et roses, un panier bien-être pour deux, un plateau gourmet à ouvrir ensemble. Pour vos parents ou un couple que vous connaissez, un panier à partager de produits gourmet et de café dit félicitations sans deviner les goûts. Le guide des anniversaires de mariage dans notre journal propose des idées année par année.",
-        "Chaque panier est composé après votre commande et remis en main propre à {cities}, le jour même avant {cutoff}, pour qu'une date oubliée finisse quand même bien. Les paniers expédiables voyagent par transporteur avec suivi partout au Canada. Les paniers avec fleurs fraîches demandent plus de préparation, indiquée sur leur page : commandez-les quelques jours d'avance.",
+        "Chaque panier est composé après votre commande et remis en main propre à {cities}, le jour même avant {cutoff}, pour qu'une date oubliée finisse quand même bien. Les paniers expédiables voyagent par transporteur avec suivi partout au Canada. Les bouquets et certains paniers avec fleurs fraîches demandent plus de préparation, indiquée sur leur page : commandez-les quelques jours d'avance.",
       ],
     },
     faq: [
@@ -260,8 +260,8 @@ export const OCCASION_SEO: OccasionSeo[] = [
         needs: "same-day",
         q: { en: "Can an anniversary hamper be delivered the same day?", fr: "Un panier d'anniversaire de mariage peut-il être livré le jour même ?" },
         a: {
-          en: "Yes, in {cities}: order before {cutoff} Eastern. Baskets with fresh flowers are the exception; they need two days.",
-          fr: "Oui, à {cities} : commandez avant {cutoff} (heure de l'Est). Les paniers avec fleurs fraîches font exception : ils demandent deux jours.",
+          en: "Yes, in {cities}: order before {cutoff} Eastern. Bouquets and some baskets with fresh flowers are the exception; they need two days, shown on their page.",
+          fr: "Oui, à {cities} : commandez avant {cutoff} (heure de l'Est). Les bouquets et certains paniers avec fleurs fraîches font exception : ils demandent deux jours, indiqués sur leur page.",
         },
       },
       {
@@ -524,11 +524,11 @@ export const OCCASION_SEO: OccasionSeo[] = [
     intro: {
       en: [
         "Two kinds of gift live here. One is for the proposal itself: roses and chocolate waiting in the room, a self-care basket for the morning after, something to open together once the answer is yes. The other is for the newly engaged couple, from parents, friends, siblings and colleagues: a shared gourmet tray, chocolate and flowers, a basket for the engagement party or the roka. Each is packed by hand in Mississauga after you order, with your message on a card and no price in sight.",
-        "Timing matters more here than anywhere, which is why we deliver ourselves: order before {cutoff} and the basket is delivered the same day in {cities}, to a home, a hotel or a restaurant. Baskets with fresh flowers need two days' notice, shown on their page. Courier shipping reaches a couple elsewhere in Canada.",
+        "Timing matters more here than anywhere, which is why we deliver ourselves: order before {cutoff} and the basket is delivered the same day in {cities}, to a home, a hotel or a restaurant. Some baskets with fresh flowers need two days' notice, shown on their page. Courier shipping reaches a couple elsewhere in Canada.",
       ],
       fr: [
         "Deux sortes de cadeaux se trouvent ici. Le premier est pour la demande elle-même : des roses et du chocolat qui attendent dans la chambre, un panier bien-être pour le lendemain matin, quelque chose à ouvrir ensemble une fois le oui prononcé. Le second est pour le couple nouvellement fiancé, de la part des parents, des amis, des frères et sœurs ou des collègues : un plateau gourmet à partager, du chocolat et des fleurs, un panier pour la fête de fiançailles ou le roka. Chacun est emballé à la main à Mississauga après votre commande, avec votre message sur une carte et aucun prix en vue.",
-        "Le moment compte plus ici que partout ailleurs, et c'est pourquoi nous livrons nous-mêmes : commandez avant {cutoff} et le panier est livré le jour même à {cities}, à domicile, à l'hôtel ou au restaurant. Les paniers avec fleurs fraîches demandent deux jours de préavis, indiqués sur leur page. L'expédition par transporteur rejoint un couple ailleurs au Canada.",
+        "Le moment compte plus ici que partout ailleurs, et c'est pourquoi nous livrons nous-mêmes : commandez avant {cutoff} et le panier est livré le jour même à {cities}, à domicile, à l'hôtel ou au restaurant. Certains paniers avec fleurs fraîches demandent deux jours de préavis, indiqués sur leur page. L'expédition par transporteur rejoint un couple ailleurs au Canada.",
       ],
     },
     faq: [
@@ -550,8 +550,8 @@ export const OCCASION_SEO: OccasionSeo[] = [
         needs: "same-day",
         q: { en: "Is same-day delivery available for an engagement gift?", fr: "La livraison le jour même est-elle offerte pour un cadeau de fiançailles ?" },
         a: {
-          en: "In {cities}, yes: order before {cutoff} Eastern. Baskets with fresh flowers are the exception and need two days.",
-          fr: "À {cities}, oui : commandez avant {cutoff} (heure de l'Est). Les paniers avec fleurs fraîches font exception et demandent deux jours.",
+          en: "In {cities}, yes: order before {cutoff} Eastern. Some baskets with fresh flowers are the exception and need two days, shown on their page.",
+          fr: "À {cities}, oui : commandez avant {cutoff} (heure de l'Est). Certains paniers avec fleurs fraîches font exception et demandent deux jours, indiqués sur leur page.",
         },
       },
     ],
