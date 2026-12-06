@@ -239,7 +239,9 @@ export function Header({ featured }: { featured?: HeaderFeatured }) {
               compact ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-3 opacity-0"
             )}
           >
-            <Link href={searchAction} className="nav-icon" aria-label={t("nav.search")}>
+            {/* Plain "/search": this Link adds the locale itself. Passing the
+                already-prefixed form action here produced /fr/fr/search (404). */}
+            <Link href="/search" className="nav-icon" aria-label={t("nav.search")}>
               <Search className="h-5 w-5" strokeWidth={1.7} />
             </Link>
             <Link href="/account" className="nav-icon" aria-label={t("nav.account")}>
