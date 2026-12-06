@@ -25,14 +25,14 @@ export type GoogleReview = {
 };
 
 /** The figures Google shows at the top of the profile. */
-export const GOOGLE_RATING = { average: 5.0, count: 27 };
+export const GOOGLE_RATING = { average: 5.0, count: 29 };
 
 /**
  * The carousel shows these in this order, so the list is the running order:
  * the owner picks which reviews lead. The first seven are from 29 Oct 2026;
  * the next five were added 8 Nov 2026, five more on 14 Nov 2026, six on
- * 22 Nov 2026 and the last five on 29 Nov 2026, each time to the end of the list. Names Google shows in
- * capitals or lowercase (PRACHI PAL, ADARSH REDDY, angela binny, keshav yadav) are written in
+ * 22 Nov 2026, five on 29 Nov 2026 and the last two on 5 Dec 2026, each time to the end of the list. Names Google shows in
+ * capitals or lowercase (PRACHI PAL, ADARSH REDDY, angela binny, keshav yadav, shradhdha parekh) are written in
  * normal case so the cards match.
  */
 export const GOOGLE_REVIEWS: GoogleReview[] = [
@@ -204,5 +204,20 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     date: "2026-11-29",
     rating: 5,
     text: "Really happy with the custom hamper from Velvea ❤️. Loved the selection of chocolates and cookies, and it was so beautifully put together that it almost felt a shame to unwrap it. Would definitely order again! 🥹❤️",
+  },
+  // A custom gift, so no product. The closing ellipsis is the customer's own
+  // (the owner confirmed the full text, 5 Dec 2026), not a Google cut-off.
+  {
+    author: "Sangeerth Sreeja Venugopal",
+    date: "2026-12-05",
+    rating: 5,
+    text: "My gf gave me a gift box from velvea. It was well packed with blue wrapping, absolutely loved it. The gift was crafted with love and will recommend for a warm gift boxes…",
+  },
+  {
+    author: "Shradhdha Parekh",
+    date: "2026-12-05",
+    rating: 5,
+    product: "Royal Indulgence Gourmet Gift Box",
+    text: "Happy with my purchase from Velvea! Loved the selection of gourmet products, and the hamper was beautifully put together. Would definitely order again.",
   },
 ];

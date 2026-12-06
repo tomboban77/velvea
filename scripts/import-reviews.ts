@@ -181,6 +181,12 @@ const REVIEWS: Row[] = [
   { product: "Serenity & Comfort Luxury Spa Hamper", author: "Jeff Hope", rating: 5, date: "2026-11-30", body: "The hamper looks beautiful and great. Thanks" },
   { product: "Serenity & Comfort Luxury Spa Hamper", author: "Darren Sammy", rating: 5, date: "2026-11-30", body: "The organic items are really nicely mixed up and my client loved it. Definately recommend" },
   { product: "Royal Indulgence Gourmet Gift Box", author: "Subin Varghese", rating: 5, date: "2026-12-01", body: "Bought this as a chritsmas present for my friend and she loved it. Thanks Velvea" },
+
+  // Ninth list, supplied 5 Dec 2026. Shradhdha's is from the Google profile
+  // (posted 5 Dec, name shown there in lowercase); Thi's came from the owner
+  // with the product, rating and date.
+  { product: "Royal Indulgence Gourmet Gift Box", author: "Shradhdha Parekh", rating: 5, date: "2026-12-05", body: "Happy with my purchase from Velvea! Loved the selection of gourmet products, and the hamper was beautifully put together. Would definitely order again." },
+  { product: "Gourmet Celebration Gift Hamper", author: "Thi Huynh", rating: 4, date: "2026-12-03", body: "Good work by velvea on my hamper. Would recommend to have more options on gourmet section." },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */
