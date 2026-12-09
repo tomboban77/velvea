@@ -13,7 +13,7 @@ export const sendGiftsFromBritishColumbia: GuideSeed = {
   readMinutes: 5,
   featured: false,
   title: {
-    en: "Send Gifts from Vancouver and Surrey to Toronto, Brampton and Mississauga",
+    en: "Send gifts from Vancouver and Surrey to Toronto, Brampton and Mississauga",
     fr: "Envoyer un cadeau de Vancouver ou Surrey à Toronto, Brampton ou Mississauga",
   },
   excerpt: {
@@ -79,6 +79,8 @@ export const sendGiftsFromBritishColumbia: GuideSeed = {
 <h3>Can I send a separate gift to relatives in Mississauga?</h3>
 <p>For several delivery addresses, <a href="/contact">contact us</a> to arrange the details rather than putting a second destination in one order's delivery notes.</p>
 
+<p>For more on timing and wording, read <a href="/guides/same-day-gift-delivery-mississauga-toronto-gta">how same-day delivery works in the GTA</a> and <a href="/guides/what-to-write-in-a-gift-message">what to write in a gift message</a>. We also have guides for people ordering from <a href="/guides/send-gifts-from-calgary-edmonton-to-toronto-gta">Calgary and Edmonton</a>, <a href="/guides/send-gifts-from-winnipeg-manitoba-to-toronto-gta">Winnipeg</a> and <a href="/guides/send-gifts-from-montreal-quebec-to-toronto-gta">Montreal and Quebec City</a>.</p>
+
 <p><a href="/baskets">Browse gifts for delivery in Toronto, Brampton and Mississauga</a>. If you need to change an item, ask us before ordering so we can confirm what is possible.</p>`,
     fr: `<p>Habiter à Vancouver ou à Surrey, c'est parfois manquer des fêtes et des soupers de famille à Brampton ou à Toronto. Vous savez peut-être exactement quels chocolats votre sœur aime, mais il vous faut quelqu'un sur place pour préparer le cadeau et le lui apporter.</p>
 
@@ -129,6 +131,8 @@ export const sendGiftsFromBritishColumbia: GuideSeed = {
 <p>C'est possible si le cadeau et l'adresse sont admissibles et que la caisse propose encore aujourd'hui. Vérifiez l'heure limite de Toronto avant de payer et choisissez une date réellement offerte.</p>
 <h3>Puis-je envoyer un autre cadeau à des proches à Mississauga?</h3>
 <p>Pour plusieurs adresses, <a href="/fr/contact">communiquez avec nous</a> afin d'organiser les détails plutôt que d'ajouter une deuxième destination dans les notes d'une seule commande.</p>
+
+<p>Pour en savoir plus, lisez <a href="/fr/guides/same-day-gift-delivery-mississauga-toronto-gta">comment fonctionne la livraison le jour même dans le Grand Toronto</a> et <a href="/fr/guides/what-to-write-in-a-gift-message">quoi écrire dans un message de cadeau</a>. Nous avons aussi des guides pour les commandes passées depuis <a href="/fr/guides/send-gifts-from-calgary-edmonton-to-toronto-gta">Calgary et Edmonton</a>, <a href="/fr/guides/send-gifts-from-winnipeg-manitoba-to-toronto-gta">Winnipeg</a> et <a href="/fr/guides/send-gifts-from-montreal-quebec-to-toronto-gta">Montréal et Québec</a>.</p>
 
 <p><a href="/fr/baskets">Parcourez les cadeaux à faire livrer à Toronto, Brampton et Mississauga</a>. Pour remplacer un article, posez-nous la question avant de commander afin que nous puissions confirmer les possibilités.</p>`,
   },

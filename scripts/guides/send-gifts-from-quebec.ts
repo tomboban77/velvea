@@ -13,7 +13,7 @@ export const sendGiftsFromQuebec: GuideSeed = {
   readMinutes: 5,
   featured: false,
   title: {
-    en: "Send Gifts from Montreal and Quebec City to Toronto, Brampton and Mississauga",
+    en: "Send gifts from Montreal and Quebec City to Toronto, Brampton and Mississauga",
     fr: "Envoyer un cadeau de Montréal ou Québec à Toronto, Brampton ou Mississauga",
   },
   excerpt: {
@@ -26,7 +26,7 @@ export const sendGiftsFromQuebec: GuideSeed = {
   },
   seoDescription: {
     en: "Send gifts from Montreal, Laval or Quebec City to Toronto, Brampton and Mississauga. Birthday, anniversary, thank-you and Christmas gift ideas and delivery.",
-    fr: "Envoyez un cadeau de Montréal, Laval ou Québec à Toronto, Brampton ou Mississauga : fête, anniversaire de mariage, remerciement et Noël. Commandez en français.",
+    fr: "De Montréal, Laval ou Québec, envoyez un cadeau à Toronto, Brampton ou Mississauga : fête, anniversaire de mariage, remerciement, Noël. Commande en français.",
   },
   body: {
     en: `<p>The next trip from Montreal to Toronto might be a few weeks away, but your friend's birthday is on Friday. Or you have just got home to Laval after staying with family in Brampton and want to send a thank-you. You can arrange a gift now, even when another visit will have to wait.</p>
@@ -74,6 +74,8 @@ export const sendGiftsFromQuebec: GuideSeed = {
 <h3>Can I send to a different GTA city?</h3>
 <p>Check the <a href="/delivery">delivery area guide</a> for places such as Oakville, Milton, Vaughan, Markham and Richmond Hill, then confirm the postal code at checkout.</p>
 
+<p>For more on timing and wording, read <a href="/guides/same-day-gift-delivery-mississauga-toronto-gta">how same-day delivery works in the GTA</a> and <a href="/guides/what-to-write-in-a-gift-message">what to write in a gift message</a>. We also have guides for people ordering from <a href="/guides/send-gifts-from-vancouver-bc-to-toronto-gta">Vancouver and Surrey</a>, <a href="/guides/send-gifts-from-calgary-edmonton-to-toronto-gta">Calgary and Edmonton</a> and <a href="/guides/send-gifts-from-winnipeg-manitoba-to-toronto-gta">Winnipeg</a>.</p>
+
 <p><a href="/baskets">Browse the gift collection</a> in English, or switch to French if you prefer. Have their full address and your card message ready when you order.</p>`,
     fr: `<p>Votre prochain voyage de Montréal à Toronto est dans quelques semaines, mais votre ami fête son anniversaire vendredi. Ou vous venez de rentrer à Laval après un séjour chez des proches à Brampton et voulez les remercier. Vous pouvez organiser un cadeau maintenant, même si la prochaine visite doit attendre.</p>
 
@@ -101,7 +103,7 @@ export const sendGiftsFromQuebec: GuideSeed = {
 
 <h2>Remercier quelqu'un à Brampton depuis Laval ou Montréal</h2>
 <p>Pour des amis qui vous ont hébergé à Brampton, choisissez quelque chose à partager et rappelez un détail de la visite. « Merci pour la chambre, les conversations tardives et les déjeuners généreux » est plus personnel qu'un simple « Merci pour tout ».</p>
-<p>Pour un contact professionnel, notre <a href="/fr/products/corporate-appreciation-gift-box">coffret de reconnaissance professionnelle</a> réunit chocolats, sablés, maïs soufflé, noix et craquelins. Vérifiez les besoins alimentaires du destinataire et les règles de son milieu de travail avant de choisir. La <a href="/fr/occasions/thank-you">collection de cadeaux de remerciement</a> propose aussi des options pour les gestes personnels.</p>
+<p>Pour un contact professionnel, notre <a href="/fr/products/corporate-appreciation-gift-box">coffret cadeau de reconnaissance corporative</a> réunit chocolats, sablés, maïs soufflé, noix et craquelins. Vérifiez les besoins alimentaires du destinataire et les règles de son milieu de travail avant de choisir. La <a href="/fr/occasions/thank-you">collection de cadeaux de remerciement</a> propose aussi des options pour les gestes personnels.</p>
 <p>Si vous organisez depuis Montréal des cadeaux pour plusieurs clients du Grand Toronto, rassemblez les noms, les adresses, la langue des cartes et les dates souhaitées. Envoyez une <a href="/fr/corporate/quote">demande d'entreprise</a> afin de bien prévoir chaque destination.</p>
 
 <h2>Des cadeaux de Noël du Québec vers le Grand Toronto</h2>
@@ -119,6 +121,8 @@ export const sendGiftsFromQuebec: GuideSeed = {
 <p>Oui, si l'adresse et la date choisie sont admissibles. « Livraison locale seulement » limite la destination du cadeau, pas le lieu de résidence de l'acheteur.</p>
 <h3>Puis-je envoyer un cadeau dans une autre ville du Grand Toronto?</h3>
 <p>Consultez le <a href="/fr/delivery">guide des secteurs de livraison</a> pour Oakville, Milton, Vaughan, Markham et Richmond Hill, puis confirmez le code postal à la caisse.</p>
+
+<p>Pour en savoir plus, lisez <a href="/fr/guides/same-day-gift-delivery-mississauga-toronto-gta">comment fonctionne la livraison le jour même dans le Grand Toronto</a> et <a href="/fr/guides/what-to-write-in-a-gift-message">quoi écrire dans un message de cadeau</a>. Nous avons aussi des guides pour les commandes passées depuis <a href="/fr/guides/send-gifts-from-vancouver-bc-to-toronto-gta">Vancouver et Surrey</a>, <a href="/fr/guides/send-gifts-from-calgary-edmonton-to-toronto-gta">Calgary et Edmonton</a> et <a href="/fr/guides/send-gifts-from-winnipeg-manitoba-to-toronto-gta">Winnipeg</a>.</p>
 
 <p><a href="/fr/baskets">Parcourez la collection de cadeaux</a> en français. Gardez l'adresse complète et votre message à portée de main au moment de commander.</p>`,
   },

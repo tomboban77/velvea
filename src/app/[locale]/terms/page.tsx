@@ -9,7 +9,7 @@ const EN = {
   eyebrow: "Legal",
   title: "Terms of Service",
   intro: "These terms govern purchases from Velvea and use of velvea.ca. Please read them before placing an order.",
-  lastUpdated: "Last updated: September 20, 2026",
+  lastUpdated: "Last updated: December 8, 2026",
 
   whoH: "Who we are",
   whoA: "Velvea is a gift-basket studio based at ",
@@ -41,7 +41,7 @@ const EN = {
 
   subsH: "Substitutions",
   subsP:
-    "Our baskets are curated from seasonal and small-batch products. If an item is unavailable, we may substitute one of equal or greater value that keeps the basket's overall look, quality and theme.",
+    "Our baskets are curated from seasonal and small-batch products. If an item is unavailable, we may substitute one of equal or greater value that keeps the basket's overall look, quality and theme. A basket that includes a substitute made this way is still the basket you ordered, and is not treated as damaged, incomplete or different from your order.",
 
   foodH: "Food, allergens and dietary needs",
   foodP:
@@ -91,7 +91,7 @@ const FR: typeof EN = {
   title: "Conditions d'utilisation",
   intro:
     "Les présentes conditions régissent les achats effectués auprès de Velvea et l'utilisation de velvea.ca. Veuillez les lire avant de passer une commande.",
-  lastUpdated: "Dernière mise à jour : 20 septembre 2026",
+  lastUpdated: "Dernière mise à jour : 8 décembre 2026",
 
   whoH: "Qui nous sommes",
   whoA: "Velvea est un atelier de paniers-cadeaux situé au ",
@@ -123,7 +123,7 @@ const FR: typeof EN = {
 
   subsH: "Substitutions",
   subsP:
-    "Nos paniers sont composés de produits de saison et en petites séries. Si un article n'est pas disponible, nous pouvons le remplacer par un article de valeur égale ou supérieure qui préserve l'apparence, la qualité et le thème d'ensemble du panier.",
+    "Nos paniers sont composés de produits de saison et en petites séries. Si un article n'est pas disponible, nous pouvons le remplacer par un article de valeur égale ou supérieure qui préserve l'apparence, la qualité et le thème d'ensemble du panier. Un panier qui contient un article ainsi remplacé demeure le panier que vous avez commandé : il n'est pas considéré comme endommagé, incomplet ou différent de votre commande.",
 
   foodH: "Aliments, allergènes et besoins alimentaires",
   foodP:

@@ -12,7 +12,7 @@ export const sendGiftsFromAlberta: GuideSeed = {
   readMinutes: 5,
   featured: false,
   title: {
-    en: "Send Gifts from Calgary and Edmonton to Toronto, Brampton and Mississauga",
+    en: "Send gifts from Calgary and Edmonton to Toronto, Brampton and Mississauga",
     fr: "Envoyer un cadeau de Calgary ou Edmonton à Toronto, Brampton ou Mississauga",
   },
   excerpt: {
@@ -21,11 +21,11 @@ export const sendGiftsFromAlberta: GuideSeed = {
   },
   seoTitle: {
     en: "Gift Delivery from Calgary and Edmonton to Toronto",
-    fr: "Cadeaux de Calgary et Edmonton à Toronto et au GTA",
+    fr: "Cadeaux de Calgary et Edmonton au Grand Toronto",
   },
   seoDescription: {
     en: "Send gifts from Calgary or Edmonton, Alberta to Toronto, Brampton and Mississauga for birthdays, anniversaries, appreciation and Christmas. Plan GTA delivery.",
-    fr: "Envoyez un cadeau de Calgary ou Edmonton à Toronto, Brampton ou Mississauga : fête, anniversaire de mariage, reconnaissance et Noël. Livraison dans le GTA.",
+    fr: "Envoyez un cadeau de Calgary ou Edmonton à Toronto, Brampton ou Mississauga : fête, anniversaire de mariage, reconnaissance et Noël. Livraison locale.",
   },
   body: {
     en: `<p>It is your partner's birthday in Toronto, and you are in Calgary. Or your parents are celebrating their anniversary in Brampton while you are working in Edmonton. Choosing a gift is only part of it. You also need to get it to them on a day they will be home.</p>
@@ -39,7 +39,7 @@ export const sendGiftsFromAlberta: GuideSeed = {
 
 <h2>Edmonton to Brampton: organising a gift for your parents</h2>
 <p>If your mum loves tea and your dad always reaches for the savoury snacks, look for something for each of them. Read the contents before ordering. A beautiful basket still needs to contain things they will want to open.</p>
-<p>If you and your siblings are contributing, appoint one person to place the order and confirm the delivery details. Agree on the total budget, including delivery and tax. Collect the names and message before checkout so the card represents everyone.</p>
+<p>If you and your siblings are contributing, appoint one person to place the order and confirm the delivery details. Agree on the total budget, including delivery. Collect the names and message before checkout so the card represents everyone.</p>
 <p>A <a href="/custom-basket">custom basket request</a> is useful when you have a specific combination in mind. Include the occasion, preferences, budget and required date, then wait for the contents, price and timing to be confirmed. Sending a request is not the same as securing a delivery date.</p>
 
 <h2>What time should you order from Alberta?</h2>
@@ -77,7 +77,9 @@ export const sendGiftsFromAlberta: GuideSeed = {
 <h3>Will the recipient see what I paid?</h3>
 <p>Prices are not included with the gift. Your personal message is printed on the included card, so sign it with the names you want the recipient to see.</p>
 <h3>Can I send gifts to both Brampton and Mississauga?</h3>
-<p>Yes, with a delivery arrangement for each address. Use a <a href="/corporate/quote">multi-address inquiry</a> to discuss a recipient list rather than entering two destinations in the same delivery address.</p>
+<p>Yes, with a delivery arrangement for each address. <a href="/contact">Contact us</a> to arrange the details rather than entering two destinations in the same delivery address.</p>
+
+<p>For more on timing and wording, read <a href="/guides/same-day-gift-delivery-mississauga-toronto-gta">how same-day delivery works in the GTA</a> and <a href="/guides/what-to-write-in-a-gift-message">what to write in a gift message</a>. We also have guides for people ordering from <a href="/guides/send-gifts-from-vancouver-bc-to-toronto-gta">Vancouver and Surrey</a>, <a href="/guides/send-gifts-from-winnipeg-manitoba-to-toronto-gta">Winnipeg</a> and <a href="/guides/send-gifts-from-montreal-quebec-to-toronto-gta">Montreal and Quebec City</a>.</p>
 
 <p><a href="/baskets">Browse the gift baskets</a> and check the dates available for their address. Add your message before paying so it can go in with the gift.</p>`,
     fr: `<p>C'est la fête de votre partenaire à Toronto, et vous êtes à Calgary. Ou vos parents célèbrent leur anniversaire de mariage à Brampton pendant que vous travaillez à Edmonton. Il faut choisir le cadeau, mais aussi prévoir son arrivée une journée où ils seront à la maison.</p>
@@ -86,12 +88,12 @@ export const sendGiftsFromAlberta: GuideSeed = {
 
 <h2>Préparer un cadeau de fête ou d'anniversaire de Calgary à Toronto</h2>
 <p>Renseignez-vous sur les projets de votre partenaire avant de choisir la journée de livraison. S'il sort souper, assurez-vous que quelqu'un d'autre pourra recevoir le cadeau. Vous pouvez garder le contenu secret tout en annonçant qu'une surprise s'en vient.</p>
-<p>Pour un geste romantique, le <a href="/fr/products/love-you-always-gift-hamper">coffret Love You Always</a> réunit des chocolats, du thé, des roses fraîches, une bougie et des souvenirs romantiques. Il est réservé à la livraison locale ou à la cueillette, selon l'adresse et la date. Pour des goûts plus discrets, explorez la <a href="/fr/occasions/anniversary">collection d'anniversaire de mariage</a> en partant d'un plaisir familier, comme le thé après le souper.</p>
+<p>Pour un geste romantique, le <a href="/fr/products/love-you-always-gift-hamper">coffret cadeau Je t'aime pour toujours</a> réunit des chocolats, du thé, des roses fraîches, une bougie et des souvenirs romantiques. Il est réservé à la livraison locale ou à la cueillette, selon l'adresse et la date. Pour des goûts plus discrets, explorez la <a href="/fr/occasions/anniversary">collection d'anniversaire de mariage</a> en partant d'un plaisir familier, comme le thé après le souper.</p>
 <p>Pour une fête, pensez au moment où le cadeau sera ouvert, seul ou entre amis. Vérifiez les formats et les contenus dans la <a href="/fr/occasions/birthday">collection de cadeaux de fête</a>, puis prenez une minute pour la carte : « Bonne fête! On va souper à notre endroit habituel à mon retour. En attendant, j'ai pensé que ces douceurs te plairaient. Tu me manques, Alex. »</p>
 
 <h2>D'Edmonton à Brampton : organiser un cadeau pour ses parents</h2>
 <p>Si votre mère aime le thé et votre père les grignotines salées, cherchez quelque chose pour chacun. Lisez le contenu avant de commander. Même un très beau panier doit contenir des choses qu'ils auront envie de goûter.</p>
-<p>Si les frères et sœurs contribuent, confiez à une seule personne la commande et la confirmation de la livraison. Entendez-vous sur le budget total, frais et taxes compris. Rassemblez les noms et le message avant de payer pour que la carte représente tout le monde.</p>
+<p>Si les frères et sœurs contribuent, confiez à une seule personne la commande et la confirmation de la livraison. Entendez-vous sur le budget total, livraison comprise. Rassemblez les noms et le message avant de payer pour que la carte représente tout le monde.</p>
 <p>Une <a href="/fr/custom-basket">demande de panier personnalisé</a> peut aider si vous avez une combinaison précise en tête. Indiquez l'occasion, les préférences, le budget et la date souhaitée, puis attendez la confirmation du contenu, du prix et du délai. Envoyer une demande ne réserve pas une date de livraison.</p>
 
 <h2>À quelle heure commander depuis l'Alberta?</h2>
@@ -129,7 +131,9 @@ export const sendGiftsFromAlberta: GuideSeed = {
 <h3>Le destinataire verra-t-il le prix payé?</h3>
 <p>Les prix n'accompagnent pas le cadeau. Votre message est imprimé sur la carte incluse : signez-la avec les noms que vous voulez faire apparaître.</p>
 <h3>Puis-je envoyer des cadeaux à Brampton et à Mississauga?</h3>
-<p>Oui, avec une livraison organisée pour chaque adresse. Utilisez une <a href="/fr/corporate/quote">demande pour plusieurs destinations</a> afin de discuter de la liste, plutôt que d'inscrire deux destinations dans une seule adresse.</p>
+<p>Oui, avec une livraison organisée pour chaque adresse. <a href="/fr/contact">Communiquez avec nous</a> pour organiser les détails, plutôt que d'inscrire deux destinations dans une seule adresse.</p>
+
+<p>Pour en savoir plus, lisez <a href="/fr/guides/same-day-gift-delivery-mississauga-toronto-gta">comment fonctionne la livraison le jour même dans le Grand Toronto</a> et <a href="/fr/guides/what-to-write-in-a-gift-message">quoi écrire dans un message de cadeau</a>. Nous avons aussi des guides pour les commandes passées depuis <a href="/fr/guides/send-gifts-from-vancouver-bc-to-toronto-gta">Vancouver et Surrey</a>, <a href="/fr/guides/send-gifts-from-winnipeg-manitoba-to-toronto-gta">Winnipeg</a> et <a href="/fr/guides/send-gifts-from-montreal-quebec-to-toronto-gta">Montréal et Québec</a>.</p>
 
 <p><a href="/fr/baskets">Parcourez les paniers-cadeaux</a> et vérifiez les dates offertes pour son adresse. Ajoutez votre message avant de payer pour qu'il accompagne le cadeau.</p>`,
   },

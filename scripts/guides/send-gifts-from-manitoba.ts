@@ -13,7 +13,7 @@ export const sendGiftsFromManitoba: GuideSeed = {
   readMinutes: 5,
   featured: false,
   title: {
-    en: "Send Gifts from Winnipeg to Toronto, Brampton and Mississauga",
+    en: "Send gifts from Winnipeg to Toronto, Brampton and Mississauga",
     fr: "Envoyer un cadeau de Winnipeg à Toronto, Brampton ou Mississauga",
   },
   excerpt: {
@@ -77,7 +77,7 @@ export const sendGiftsFromManitoba: GuideSeed = {
 <p>Use the actual cutoff shown for your order. The conversion alone does not make a gift eligible for same-day delivery; the product, address, preparation time and remaining capacity all matter.</p>
 
 <h2>One household gift or several delivery addresses?</h2>
-<p>For a single household, enter that household's full delivery address and include the intended recipients in the card. For gifts going to different homes, ask us to arrange each destination through a <a href="/corporate/quote">multi-address inquiry</a>. Do not place several addresses in one set of delivery notes.</p>
+<p>For a single household, enter that household's full delivery address and include the intended recipients in the card. For gifts going to different homes, <a href="/contact">contact us</a> to arrange each destination. Do not place several addresses in one set of delivery notes.</p>
 <p>For larger quantities, check the preparation requirements on the <a href="/shipping">delivery page</a>. A group of baskets may need more time than one gift. Plan the recipients and dates before deciding that all the deliveries need to happen on the same day.</p>
 
 <h2>Delivery details to confirm from Winnipeg</h2>
@@ -96,6 +96,8 @@ export const sendGiftsFromManitoba: GuideSeed = {
 <p>Yes, if the gift is available for the recipient's address and selected date. Local-only eligibility applies to the destination.</p>
 <h3>Will my gift include a card?</h3>
 <p>A printed message card is included, and prices are not included with the gift. Read through your message before paying, especially when it is from several people.</p>
+
+<p>For more on timing and wording, read <a href="/guides/same-day-gift-delivery-mississauga-toronto-gta">how same-day delivery works in the GTA</a> and <a href="/guides/what-to-write-in-a-gift-message">what to write in a gift message</a>. We also have guides for people ordering from <a href="/guides/send-gifts-from-vancouver-bc-to-toronto-gta">Vancouver and Surrey</a>, <a href="/guides/send-gifts-from-calgary-edmonton-to-toronto-gta">Calgary and Edmonton</a> and <a href="/guides/send-gifts-from-montreal-quebec-to-toronto-gta">Montreal and Quebec City</a>.</p>
 
 <p><a href="/baskets">Find a basket they would enjoy</a>. If you are ordering for several households, get the addresses and card messages together first so each gift goes to the right person.</p>`,
     fr: `<p>Quand la famille est répartie entre Winnipeg et la région de Toronto, plusieurs occasions peuvent arriver avant votre prochaine visite. Une fête à Toronto, un anniversaire de mariage à Brampton et Noël chez des proches à Mississauga demandent chacun une attention différente.</p>
@@ -146,7 +148,7 @@ export const sendGiftsFromManitoba: GuideSeed = {
 <p>Fiez-vous à l'heure limite de votre commande. La conversion seule ne rend pas un cadeau admissible à la livraison le jour même : le produit, l'adresse, la préparation et les places restantes comptent aussi.</p>
 
 <h2>Un cadeau pour la maisonnée ou plusieurs adresses?</h2>
-<p>Pour une seule maison, inscrivez son adresse complète et nommez les destinataires sur la carte. Pour plusieurs domiciles, demandez-nous d'organiser chaque destination par une <a href="/fr/corporate/quote">demande pour plusieurs adresses</a>. Ne regroupez pas plusieurs adresses dans les mêmes notes de livraison.</p>
+<p>Pour une seule maison, inscrivez son adresse complète et nommez les destinataires sur la carte. Pour plusieurs domiciles, <a href="/fr/contact">communiquez avec nous</a> pour organiser chaque destination. Ne regroupez pas plusieurs adresses dans les mêmes notes de livraison.</p>
 <p>Pour des quantités plus importantes, lisez les exigences de préparation sur la <a href="/fr/shipping">page de livraison</a>. Plusieurs paniers peuvent demander plus de temps qu'un seul cadeau. Définissez les destinataires et les dates avant de décider que tout doit arriver le même jour.</p>
 
 <h2>Les détails à confirmer depuis Winnipeg</h2>
@@ -165,6 +167,8 @@ export const sendGiftsFromManitoba: GuideSeed = {
 <p>Oui, si le cadeau est disponible pour l'adresse et la date choisies. La restriction à la livraison locale concerne la destination.</p>
 <h3>Le cadeau comprendra-t-il une carte?</h3>
 <p>Une carte avec votre message imprimé est incluse, sans les prix. Relisez le message avant de payer, surtout si le cadeau vient de plusieurs personnes.</p>
+
+<p>Pour en savoir plus, lisez <a href="/fr/guides/same-day-gift-delivery-mississauga-toronto-gta">comment fonctionne la livraison le jour même dans le Grand Toronto</a> et <a href="/fr/guides/what-to-write-in-a-gift-message">quoi écrire dans un message de cadeau</a>. Nous avons aussi des guides pour les commandes passées depuis <a href="/fr/guides/send-gifts-from-vancouver-bc-to-toronto-gta">Vancouver et Surrey</a>, <a href="/fr/guides/send-gifts-from-calgary-edmonton-to-toronto-gta">Calgary et Edmonton</a> et <a href="/fr/guides/send-gifts-from-montreal-quebec-to-toronto-gta">Montréal et Québec</a>.</p>
 
 <p><a href="/fr/baskets">Trouvez un panier qui leur ferait plaisir</a>. Pour plusieurs maisons, rassemblez d'abord les adresses et les messages afin que chaque cadeau arrive à la bonne personne.</p>`,
   },
