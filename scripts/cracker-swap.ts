@@ -7,7 +7,7 @@
  *
  * Runs against PRODUCTION (.env). Per product it rewrites the contents lines
  * that changed, the page wording that named the old items, and replaces the
- * first photo; nothing else. Prices are not touched here.
+ * first photo, and raises the price by the extra cost of the new items.
  *
  * - The contents line is matched on its exact current wording, so a later
  *   edit made in the admin stops the run instead of being overwritten.
@@ -34,6 +34,16 @@ const CRACKERS: Bi = {
 const SWAPS: {
   slug: string;
   lines: { from: Bi; to: Bi }[];
+  /** New contents lines, placed ahead of the line whose English text is `before`. */
+  add?: { before: string; line: Bi }[];
+  /** Contents lines for items that left the box, matched on exact wording. */
+  remove?: Bi[];
+  /**
+   * Selling price in cents. The owner gave the extra cost of each new item
+   * (9 Dec 2026) and the price goes up by exactly that. `from` is the price
+   * the increase was worked out on; any other price stops the run.
+   */
+  price?: { from: number; to: number };
   /** Wording elsewhere on the page that named the item that left. */
   text?: { field: TextField; lang: "en" | "fr"; from: string; to: string }[];
   oldPublicIdPart: string;
@@ -50,6 +60,7 @@ const SWAPS: {
         to: CRACKERS,
       },
     ],
+    price: { from: 11999, to: 12149 }, // crackers +$1.50
     oldPublicIdPart: "kpylyhnn2s4sjy5eftbx",
     file: "import/images/canadianGormet.png",
   },
@@ -85,6 +96,88 @@ const SWAPS: {
     oldPublicIdPart: "dpdpref7ltxwdnmlu0ws",
     file: "import/images/corp4.png",
   },
+  {
+    // Second photo for the same hamper (9 Dec 2026), now dressed with flowers
+    // and greenery. They are artificial and the page has to say so. The line
+    // must not read as "fresh/decorative flowers", "bouquet" or "floral
+    // accents": src/lib/flowers.ts would then show the fresh-flower notice.
+    slug: "the-gourmet-indulgence-gift-hamper",
+    lines: [],
+    add: [
+      {
+        before: "Elegant gift box with decorative wrapping and satin ribbon",
+        line: {
+          en: "Artificial flowers and greenery for presentation",
+          fr: "Fleurs et feuillage artificiels pour la présentation",
+        },
+      },
+    ],
+    text: [
+      {
+        field: "description", lang: "en",
+        from: "Any substitutions will be of comparable quality and value.",
+        to: "Any substitutions will be of comparable quality and value. The flowers and greenery in the box are artificial.",
+      },
+      {
+        field: "description", lang: "fr",
+        from: "Toute substitution sera de qualité et de valeur comparables.",
+        to: "Toute substitution sera de qualité et de valeur comparables. Les fleurs et le feuillage du coffret sont artificiels.",
+      },
+    ],
+    // The breadsticks are in neither new photo; the owner confirmed they are out.
+    remove: [
+      {
+        en: "Artisan Gourmet Rosemary Grissini Breadsticks (125 g)",
+        fr: "Gressins au romarin Artisan Gourmet (125 g)",
+      },
+    ],
+    price: { from: 11999, to: 12949 }, // crackers +$1.50, cookies +$5, flowers and greenery +$3
+    oldPublicIdPart: "c01dvrqn2xzoqkvsw6m8",
+    file: "import/images/corp4.png",
+  },
+  {
+    slug: "italian-gourmet-celebration-gift-hamper",
+    lines: [
+      {
+        from: {
+          en: "Laurieri Scrocchi Truffle Crackers (175 g)",
+          fr: "Craquelins Scrocchi à la truffe Laurieri (175 g)",
+        },
+        to: CRACKERS,
+      },
+    ],
+    // Nothing in the box is truffle-flavoured any more.
+    text: [
+      { field: "description", lang: "en", from: "aromatic truffle crackers", to: "sea salt and pepper crackers" },
+      { field: "description", lang: "fr", from: "les craquelins à la truffe,", to: "les craquelins au sel de mer et au poivre," },
+      { field: "seoDescription", lang: "en", from: "truffle crackers", to: "savoury crackers" },
+      { field: "seoDescription", lang: "fr", from: "craquelins à la truffe", to: "craquelins salés" },
+      // The photo is dressed with flowers and greenery; same artificial note
+      // as the Gourmet Indulgence hamper, same wording rule (see above).
+      {
+        field: "description", lang: "en",
+        from: "The sparkling drink is alcohol-free (0.0% alcohol).",
+        to: "The sparkling drink is alcohol-free (0.0% alcohol). The flowers and greenery in the box are artificial.",
+      },
+      {
+        field: "description", lang: "fr",
+        from: "La boisson mousseuse est sans alcool (0,0 % d'alcool).",
+        to: "La boisson mousseuse est sans alcool (0,0 % d'alcool). Les fleurs et le feuillage du coffret sont artificiels.",
+      },
+    ],
+    add: [
+      {
+        before: "Premium cream gift box with decorative wrapping and purple satin ribbon",
+        line: {
+          en: "Artificial flowers and greenery for presentation",
+          fr: "Fleurs et feuillage artificiels pour la présentation",
+        },
+      },
+    ],
+    price: { from: 13999, to: 14449 }, // crackers +$1.50, flowers and greenery +$3
+    oldPublicIdPart: "cyvcgulujpeykmyu5f0b",
+    file: "import/images/corp5.png",
+  },
 ];
 
 async function main() {
@@ -95,7 +188,7 @@ async function main() {
   for (const s of SWAPS) {
     const p = await prisma.product.findUnique({
       where: { slug: s.slug },
-      include: { images: { orderBy: { position: "asc" } } },
+      include: { images: { orderBy: { position: "asc" } }, variants: { select: { id: true } } },
     });
     if (!p) {
       problems.push(`${s.slug}: product not found`);
@@ -117,6 +210,42 @@ async function main() {
         data.contents = contents as Prisma.InputJsonValue;
         console.log(`  CHANGE contents[${i}]\n      - ${l.from.en} / ${l.from.fr}\n      + ${l.to.en} / ${l.to.fr}`);
       }
+    }
+
+    for (const a of s.add ?? []) {
+      if (contents.some((c) => c.en === a.line.en)) {
+        console.log(`  done   contents line (${a.line.en})`);
+        continue;
+      }
+      const i = contents.findIndex((c) => c.en === a.before);
+      if (i < 0) problems.push(`${s.slug}: contents line "${a.before}" not found as written`);
+      else {
+        contents.splice(i, 0, { ...a.line });
+        data.contents = contents as Prisma.InputJsonValue;
+        console.log(`  ADD    contents[${i}]\n      + ${a.line.en} / ${a.line.fr}`);
+      }
+    }
+
+    for (const r of s.remove ?? []) {
+      const i = contents.findIndex((c) => c.en === r.en && c.fr === r.fr);
+      // Gone and not reworded: an English line that survives with other French
+      // (or the reverse) is a later admin edit, so it stops the run instead.
+      if (i < 0 && !contents.some((c) => c.en === r.en || c.fr === r.fr)) console.log(`  done   contents line removed (${r.en})`);
+      else if (i < 0) problems.push(`${s.slug}: contents line "${r.en}" not found as written`);
+      else {
+        contents.splice(i, 1);
+        data.contents = contents as Prisma.InputJsonValue;
+        console.log(`  REMOVE contents[${i}]\n      - ${r.en} / ${r.fr}`);
+      }
+    }
+
+    if (s.price) {
+      if (p.variants.length) problems.push(`${s.slug}: has variants, price needs a manual look`);
+      else if (p.priceCents === s.price.to) console.log("  done   price");
+      else if (p.priceCents === s.price.from) {
+        data.priceCents = s.price.to;
+        console.log(`  CHANGE price\n      - $${(s.price.from / 100).toFixed(2)}\n      + $${(s.price.to / 100).toFixed(2)}`);
+      } else problems.push(`${s.slug} price: expected ${s.price.from}, found ${p.priceCents}`);
     }
 
     const text: Partial<Record<TextField, Bi>> = {};

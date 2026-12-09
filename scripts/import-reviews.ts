@@ -187,6 +187,12 @@ const REVIEWS: Row[] = [
   // with the product, rating and date.
   { product: "Royal Indulgence Gourmet Gift Box", author: "Shradhdha Parekh", rating: 5, date: "2026-12-05", body: "Happy with my purchase from Velvea! Loved the selection of gourmet products, and the hamper was beautifully put together. Would definitely order again." },
   { product: "Gourmet Celebration Gift Hamper", author: "Thi Huynh", rating: 4, date: "2026-12-03", body: "Good work by velvea on my hamper. Would recommend to have more options on gourmet section." },
+
+  // Tenth list, supplied 9 Dec 2026 from the Google profile (posted 8 Dec).
+  // The owner said Jeff's order was this spa hamper. Stevin Mendez's review
+  // from the same day was a custom hamper with no product, so it is only in
+  // src/lib/google-reviews.ts.
+  { product: "Serenity & Comfort Luxury Spa Hamper", author: "Jeff Foster", rating: 5, date: "2026-12-08", body: "Amazing experience! Designed a custom package for a client going out on maternity leave. Extremely helpful and responsive from our first conversation to delivery. I would highly recommend them" },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */

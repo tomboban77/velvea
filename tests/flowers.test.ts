@@ -25,6 +25,7 @@ describe("containsFlowers", () => {
     "SEPHORA COLLECTION Rose Hand Care",
     "Baby socks, pack of 3 (pink, white and pink stripe), pink bunny and floral design",
     "Laurieri Scrocchi Rosemary Crackers (175 g)",
+    "Artificial flowers and greenery for presentation",
   ])("ignores %s", (item) => {
     expect(containsFlowers([item])).toBe(false);
   });

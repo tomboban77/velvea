@@ -25,13 +25,13 @@ export type GoogleReview = {
 };
 
 /** The figures Google shows at the top of the profile. */
-export const GOOGLE_RATING = { average: 5.0, count: 29 };
+export const GOOGLE_RATING = { average: 5.0, count: 31 };
 
 /**
  * The carousel shows these in this order, so the list is the running order:
  * the owner picks which reviews lead. The first seven are from 29 Oct 2026;
  * the next five were added 8 Nov 2026, five more on 14 Nov 2026, six on
- * 22 Nov 2026, five on 29 Nov 2026 and the last two on 5 Dec 2026, each time to the end of the list. Names Google shows in
+ * 22 Nov 2026, five on 29 Nov 2026, two on 5 Dec 2026 and the last two on 9 Dec 2026, each time to the end of the list. Names Google shows in
  * capitals or lowercase (PRACHI PAL, ADARSH REDDY, angela binny, keshav yadav, shradhdha parekh) are written in
  * normal case so the cards match.
  */
@@ -216,5 +216,20 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     product: "Royal Indulgence Gourmet Gift Box",
     text: "Happy with my purchase from Velvea! Loved the selection of gourmet products, and the hamper was beautifully put together. Would definitely order again.",
+  },
+  // Both posted 8 Dec 2026. Stevin's was a custom hamper, so no product. Jeff's
+  // does not name one either; the owner said it was the Serenity & Comfort
+  // Luxury Spa Hamper, which is where the on-site copy of his review lives.
+  {
+    author: "Stevin Mendez",
+    date: "2026-12-08",
+    rating: 5,
+    text: "I ordered a custom anniversary hamper from Velvea to surprise my wife since we couldn't be together. It was beautifully put together and delivered in just two days. She absolutely loved it and a big thanks to Velvea for making it happen💗",
+  },
+  {
+    author: "Jeff Foster",
+    date: "2026-12-08",
+    rating: 5,
+    text: "Amazing experience! Designed a custom package for a client going out on maternity leave. Extremely helpful and responsive from our first conversation to delivery. I would highly recommend them",
   },
 ];
