@@ -32,6 +32,9 @@ import { UNDER_CENTS } from "@/lib/price-steps";
 // deploy. Admin saves still revalidate on demand.
 export const revalidate = 3600;
 
+/** How many baskets the hero shelf holds at its widest (see Hero.tsx). */
+const HERO_SHELF = 7;
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
@@ -45,8 +48,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations("collection");
 
   const { home, contact, social } = await getSettings();
-  const [{ products: all }, featured, picked] = await Promise.all([
-    getAllProducts({ take: Math.max(12, home.collectionLimit) }),
+  // HERO_SHELF extra rows so the collection below is still full once the
+  // baskets already on the hero shelf are taken out of it.
+  const [{ products: fetched }, featured, picked] = await Promise.all([
+    getAllProducts({ take: Math.max(12, home.collectionLimit) + HERO_SHELF }),
     getFeaturedProducts(12),
     getProductsByIds(home.heroProductIds),
   ]);
@@ -55,10 +60,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   // the rest, de-duplicated. Hero centres whichever product comes first, so the
   // chosen lead is moved to the front.
   const seen = new Set<string>();
-  const ordered = [...picked, ...featured, ...all].filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)));
+  const ordered = [...picked, ...featured, ...fetched].filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)));
   const leadIdx = home.heroLeadId ? ordered.findIndex((p) => p.id === home.heroLeadId) : -1;
   if (leadIdx > 0) ordered.unshift(...ordered.splice(leadIdx, 1));
-  const heroRows = ordered.slice(0, 7);
+  const heroRows = ordered.slice(0, HERO_SHELF);
+
+  // A basket on the hero shelf is not shown again in "Composed for giving"
+  // (owner's rule, 10 Dec 2026: no basket twice on the homepage). Hero only
+  // draws the ones with a photo, so only those are held back. /baskets is a
+  // separate query and still lists everything.
+  const onHero = new Set(heroRows.filter((p) => p.images[0]).map((p) => p.id));
+  const all = fetched.filter((p) => !onHero.has(p.id));
   const heroProducts: HeroProduct[] = heroRows.map((p) => ({
     slug: p.slug,
     name: tc(p.name, locale),
