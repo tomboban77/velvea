@@ -193,6 +193,14 @@ const REVIEWS: Row[] = [
   // from the same day was a custom hamper with no product, so it is only in
   // src/lib/google-reviews.ts.
   { product: "Serenity & Comfort Luxury Spa Hamper", author: "Jeff Foster", rating: 5, date: "2026-12-08", body: "Amazing experience! Designed a custom package for a client going out on maternity leave. Extremely helpful and responsive from our first conversation to delivery. I would highly recommend them" },
+
+  // Eleventh list, supplied 10 Dec 2026 by the owner with product, rating and
+  // date. Stevin Mendez's is a second order (a Christmas hamper for his aunt),
+  // separate from his custom anniversary hamper in src/lib/google-reviews.ts.
+  { product: "The Grand Indulgence Gourmet Gift Box", author: "Stevin Mendez", rating: 5, date: "2026-12-09", body: "I ordered a Christmas hamper for my aunt in Toronto, and she absolutely loved it! She was really happy with the variety of gourmet treats. So glad I chose Velvea. Would definitely recommend." },
+  // Given as 4.5 stars. The rating column is whole stars, and the owner chose
+  // to round down (10 Dec 2026) so the site never shows more than the customer gave.
+  { product: "European Grand Collection Gift Basket", author: "Sangeerth", rating: 4, date: "2026-12-08", body: "Loved the selection of European treats and the way everything was put together. A lovely choice for gifting on special occasions. Would definitely order again." },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */
