@@ -42,6 +42,8 @@ import { sendGiftFromSouthKorea } from "./send-gift-from-south-korea";
 import { sendGiftFromPhilippines } from "./send-gift-from-philippines";
 import { christmasCardMessages } from "./christmas-card-messages";
 import { newYearGiftsAndWishes } from "./new-year-gifts-and-wishes";
+import { newYearGiftIdeas } from "./new-year-gift-ideas";
+import { newYearCorporateGifts } from "./new-year-corporate-gifts";
 import { sendGiftsFromBritishColumbia } from "./send-gifts-from-british-columbia";
 import { sendGiftsFromAlberta } from "./send-gifts-from-alberta";
 import { sendGiftsFromQuebec } from "./send-gifts-from-quebec";
@@ -96,6 +98,8 @@ export const GUIDES: GuideSeed[] = [
   sendGiftFromPhilippines,
   christmasCardMessages,
   newYearGiftsAndWishes,
+  newYearGiftIdeas,
+  newYearCorporateGifts,
   sendGiftsFromBritishColumbia,
   sendGiftsFromAlberta,
   sendGiftsFromQuebec,

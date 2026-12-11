@@ -20,6 +20,7 @@
     "indexnow:submit": "tsx scripts/indexnow-submit.ts",
     "diwali:collection": "tsx scripts/diwali-collection.ts",
     "occasions:collections": "tsx scripts/occasion-collections.ts",
+    "collections:tidy": "tsx scripts/tidy-collection-tags.ts",
     "check:stripe": "tsx --env-file=.env scripts/check-stripe.ts",
     "survey:shipping": "tsx --env-file=.env scripts/shipping-survey.ts",
     "zones:shipping": "tsx --env-file=.env scripts/apply-shipping-zones.ts"

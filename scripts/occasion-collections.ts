@@ -56,7 +56,8 @@ const SETUPS: Setup[] = [
       "amber-glow-beauty-basket",
       "the-gourmet-signature-gift-tray",
       "blush-bliss-beauty-gift-box",
-      "winter-indulgence-gift-box",
+      // winter-indulgence-gift-box was here; it is dressed in festive greenery,
+      // so collections:tidy took it out of the year-round occasions.
       "birthday-bliss-gourmet-gift-hamper",
       "birthday-celebration-treat-box",
       "grand-bloom-luxury-flower-bouquet",
