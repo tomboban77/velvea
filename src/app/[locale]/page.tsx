@@ -19,6 +19,7 @@ import { Faq } from "@/components/home/Faq";
 import { getAllProducts, getFeaturedProducts, getProductsByIds } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
 import { toProductView } from "@/lib/view";
+import { liveBadges } from "@/lib/badges";
 import { t as tc } from "@/lib/i18n-content";
 import { formatMoney } from "@/lib/utils";
 import { localBusinessJsonLd, pageMetadata, siteOrigin } from "@/lib/seo";
@@ -63,11 +64,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     name: tc(p.name, locale),
     image: p.images[0]?.url ?? null,
     priceCents: p.priceCents,
-    badge: p.badges[0] ?? (p.bestseller ? "bestseller" : null),
+    badge: liveBadges(p.badges, p.createdAt)[0] ?? (p.bestseller ? "bestseller" : null),
   }));
 
   // Tabs are only shown when they contain something and differ from "all".
   const view = (rows: typeof all) => rows.slice(0, home.collectionLimit).map((p) => toProductView(p, locale));
+  const isNew = (p: (typeof all)[number]) => liveBadges(p.badges, p.createdAt).includes("new");
   const money = (c: number) => formatMoney(c, locale === "fr" ? "fr-CA" : "en-CA").replace(/[.,]00/, "");
   const candidates: (CollectionTab & { count: number })[] = [
     { key: "all", label: t("tabAll"), href: "/baskets", seeAll: t("seeAllBaskets"), products: view(all), count: all.length },
@@ -84,8 +86,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       label: t("tabNew"),
       href: "/baskets",
       seeAll: t("seeAll", { label: t("tabNew").toLowerCase() }),
-      products: view(all.filter((p) => p.badges.includes("new"))),
-      count: all.filter((p) => p.badges.includes("new")).length,
+      products: view(all.filter(isNew)),
+      count: all.filter(isNew).length,
     },
     {
       key: "under",

@@ -8,6 +8,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getProductBySlug, getBestsellers } from "@/lib/queries";
 import { t as tc, tList } from "@/lib/i18n-content";
+import { liveBadges } from "@/lib/badges";
 import { advertisedSameDayCutoff } from "@/lib/zones";
 import { containsFlowers } from "@/lib/flowers";
 import {
@@ -69,7 +70,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     compareAtCents: product.compareAtCents,
     rating: product.avgRating,
     reviewCount: product.reviewCount,
-    badges: product.badges,
+    badges: liveBadges(product.badges, product.createdAt),
     // Flowers always take BOUQUET_LEAD_DAYS at checkout, whatever the product
     // says, so the page shows the time the customer will actually be offered.
     leadTimeDays: isBouquet ? Math.max(product.leadTimeDays, BOUQUET_LEAD_DAYS) : product.leadTimeDays,

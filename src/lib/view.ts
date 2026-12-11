@@ -1,4 +1,5 @@
 import { t } from "./i18n-content";
+import { liveBadges } from "./badges";
 import type { ProductCard } from "./queries";
 
 export type ProductView = {
@@ -36,6 +37,6 @@ export function toProductView(p: ProductCard, locale: string): ProductView {
     secondImage: p.images[1]?.url ?? null,
     rating: p.avgRating,
     reviewCount: p.reviewCount,
-    badges: p.badges ?? [],
+    badges: liveBadges(p.badges, p.createdAt),
   };
 }

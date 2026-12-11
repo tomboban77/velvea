@@ -33,12 +33,16 @@ const TERMS = [
  * (Festive Holiday Gourmet Gift Box). The ice wine milk chocolates in the
  * same box were cleared by the owner on 7 Nov 2026 as confectionery; clear
  * any other ice-wine product separately rather than widening this to "ice wine".
+ * "Marc de Champagne flavoured chocolate truffles" (The Bravo Box, 10 Dec
+ * 2026) are liqueur-flavoured chocolates, the confectionery exception again;
+ * the full phrase is cleared so a bottle of champagne still trips the audit.
  */
 const CLEARED = [
   "non-alcoholic", "non alcoholic", "alcohol-free", "alcohol free", "nonalcoholic",
   "de-alcoholised", "dealcoholized",
   "champagne toast", "champagne-gold", "champagne gold", "champagne satin",
   "wine gums", "ice wine milk chocolates",
+  "marc de champagne flavoured chocolate truffles",
 ];
 
 function hits(text: string): string[] {

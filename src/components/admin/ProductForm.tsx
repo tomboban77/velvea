@@ -78,7 +78,9 @@ export function emptyProduct(): ProductFormData {
   };
 }
 
-const BADGES = ["new", "bestseller", "limited", "sale"];
+// No "new" here: the storefront adds it by itself for the first NEW_BADGE_DAYS
+// after a product is created (src/lib/badges.ts) and ignores a stored one.
+const BADGES = ["bestseller", "limited", "sale"];
 
 export function ProductForm({
   initial,
@@ -469,6 +471,9 @@ export function ProductForm({
 
           <Card className="space-y-3">
             <h3 className="font-display text-lg">Badges</h3>
+            <p className="text-xs text-muted">
+              The New badge is automatic: it shows for the first 6 days after a product is added.
+            </p>
             <div className="flex flex-wrap gap-1.5">
               {BADGES.map((b) => (
                 <button
