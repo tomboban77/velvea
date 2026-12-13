@@ -5,16 +5,19 @@ import { sendBrandPartnerNotice, sendBrandPartnerAck } from "@/lib/email";
 import { rateLimitBoth, rateLimitMessage } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
 
+// The form inputs carry matching maxLength attributes. The first limits were tight
+// (120 for "what you make") and there was no cap in the browser, so a brand that
+// wrote a full pitch got a bare "Something went wrong" and nothing was saved.
 const schema = z.object({
   brand: z.string().min(1).max(160),
   contactName: z.string().min(1).max(120),
   email: z.string().email().max(200),
   phone: z.string().max(40).optional(),
-  website: z.string().max(300).optional(),
-  category: z.string().max(120).optional(),
-  location: z.string().max(120).optional(),
-  pricing: z.string().max(300).optional(),
-  message: z.string().max(2000).optional(),
+  website: z.string().max(500).optional(),
+  category: z.string().max(500).optional(),
+  location: z.string().max(200).optional(),
+  pricing: z.string().max(1000).optional(),
+  message: z.string().max(5000).optional(),
   locale: z.enum(["en", "fr"]).optional().default("en"),
   /** Honeypot — must stay empty. Named "company" because "website" is a real field here. */
   company: z.string().max(200).optional().default(""),

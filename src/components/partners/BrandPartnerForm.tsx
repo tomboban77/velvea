@@ -9,6 +9,8 @@ import { Turnstile, TURNSTILE_ENABLED } from "@/components/ui/Turnstile";
 export function BrandPartnerForm() {
   const fr = useLocale() === "fr";
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
+  // Only a rate-limit reply carries a message worth showing (it is localised).
+  const [serverError, setServerError] = useState<string | null>(null);
   // Turnstile tokens are single-use, so the widget is remounted after a failure.
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileKey, setTurnstileKey] = useState(0);
@@ -23,12 +25,17 @@ export function BrandPartnerForm() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setState("loading");
+    setServerError(null);
     try {
       const res = await fetch("/api/partners", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...f, locale: fr ? "fr" : "en", turnstileToken }),
       });
+      if (res.status === 429) {
+        const body = await res.json().catch(() => null);
+        if (typeof body?.error === "string") setServerError(body.error);
+      }
       setState(res.ok ? "done" : "error");
       if (!res.ok) resetTurnstile();
     } catch {
@@ -66,44 +73,44 @@ export function BrandPartnerForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label">{fr ? "Marque" : "Brand name"} *</label>
-          <input required className="field" value={f.brand} onChange={(e) => set("brand", e.target.value)} />
+          <input required className="field" maxLength={160} value={f.brand} onChange={(e) => set("brand", e.target.value)} />
         </div>
         <div>
           <label className="label">{fr ? "Votre nom" : "Your name"} *</label>
-          <input required className="field" value={f.contactName} onChange={(e) => set("contactName", e.target.value)} />
+          <input required className="field" maxLength={120} value={f.contactName} onChange={(e) => set("contactName", e.target.value)} />
         </div>
         <div>
           <label className="label">Email *</label>
-          <input required type="email" className="field" value={f.email} onChange={(e) => set("email", e.target.value)} />
+          <input required type="email" className="field" maxLength={200} value={f.email} onChange={(e) => set("email", e.target.value)} />
         </div>
         <div>
           <label className="label">{fr ? "Téléphone" : "Phone"}</label>
-          <input className="field" value={f.phone} onChange={(e) => set("phone", e.target.value)} />
+          <input className="field" maxLength={40} value={f.phone} onChange={(e) => set("phone", e.target.value)} />
         </div>
         <div>
           <label className="label">{fr ? "Site web ou boutique" : "Website or shop"}</label>
-          <input placeholder={fr ? "Site, Instagram, Etsy…" : "Site, Instagram, Etsy…"} className="field" value={f.website} onChange={(e) => set("website", e.target.value)} />
+          <input placeholder={fr ? "Site, Instagram, Etsy…" : "Site, Instagram, Etsy…"} className="field" maxLength={500} value={f.website} onChange={(e) => set("website", e.target.value)} />
         </div>
         <div>
           <label className="label">{fr ? "Basée à" : "Based in"}</label>
-          <input placeholder={fr ? "ex. Mississauga, ON" : "e.g. Mississauga, ON"} className="field" value={f.location} onChange={(e) => set("location", e.target.value)} />
+          <input placeholder={fr ? "ex. Mississauga, ON" : "e.g. Mississauga, ON"} className="field" maxLength={200} value={f.location} onChange={(e) => set("location", e.target.value)} />
         </div>
       </div>
       <div className="mt-4">
         <label className="label">{fr ? "Ce que vous fabriquez" : "What you make"}</label>
-        <input placeholder={fr ? "Chocolat, thé, bougies, soins…" : "Chocolate, tea, candles, skincare…"} className="field" value={f.category} onChange={(e) => set("category", e.target.value)} />
+        <input placeholder={fr ? "Chocolat, thé, bougies, soins…" : "Chocolate, tea, candles, skincare…"} className="field" maxLength={500} value={f.category} onChange={(e) => set("category", e.target.value)} />
       </div>
       <div className="mt-4">
         <label className="label">{fr ? "Prix de gros et minimums" : "Wholesale pricing and minimums"}</label>
-        <input placeholder={fr ? "ex. 6 $ l'unité, minimum 24" : "e.g. $6 per unit, minimum 24"} className="field" value={f.pricing} onChange={(e) => set("pricing", e.target.value)} />
+        <input placeholder={fr ? "ex. 6 $ l'unité, minimum 24" : "e.g. $6 per unit, minimum 24"} className="field" maxLength={1000} value={f.pricing} onChange={(e) => set("pricing", e.target.value)} />
       </div>
       <div className="mt-4">
         <label className="label">{fr ? "Parlez-nous de vos produits" : "Tell us about your products"}</label>
-        <textarea rows={4} className="field resize-y" value={f.message} onChange={(e) => set("message", e.target.value)}
+        <textarea rows={4} className="field resize-y" maxLength={5000} value={f.message} onChange={(e) => set("message", e.target.value)}
           placeholder={fr ? "Vos produits phares, durée de conservation, emballage, étiquettes bilingues…" : "Best sellers, shelf life, packaging, bilingual labels…"} />
       </div>
       {state === "error" && (
-        <p className="mt-3 text-sm text-danger">{fr ? "Une erreur est survenue. Réessayez." : "Something went wrong. Please try again."}</p>
+        <p className="mt-3 text-sm text-danger">{serverError ?? (fr ? "Une erreur est survenue. Réessayez." : "Something went wrong. Please try again.")}</p>
       )}
       <Turnstile key={turnstileKey} action="partners" onToken={setTurnstileToken} className="mt-6" />
       <button
