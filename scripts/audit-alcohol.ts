@@ -36,6 +36,8 @@ const TERMS = [
  * "Marc de Champagne flavoured chocolate truffles" (The Bravo Box, 10 Dec
  * 2026) are liqueur-flavoured chocolates, the confectionery exception again;
  * the full phrase is cleared so a bottle of champagne still trips the audit.
+ * "Champagne flutes" are empty glasses (The Ever After Wedding Gift Basket,
+ * 13 Dec 2026, where the bottle beside them is non-alcoholic apple juice).
  */
 const CLEARED = [
   "non-alcoholic", "non alcoholic", "alcohol-free", "alcohol free", "nonalcoholic",
@@ -43,6 +45,7 @@ const CLEARED = [
   "champagne toast", "champagne-gold", "champagne gold", "champagne satin",
   "wine gums", "ice wine milk chocolates",
   "marc de champagne flavoured chocolate truffles",
+  "champagne flutes",
 ];
 
 function hits(text: string): string[] {
