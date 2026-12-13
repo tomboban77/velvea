@@ -3,6 +3,33 @@
 Scope: payments, orders, auth, admin operations, emails, data model, i18n. Findings verified in source.
 Status legend: **Fix before launch** · **Fix soon after launch** · **Improve** · **Nice to have**.
 
+## Admin hardening of 13 Dec 2026 — price protection
+
+Customers could never set a price (checkout re-reads it from the database). The gap was the
+dashboard itself: one password opened it, STAFF could reprice anything, and nothing recorded a
+change.
+
+- **Emailed sign-in code** (`src/lib/admin-2fa.ts`, `adminLoginAction`): a correct password only
+  sends a 6-digit code to the account's address; the session is created by the code step. No
+  database state: a 10-minute signed cookie holds an HMAC of the code under `AUTH_SECRET`. Guesses
+  are limited by the `adminCode` rule. Fails closed in production when the email is refused.
+  `ADMIN_LOGIN_CODE=off` in Vercel is the escape hatch for an email outage. The admin password
+  reset still signs in directly, since it already proves control of the same inbox.
+- **`products:price` permission, ADMIN only**: STAFF cannot change a price on a product that is on
+  sale, nor put a product on sale. They can still prepare a draft. Compared against stored prices
+  on the server (`src/lib/price-guard.ts`), and a size re-added without its id counts as new.
+- **No $0 on sale**, and **a cut of more than 30% needs the password again** (`priceConfirm` rule).
+- **Price history**: `PriceChange` table (migration `20261213000000_price_change_log`, applied to
+  production the same day), written in the same transaction as the save; read-only page at
+  `/admin/price-log`. Only a cut of more than 30% emails the owner (`sendOwnerAlert`); routine
+  changes are in the history and send nothing.
+
+**Still open**
+- Builder containers and add-ons (`builder:write`, STAFF) have no price rules or log. The builder
+  is paused; add them before `CUSTOM_BUILDER_ENABLED` is flipped.
+- Discount codes and delivery zones are ADMIN-only but not logged.
+- Scripts and anyone with Neon/Vercel access write prices directly and bypass all of this.
+
 ## Audit of 5 Nov 2026 — fixed the same day
 
 - Stripe Checkout sessions now expire after 40 minutes (`expires_at`), inside the 45-minute

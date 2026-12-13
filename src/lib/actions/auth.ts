@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import {
@@ -14,9 +15,19 @@ import {
 } from "@/lib/auth";
 import { rateLimitBoth, rateLimitMessage } from "@/lib/rate-limit";
 import { issueToken, consumeToken } from "@/lib/tokens";
-import { sendPasswordReset, sendEmailVerification } from "@/lib/email";
+import { sendPasswordReset, sendEmailVerification, sendAdminLoginCode } from "@/lib/email";
+import {
+  CHALLENGE_COOKIE,
+  CHALLENGE_TTL_SECONDS,
+  codeMatches,
+  loginCodeEnabled,
+  newLoginCode,
+  readChallenge,
+  signChallenge,
+} from "@/lib/admin-2fa";
 
-export type AuthState = { error?: string; notice?: string } | null;
+/** `step: "code"` tells the admin sign-in page to ask for the emailed code. */
+export type AuthState = { error?: string; notice?: string; step?: "code" } | null;
 
 const MIN_PASSWORD = 8;
 
@@ -90,10 +101,17 @@ function trippedHoneypot(formData: FormData): boolean {
 // Admin
 // ---------------------------------------------------------------------------
 
+/**
+ * Admin sign-in, both steps. The password step never creates a session: it
+ * emails a 6-digit code and leaves a 10-minute challenge cookie. The session
+ * is only created by the code step (see src/lib/admin-2fa.ts).
+ */
 export async function adminLoginAction(
   _prev: AuthState,
   formData: FormData
 ): Promise<AuthState> {
+  if (field(formData, "step") === "code") return adminCodeStep(formData);
+
   const email = field(formData, "email").toLowerCase();
   const password = String(formData.get("password") || "");
   const next = field(formData, "next") || "/admin";
@@ -123,8 +141,67 @@ export async function adminLoginAction(
     return { error: msg.INVALID_CREDENTIALS };
   }
 
+  const target = next.startsWith("/admin") ? next : "/admin";
+  if (!loginCodeEnabled()) {
+    await createSession(user);
+    redirect(target);
+  }
+
+  const code = newLoginCode();
+  const sent = await sendAdminLoginCode({ email: user.email, code });
+  if (!sent) {
+    if (process.env.NODE_ENV === "production") {
+      // Fail closed. Letting the password through when the email is refused
+      // would turn "make the email fail" into a way round the second step.
+      return { error: "We couldn't email your sign-in code. Try again in a minute." };
+    }
+    // Local development often has no email key; the code goes to the terminal.
+    console.log(`[auth] admin sign-in code for ${user.email}: ${code}`);
+  }
+
+  const jar = await cookies();
+  jar.set(CHALLENGE_COOKIE, await signChallenge(user.id, code, target), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/admin",
+    maxAge: CHALLENGE_TTL_SECONDS,
+  });
+  return { step: "code", notice: "We emailed a 6-digit code to your admin address." };
+}
+
+async function adminCodeStep(formData: FormData): Promise<AuthState> {
+  const jar = await cookies();
+  const challenge = await readChallenge(jar.get(CHALLENGE_COOKIE)?.value);
+  // No `step` in the reply sends the page back to the password form.
+  if (!challenge) return { error: "That code has expired. Sign in again to get a new one." };
+
+  // Counted per account as well as per IP, and before the comparison, so a
+  // correct guess on the sixth try is refused like any other.
+  const limit = await rateLimitBoth("adminCode", challenge.sub);
+  if (!limit.ok) return { step: "code", error: rateLimitMessage(limit) };
+
+  const code = field(formData, "code").replace(/\D/g, "");
+  if (!codeMatches(challenge, code)) {
+    return { step: "code", error: "That code is not correct. Check the latest email and try again." };
+  }
+
+  let user;
+  try {
+    user = await prisma.user.findUnique({ where: { id: challenge.sub } });
+  } catch (err) {
+    console.error("[auth] admin code step database error:", err);
+    return { step: "code", error: MESSAGES.en.generic };
+  }
+  // Re-checked here: the role may have been revoked in the last ten minutes.
+  if (!user || !isAdminRole(user.role)) {
+    jar.delete({ name: CHALLENGE_COOKIE, path: "/admin" });
+    return { error: MESSAGES.en.INVALID_CREDENTIALS };
+  }
+
+  jar.delete({ name: CHALLENGE_COOKIE, path: "/admin" });
   await createSession(user);
-  redirect(next.startsWith("/admin") ? next : "/admin");
+  redirect(challenge.next.startsWith("/admin") ? challenge.next : "/admin");
 }
 
 export async function adminLogoutAction() {

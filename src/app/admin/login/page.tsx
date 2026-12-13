@@ -19,6 +19,9 @@ export default function AdminLoginPage() {
 function LoginInner() {
   const [state, action, pending] = useActionState(adminLoginAction, null);
   const next = useSearchParams().get("from") || "/admin";
+  // After a correct password the action answers with step "code" and the same
+  // form action takes the emailed code (src/lib/admin-2fa.ts).
+  const codeStep = state?.step === "code";
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-charcoal px-4">
@@ -42,50 +45,104 @@ function LoginInner() {
             </p>
           </div>
 
-          <form action={action} className="space-y-4">
-            <input type="hidden" name="next" value={next} />
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-canvas/70">
-                Email
-              </label>
-              <input
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-canvas placeholder:text-canvas/30 focus:border-lilac-deep focus:outline-none"
-                placeholder="you@velvea.ca"
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-canvas/70">
-                Password
-              </label>
-              <PasswordInput
-                name="password"
-                required
-                autoComplete="current-password"
-                className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-canvas placeholder:text-canvas/30 focus:border-lilac-deep focus:outline-none"
-                placeholder="••••••••"
-                tone="dark"
-              />
-            </div>
+          {codeStep ? (
+            <form action={action} className="space-y-4">
+              <input type="hidden" name="step" value="code" />
+              {state?.notice && !state.error && (
+                <p className="rounded-lg bg-white/[0.06] px-3 py-2 text-sm text-canvas/70">
+                  {state.notice}
+                </p>
+              )}
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-canvas/70">
+                  Sign-in code
+                </label>
+                <input
+                  name="code"
+                  required
+                  autoFocus
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9 ]*"
+                  maxLength={7}
+                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-canvas placeholder:text-canvas/30 focus:border-lilac-deep focus:outline-none text-center text-xl tracking-[0.4em]"
+                  placeholder="000000"
+                />
+              </div>
 
-            {state?.error && (
-              <p className="rounded-lg bg-danger/15 px-3 py-2 text-sm text-red-300">
-                {state.error}
+              {state?.error && (
+                <p className="rounded-lg bg-danger/15 px-3 py-2 text-sm text-red-300">
+                  {state.error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={pending}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-canvas px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-white disabled:opacity-60"
+              >
+                {pending ? "Checking…" : "Verify and sign in"}
+                {!pending && <ArrowRight className="h-4 w-4" />}
+              </button>
+              <p className="text-center text-xs text-canvas/40">
+                The code works for 10 minutes. No email? Check spam, or{" "}
+                {/* A full reload drops the action state and returns to the password form. */}
+                <button
+                  type="button"
+                  onClick={() => window.location.assign("/admin/login")}
+                  className="underline hover:text-canvas/70"
+                >
+                  start again
+                </button>
+                .
               </p>
-            )}
+            </form>
+          ) : (
+            <form action={action} className="space-y-4">
+              <input type="hidden" name="next" value={next} />
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-canvas/70">
+                  Email
+                </label>
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-canvas placeholder:text-canvas/30 focus:border-lilac-deep focus:outline-none"
+                  placeholder="you@velvea.ca"
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-canvas/70">
+                  Password
+                </label>
+                <PasswordInput
+                  name="password"
+                  required
+                  autoComplete="current-password"
+                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-canvas placeholder:text-canvas/30 focus:border-lilac-deep focus:outline-none"
+                  placeholder="••••••••"
+                  tone="dark"
+                />
+              </div>
 
-            <button
-              type="submit"
-              disabled={pending}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-canvas px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-white disabled:opacity-60"
-            >
-              {pending ? "Signing in…" : "Sign in"}
-              {!pending && <ArrowRight className="h-4 w-4" />}
-            </button>
-          </form>
+              {state?.error && (
+                <p className="rounded-lg bg-danger/15 px-3 py-2 text-sm text-red-300">
+                  {state.error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={pending}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-canvas px-5 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-white disabled:opacity-60"
+              >
+                {pending ? "Signing in…" : "Sign in"}
+                {!pending && <ArrowRight className="h-4 w-4" />}
+              </button>
+            </form>
+          )}
           <p className="mt-5 text-center text-sm">
             <Link href="/admin/forgot" className="text-canvas/50 hover:text-canvas/80">
               Forgot your password?

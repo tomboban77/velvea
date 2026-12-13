@@ -163,6 +163,28 @@ model ProductVariant {
   @@index([productId, position])
 }
 
+/// One row per price that changed in a product save: who, when, from what to
+/// what. Written in the same transaction as the change, so a price can never
+/// move without a record. Deliberately no relation to Product or User: the
+/// history has to outlive a deleted product and a removed staff account, which
+/// is exactly when somebody will want to read it.
+model PriceChange {
+  id           String   @id @default(cuid())
+  productId    String
+  productName  String
+  /// Null for the product's own price; the size label for a variant's.
+  variantLabel String?
+  /// Null when the product or size was created with this price.
+  oldCents     Int?
+  newCents     Int
+  userId       String
+  userEmail    String
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([productId, createdAt])
+}
+
 model ProductCollection {
   productId    String
   collectionId String

@@ -85,6 +85,14 @@ tests/                  Vitest suites + helpers (empty.ts aliases "server-only",
 - **Server actions** live in `"use server"` files under `src/lib/actions/`. Admin mutations call
   `guard(permission)` (re-reads role from DB, checks `src/lib/permissions.ts`) and validate input
   with zod (`parse(schema, input)` / `schema.safeParse`). Throw `Error` with a UI-safe message.
+- **Admin sign-in is two steps**: password, then a 6-digit code emailed to the account
+  (`src/lib/admin-2fa.ts`; stateless signed cookie, `ADMIN_LOGIN_CODE=off` disables it). Without a
+  Resend key in development the code is printed to the server console.
+- **Product prices are guarded** in `src/lib/actions/products.ts` with the pure rules in
+  `src/lib/price-guard.ts`: `products:price` (ADMIN only) to change a live price or publish, no $0
+  on sale, password re-entry for a cut over 30%, and every change written to `PriceChange` in the
+  same transaction (owner alert only for a cut over 30%). History at `/admin/price-log`. Any new code path that
+  writes `priceCents` must go through the same checks.
 - Modules that must never reach the client import `"server-only"` (email, stripe, tokens, env,
   discounts, rate-limit, actions/orders). Vitest aliases it to `tests/helpers/empty.ts`.
 - **Bilingual copy**: UI strings via next-intl `useTranslations`/`getTranslations` from

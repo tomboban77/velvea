@@ -14,6 +14,10 @@ export const PERMISSIONS = [
   "orders:refund",
   "products:read",
   "products:write",
+  // Setting or changing a price, and putting a product on sale. Split from
+  // products:write so STAFF can fix a description or a photo without being
+  // able to sell a $200 basket for $1. ADMIN only: not in STAFF_PERMISSIONS.
+  "products:price",
   "products:delete",
   "collections:write",
   "collections:delete",

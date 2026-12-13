@@ -17,6 +17,7 @@ import { Card } from "./ui";
 import { createProduct, updateProduct, type ProductInput } from "@/lib/actions/products";
 import { actionErrorMessage, isStaleActionError } from "@/lib/action-error";
 import { cn } from "@/lib/utils";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 type L = { en: string; fr: string };
 const emptyL = (): L => ({ en: "", fr: "" });
@@ -94,6 +95,9 @@ export function ProductForm({
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
+  // Set when the server asks for the password again (a price cut over 30%).
+  const [needsPassword, setNeedsPassword] = useState(false);
+  const [password, setPassword] = useState("");
 
   const set = <K extends keyof ProductFormData>(k: K, v: ProductFormData[K]) =>
     setD((p) => ({ ...p, [k]: v }));
@@ -141,10 +145,12 @@ export function ProductForm({
     startTransition(async () => {
       try {
         const result = d.id
-          ? await updateProduct(d.id, payload)
+          ? await updateProduct(d.id, payload, needsPassword ? password : undefined)
           : await createProduct(payload);
         if (!result.ok) {
           setError(result.error);
+          setNeedsPassword(Boolean(result.needsPassword));
+          setPassword("");
           return;
         }
         router.push("/admin/products");
@@ -179,6 +185,32 @@ export function ProductForm({
       {error && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3">
           <p className="text-sm text-danger">{error}</p>
+          {needsPassword && (
+            <form
+              className="flex w-full flex-wrap items-center gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                submit();
+              }}
+            >
+              <PasswordInput
+                name="confirm-password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Your admin password"
+                className="field w-64"
+              />
+              <button
+                type="submit"
+                disabled={pending || !password}
+                className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-canvas hover:bg-charcoal disabled:opacity-60"
+              >
+                Confirm price change
+              </button>
+            </form>
+          )}
           {stale && (
             <button
               type="button"

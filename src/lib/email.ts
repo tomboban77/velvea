@@ -932,6 +932,18 @@ export async function sendPasswordReset(data: {
   );
 }
 
+/**
+ * Second step of the admin sign-in. Returns the boolean: the caller refuses
+ * the sign-in when the code could not be sent.
+ */
+export async function sendAdminLoginCode(data: { email: string; code: string }): Promise<boolean> {
+  const body = `<p style="color:#514a40">Enter this code on the admin sign-in page. It works for 10 minutes.</p>
+  <p style="font-size:32px;letter-spacing:8px;font-weight:700;margin:18px 0">${escapeHtml(data.code)}</p>
+  <p style="color:#8a8072;font-size:12px;margin-top:14px">If you did not just sign in, someone has your password. Change it from the "Forgot your password?" link on the sign-in page.</p>`;
+  // The code stays out of the subject line, which shows on lock screens.
+  return send(data.email, "Your Velvea admin sign-in code", shell("Sign-in code", body, "en"));
+}
+
 export async function sendEmailVerification(data: {
   email: string;
   token: string;

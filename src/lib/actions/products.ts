@@ -4,10 +4,13 @@ import { revalidatePath } from "next/cache";
 import { notifyIndexNow } from "@/lib/indexnow";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getVerifiedAdmin } from "@/lib/auth";
+import { getVerifiedAdmin, verifyPassword } from "@/lib/auth";
 import { can, denialMessage, type Permission } from "@/lib/permissions";
 import { deleteImage } from "@/lib/cloudinary";
-import { toSlug } from "@/lib/utils";
+import { formatMoney, toSlug } from "@/lib/utils";
+import { rateLimit, rateLimitMessage } from "@/lib/rate-limit";
+import { sendOwnerAlert } from "@/lib/email";
+import { diffPrices, hasLargeDrop, pointLabel, type PricePoint } from "@/lib/price-guard";
 
 /**
  * Next strips thrown error messages from Server Action responses in
@@ -18,15 +21,24 @@ import { toSlug } from "@/lib/utils";
  */
 export type ActionResult<T = { id: string }> =
   | ({ ok: true } & T)
-  | { ok: false; error: string };
+  | { ok: false; error: string; needsPassword?: boolean };
 
 /** An error whose message is safe — and useful — to show the admin. */
 class AdminError extends Error {}
 
+/** The save is allowed, but only once the admin has typed their password again. */
+class PasswordRequired extends AdminError {}
+
 const SESSION_EXPIRED =
   "Your admin session expired. Open the dashboard in a new tab, sign in, then save again.";
 
-function failure(err: unknown, context: string): { ok: false; error: string } {
+function failure(
+  err: unknown,
+  context: string
+): { ok: false; error: string; needsPassword?: boolean } {
+  if (err instanceof PasswordRequired) {
+    return { ok: false, error: err.message, needsPassword: true };
+  }
   if (err instanceof AdminError) return { ok: false, error: err.message };
   if (err instanceof z.ZodError) {
     const issue = err.issues[0];
@@ -42,6 +54,110 @@ async function guard(permission: Permission) {
   if (!admin) throw new AdminError(SESSION_EXPIRED);
   if (!can(admin.role, permission)) throw new AdminError(denialMessage(permission));
   return admin;
+}
+
+type Admin = Awaited<ReturnType<typeof guard>>;
+
+const PRICE_DENIED =
+  "Only an administrator can change a price or put a product on sale. Your other edits are fine: " +
+  "set the price back, keep the product as a draft, or ask an administrator to save it.";
+
+/**
+ * The price rules, run before anything is written.
+ *
+ * Checkout charges whatever the database says, so a wrong price here is money
+ * lost on every order until somebody notices. Three checks:
+ *  - a price on a product that is on sale, and the act of putting a product on
+ *    sale, need products:price (ADMIN). STAFF can still prepare a draft with a
+ *    price, because an administrator has to publish it.
+ *  - nothing goes on sale at $0.
+ *  - a cut of more than 30% needs the password again, so an unlocked laptop or
+ *    a stolen session cookie is not enough to slash the catalogue.
+ */
+async function checkPriceRules(opts: {
+  admin: Admin;
+  points: PricePoint[];
+  wasActive: boolean;
+  willBeActive: boolean;
+  allPricesAfter: number[];
+  confirmPassword?: string;
+}) {
+  const { admin, points, wasActive, willBeActive } = opts;
+  const goingOnSale = willBeActive && !wasActive;
+  const touchesLivePrice = points.length > 0 && (wasActive || willBeActive);
+
+  if ((goingOnSale || touchesLivePrice) && !can(admin.role, "products:price")) {
+    throw new AdminError(PRICE_DENIED);
+  }
+
+  if (willBeActive) {
+    const newZero = points.some((p) => p.newCents === 0);
+    const anyZero = opts.allPricesAfter.some((c) => c === 0);
+    if (newZero || (goingOnSale && anyZero)) {
+      throw new AdminError(
+        "A product on sale cannot have a $0 price. Set every price above $0, or save it as a draft."
+      );
+    }
+  }
+
+  if (hasLargeDrop(points)) {
+    if (!opts.confirmPassword) {
+      throw new PasswordRequired(
+        "This save cuts a price by more than 30%. Enter your password to confirm it."
+      );
+    }
+    const limit = await rateLimit("priceConfirm", `admin:${admin.id}`);
+    if (!limit.ok) throw new PasswordRequired(rateLimitMessage(limit));
+    const row = await prisma.user.findUnique({
+      where: { id: admin.id },
+      select: { passwordHash: true },
+    });
+    if (!row?.passwordHash || !(await verifyPassword(opts.confirmPassword, row.passwordHash))) {
+      throw new PasswordRequired("That password is not correct. The price was not changed.");
+    }
+  }
+}
+
+function priceLogRows(admin: Admin, productId: string, productName: string, points: PricePoint[]) {
+  return points.map((p) => ({
+    productId,
+    productName: productName.slice(0, 300),
+    variantLabel: p.label,
+    oldCents: p.oldCents,
+    newCents: p.newCents,
+    userId: admin.id,
+    userEmail: admin.email,
+  }));
+}
+
+/**
+ * Tell the owner about a cut of more than 30%, and only that. Every change is
+ * in the PriceChange log; an email for each one mostly told the owner what
+ * they had just done themselves, and a repricing day would have spent the
+ * email quota order confirmations need. A deep cut is the change that costs
+ * money if it was not them. Awaited (a serverless function can be frozen the
+ * moment it returns) but never throws.
+ */
+async function alertPriceChange(
+  admin: Admin,
+  productId: string,
+  productName: string,
+  points: PricePoint[]
+) {
+  if (!hasLargeDrop(points)) return;
+  const lines = points.map((p) =>
+    p.oldCents === null
+      ? `${pointLabel(p)}: set to ${formatMoney(p.newCents)}`
+      : `${pointLabel(p)}: ${formatMoney(p.oldCents)} to ${formatMoney(p.newCents)}`
+  );
+  const who = admin.name ? `${admin.name} (${admin.email})` : admin.email;
+  await sendOwnerAlert(
+    `Price cut by more than 30%: ${productName}`,
+    `${who} saved "${productName}" with these price changes:\n\n${lines.join(
+      "\n"
+    )}\n\nIf you did not expect this, check the product and change that account's password.`,
+    `/admin/products/${productId}`
+  );
 }
 
 const localizedSchema = z.object({
@@ -120,11 +236,25 @@ export async function createProduct(input: ProductInput): Promise<ActionResult> 
 }
 
 async function createProductImpl(input: ProductInput): Promise<ActionResult> {
-  await guard("products:write");
+  const admin = await guard("products:write");
   const data = productSchema.parse(input);
+  const points = diffPrices(null, {
+    priceCents: data.priceCents,
+    variants: data.variants.map((v) => ({ label: v.label.en || v.label.fr, priceCents: v.priceCents })),
+  });
+  await checkPriceRules({
+    admin,
+    points,
+    wasActive: false,
+    willBeActive: data.status === "ACTIVE",
+    allPricesAfter: [data.priceCents, ...data.variants.map((v) => v.priceCents)],
+  });
   const slug = await uniqueSlug(data.slug || data.name.en || data.name.fr);
+  const productName = data.name.en || data.name.fr;
 
-  const product = await prisma.product.create({
+  // One transaction: a product must not exist without the record of who priced it.
+  const product = await prisma.$transaction(async (tx) => {
+    const created = await tx.product.create({
     data: {
       slug,
       name: { en: data.name.en, fr: data.name.fr || data.name.en },
@@ -172,9 +302,15 @@ async function createProductImpl(input: ProductInput): Promise<ActionResult> {
         })),
       },
     },
+    });
+    await tx.priceChange.createMany({
+      data: priceLogRows(admin, created.id, productName, points),
+    });
+    return created;
   });
 
   revalidatePath("/admin/products");
+  revalidatePath("/admin/price-log");
   revalidatePath("/", "layout");
   if (data.status === "ACTIVE") notifyIndexNow([`/products/${slug}`]);
   return { ok: true, id: product.id };
@@ -182,10 +318,12 @@ async function createProductImpl(input: ProductInput): Promise<ActionResult> {
 
 export async function updateProduct(
   productId: string,
-  input: ProductInput
+  input: ProductInput,
+  /** Only read when the save cuts a price by more than 30%. */
+  confirmPassword?: string
 ): Promise<ActionResult> {
   try {
-    return await updateProductImpl(productId, input);
+    return await updateProductImpl(productId, input, confirmPassword);
   } catch (err) {
     return failure(err, "updateProduct");
   }
@@ -193,18 +331,46 @@ export async function updateProduct(
 
 async function updateProductImpl(
   productId: string,
-  input: ProductInput
+  input: ProductInput,
+  confirmPassword?: string
 ): Promise<ActionResult> {
-  await guard("products:write");
+  const admin = await guard("products:write");
   const data = productSchema.parse(input);
-  const slug = data.slug ? await uniqueSlug(data.slug, productId) : undefined;
-  const before = await prisma.product.findUnique({ where: { id: productId }, select: { slug: true } });
+  const before = await prisma.product.findUnique({
+    where: { id: productId },
+    select: { slug: true, priceCents: true, status: true },
+  });
+  if (!before) throw new AdminError("This product no longer exists. Go back to the product list.");
 
   const existingVariants = await prisma.productVariant.findMany({
     where: { productId },
-    select: { id: true },
+    select: { id: true, priceCents: true },
   });
   const existingIds = new Set(existingVariants.map((v) => v.id));
+
+  // Compared against the stored prices, never against what the form says they
+  // were: the browser is not a witness to the old price.
+  const points = diffPrices(
+    { priceCents: before.priceCents, variants: existingVariants },
+    {
+      priceCents: data.priceCents,
+      variants: data.variants.map((v) => ({
+        id: v.id,
+        label: v.label.en || v.label.fr,
+        priceCents: v.priceCents,
+      })),
+    }
+  );
+  await checkPriceRules({
+    admin,
+    points,
+    wasActive: before.status === "ACTIVE",
+    willBeActive: data.status === "ACTIVE",
+    allPricesAfter: [data.priceCents, ...data.variants.map((v) => v.priceCents)],
+    confirmPassword,
+  });
+  const productName = data.name.en || data.name.fr;
+  const slug = data.slug ? await uniqueSlug(data.slug, productId) : undefined;
   const keptIds = new Set(
     data.variants.map((v) => v.id).filter((vid): vid is string => Boolean(vid) && existingIds.has(vid!))
   );
@@ -220,6 +386,11 @@ async function updateProductImpl(
   });
 
   await prisma.$transaction([
+    // Same transaction as the price itself, so neither lands without the other.
+    ...(points.length
+      ? [prisma.priceChange.createMany({ data: priceLogRows(admin, productId, productName, points) })]
+      : []),
+
     // Images and collection links are positional and carry no external
     // references, so replacing them wholesale is safe.
     prisma.productImage.deleteMany({ where: { productId } }),
@@ -279,11 +450,13 @@ async function updateProductImpl(
     }),
   ]);
 
+  await alertPriceChange(admin, productId, productName, points);
   revalidatePath("/admin/products");
+  revalidatePath("/admin/price-log");
   revalidatePath(`/admin/products/${productId}`);
   revalidatePath("/", "layout");
   // A rename changes both URLs: the old one now 404s, the new one is new.
-  notifyIndexNow([...new Set([before?.slug, slug].filter((s): s is string => Boolean(s)))].map((s) => `/products/${s}`));
+  notifyIndexNow([...new Set([before.slug, slug].filter((s): s is string => Boolean(s)))].map((s) => `/products/${s}`));
   return { ok: true, id: productId };
 }
 
@@ -314,8 +487,23 @@ export async function setProductStatus(
   status: "DRAFT" | "ACTIVE" | "ARCHIVED"
 ): Promise<ActionResult> {
   try {
-    await guard("products:write");
+    const admin = await guard("products:write");
     const parsed = z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]).parse(status);
+    if (parsed === "ACTIVE") {
+      // Publishing is the moment a price starts being charged: same rules as a save.
+      const current = await prisma.product.findUnique({
+        where: { id: productId },
+        select: { status: true, priceCents: true, variants: { select: { priceCents: true } } },
+      });
+      if (!current) throw new AdminError("This product no longer exists.");
+      await checkPriceRules({
+        admin,
+        points: [],
+        wasActive: current.status === "ACTIVE",
+        willBeActive: true,
+        allPricesAfter: [current.priceCents, ...current.variants.map((v) => v.priceCents)],
+      });
+    }
     const updated = await prisma.product.update({ where: { id: productId }, data: { status: parsed } });
     notifyIndexNow([`/products/${updated.slug}`]);
     revalidatePath("/admin/products");

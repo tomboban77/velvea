@@ -28,6 +28,11 @@ export type RateLimitRule = {
 /** Named rules, so limits live in one place instead of scattered magic numbers. */
 export const RATE_LIMITS = {
   adminLogin: { limit: 5, windowSeconds: 15 * 60 },
+  // Guesses at the emailed sign-in code. A 6-digit code has a million values;
+  // five tries per quarter hour, per account and per IP, keeps guessing hopeless.
+  adminCode: { limit: 5, windowSeconds: 15 * 60 },
+  // Password re-entry before a large price cut, per admin account.
+  priceConfirm: { limit: 5, windowSeconds: 15 * 60 },
   customerLogin: { limit: 10, windowSeconds: 15 * 60 },
   customerRegister: { limit: 5, windowSeconds: 60 * 60 },
   passwordReset: { limit: 5, windowSeconds: 60 * 60 },

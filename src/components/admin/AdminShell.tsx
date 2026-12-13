@@ -14,6 +14,7 @@ import {
   Gift,
   Building2,
   Handshake,
+  History,
   MessageSquareText,
   Newspaper,
   Settings,
@@ -44,6 +45,7 @@ const NAV: {
 }[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/admin/products", label: "Products", icon: Package },
+  { href: "/admin/price-log", label: "Price history", icon: History, permission: "products:price" },
   { href: "/admin/collections", label: "Collections", icon: FolderTree },
   { href: "/admin/homepage", label: "Homepage", icon: Home, permission: "settings:write" },
   { href: "/admin/builder", label: "Custom Builder", icon: Blocks },
