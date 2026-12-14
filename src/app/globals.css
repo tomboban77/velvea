@@ -869,14 +869,26 @@ select.field {
     align-items: center;
     /* seven tiles, stepping down more steeply than on desktops so the centre
        baskets get the width: 1 + 2×0.78 + 2×0.6 + 2×0.46 lead-widths plus six gaps */
-    --lead: min(calc(100cqh - var(--caption)), calc((100cqw - 6 * var(--gap)) / 4.68));
+    --n-gaps: 6;
+    --sides: 3.68; /* the six side tiles, in lead-widths */
+    --lead: min(calc(100cqh - var(--caption)), calc((100cqw - var(--n-gaps) * var(--gap)) / (1 + var(--sides))));
+    /* What the side tiles share once the lead has its width. On a monitor that
+       is wide but not tall (ultrawide, or a short browser window) the lead is
+       capped by the height, and sizing the side tiles as fixed fractions of it
+       left the row short of both edges (owner's screenshot, 14 Dec 2026). They
+       now split the remaining width in the same proportions, never larger than
+       the lead; on a width-bound row this works out to the same sizes as before. */
+    --rest: calc(100cqw - var(--n-gaps) * var(--gap) - var(--lead));
   }
-  .hero-tile:not(.is-lead) figure { width: calc(var(--lead) * 0.78); height: calc(var(--lead) * 0.78); }
-  .hero-tile.is-outer figure { width: calc(var(--lead) * 0.6); height: calc(var(--lead) * 0.6); }
+  .hero-tile:not(.is-lead) figure { --side: min(var(--lead), calc(var(--rest) * 0.78 / var(--sides))); width: var(--side); height: var(--side); }
+  .hero-tile.is-outer figure { --side: min(var(--lead), calc(var(--rest) * 0.6 / var(--sides))); }
   .hero-tile.is-edge { display: block; }
-  .hero-tile.is-edge figure { width: calc(var(--lead) * 0.46); height: calc(var(--lead) * 0.46); }
-  .hero-shelf[data-count="5"] { --lead: min(calc(100cqh - var(--caption)), calc((100cqw - 4 * var(--gap)) / 3.76)); }
-  .hero-shelf[data-count="6"] { --lead: min(calc(100cqh - var(--caption)), calc((100cqw - 5 * var(--gap)) / 4.22)); }
+  .hero-tile.is-edge figure { --side: min(var(--lead), calc(var(--rest) * 0.46 / var(--sides))); }
+  .hero-shelf[data-count="2"] { --n-gaps: 1; --sides: 0.78; }
+  .hero-shelf[data-count="3"] { --n-gaps: 2; --sides: 1.56; }
+  .hero-shelf[data-count="4"] { --n-gaps: 3; --sides: 2.16; }
+  .hero-shelf[data-count="5"] { --n-gaps: 4; --sides: 2.76; }
+  .hero-shelf[data-count="6"] { --n-gaps: 5; --sides: 3.22; }
 }
 /* shorter desktop viewports: tighten the copy so the shelf keeps its size */
 @media (min-width: 768px) and (max-height: 960px) {
