@@ -48,6 +48,9 @@ import { sendGiftsFromBritishColumbia } from "./send-gifts-from-british-columbia
 import { sendGiftsFromAlberta } from "./send-gifts-from-alberta";
 import { sendGiftsFromQuebec } from "./send-gifts-from-quebec";
 import { sendGiftsFromManitoba } from "./send-gifts-from-manitoba";
+import { lohriSankrantiPongalGifts } from "./lohri-sankranti-pongal-gifts";
+import { dryJanuaryGifts } from "./dry-january-gifts";
+import { valentinesDayGifts } from "./valentines-day-gifts";
 
 /**
  * Guides cross-link to each other, so adding one means checking the others
@@ -104,6 +107,9 @@ export const GUIDES: GuideSeed[] = [
   sendGiftsFromAlberta,
   sendGiftsFromQuebec,
   sendGiftsFromManitoba,
+  lohriSankrantiPongalGifts,
+  dryJanuaryGifts,
+  valentinesDayGifts,
 ];
 
 /**
