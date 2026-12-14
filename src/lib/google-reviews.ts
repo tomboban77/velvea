@@ -25,13 +25,13 @@ export type GoogleReview = {
 };
 
 /** The figures Google shows at the top of the profile. */
-export const GOOGLE_RATING = { average: 5.0, count: 31 };
+export const GOOGLE_RATING = { average: 5.0, count: 32 };
 
 /**
  * The carousel shows these in this order, so the list is the running order:
  * the owner picks which reviews lead. The first seven are from 29 Oct 2026;
  * the next five were added 8 Nov 2026, five more on 14 Nov 2026, six on
- * 22 Nov 2026, five on 29 Nov 2026, two on 5 Dec 2026 and the last two on 9 Dec 2026, each time to the end of the list. Names Google shows in
+ * 22 Nov 2026, five on 29 Nov 2026, two on 5 Dec 2026, two on 9 Dec 2026 and the last one on 13 Dec 2026, each time to the end of the list. Names Google shows in
  * capitals or lowercase (PRACHI PAL, ADARSH REDDY, angela binny, keshav yadav, shradhdha parekh) are written in
  * normal case so the cards match.
  */
@@ -231,5 +231,14 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     date: "2026-12-08",
     rating: 5,
     text: "Amazing experience! Designed a custom package for a client going out on maternity leave. Extremely helpful and responsive from our first conversation to delivery. I would highly recommend them",
+  },
+  // Posted 13 Dec 2026. The review names no product; the owner said the order
+  // (11 Dec) was The Ever After Wedding Gift Basket, which is where the
+  // on-site copy lives. The customer wrote it as two paragraphs.
+  {
+    author: "Cyzac",
+    date: "2026-12-13",
+    rating: 5,
+    text: "I had a wonderful experience with Velvea Gift Hampers! I booked a special hamper for an important occasion, and they did an absolutely fantastic job. What I loved most was how beautifully they understood and incorporated both my taste and my partner’s preferences into the hamper. The attention to detail, thoughtful presentation, and personal touch made the whole experience even more special.\n\nHighly impressed with their service and creativity.",
   },
 ];

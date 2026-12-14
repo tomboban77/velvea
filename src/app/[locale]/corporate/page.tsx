@@ -194,6 +194,17 @@ export default async function CorporatePage({ params }: { params: Promise<{ loca
               </li>
             ))}
           </ul>
+          {/* The PDF catalogue is sent on request, not hosted: its prices and
+              contents are confirmed per quote, so a public copy would go stale. */}
+          <p className="mt-10 text-sm text-ink-soft">
+            {t("catalogueNote")}{" "}
+            <a
+              href={`mailto:${email}?subject=${encodeURIComponent(t("catalogueSubject"))}`}
+              className="font-semibold text-violet-deep underline"
+            >
+              {t("catalogueLink")}
+            </a>
+          </p>
         </section>
       )}
 

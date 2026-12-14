@@ -201,6 +201,17 @@ const REVIEWS: Row[] = [
   // Given as 4.5 stars. The rating column is whole stars, and the owner chose
   // to round down (10 Dec 2026) so the site never shows more than the customer gave.
   { product: "European Grand Collection Gift Basket", author: "Sangeerth", rating: 4, date: "2026-12-08", body: "Loved the selection of European treats and the way everything was put together. A lovely choice for gifting on special occasions. Would definitely order again." },
+
+  // Twelfth list, supplied 13 Dec 2026 from the Google profile (posted that
+  // day). The review names no product; the owner said the order, placed
+  // 11 Dec, was this wedding basket. Google shows him as "Cyzac"; the owner
+  // gave his name as Cyril Zazharia, the same customer as the earlier
+  // Christmas Red & Gold review.
+  { product: "The Ever After Wedding Gift Basket", author: "Cyril Zazharia", rating: 5, date: "2026-12-13", body: "I had a wonderful experience with Velvea Gift Hampers! I booked a special hamper for an important occasion, and they did an absolutely fantastic job. What I loved most was how beautifully they understood and incorporated both my taste and my partner’s preferences into the hamper. The attention to detail, thoughtful presentation, and personal touch made the whole experience even more special.\n\nHighly impressed with their service and creativity." },
+  // Supplied the same day by the owner with product, rating and date: a second
+  // order from the same customer as the row above. The owner typed it out with typos
+  // and asked for them to be fixed (13 Dec 2026).
+  { product: "The Golden Signature Gourmet Gift Box", author: "Cyril Zazharia", rating: 5, date: "2026-12-09", body: "Loved the Christmas hamper I bought from Velvea for my church function and everyone loved it. Highly recommend it." },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */

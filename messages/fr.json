@@ -240,7 +240,10 @@
     "inc3Sub": "Les bureaux un jour, les domiciles un autre. Chaque adresse a sa propre date.",
     "chaptersEyebrow": "Magasiner par programme",
     "chaptersTitle": "Faites votre sélection dans la collection en ligne.",
-    "chaptersLede": "Aucun catalogue qui se périme. Chaque collection montre ce qui est offert aujourd'hui, aux prix d'aujourd'hui.",
+    "chaptersLede": "Chaque collection montre ce qui est offert aujourd'hui, aux prix d'aujourd'hui.",
+    "catalogueNote": "Besoin d'un document à faire circuler au bureau ? Nous avons un catalogue PDF de paniers d'entreprise avec les prix, en anglais pour le moment.",
+    "catalogueLink": "Écrivez-nous et nous vous l'enverrons",
+    "catalogueSubject": "Demande de catalogue d'entreprise",
     "chapterMeta": "{count, plural, one {# panier} other {# paniers}} · dès {price}",
     "shopOnline": "Magasiner",
     "browseAll": "Voir tous les paniers",
@@ -282,6 +285,10 @@
       {
         "q": "Pouvons-nous ajouter notre logo ?",
         "a": "Oui. Toute commande d'entreprise peut inclure une carte imprimée à votre logo et un message différent pour chaque destinataire. Parlez-nous de vos autres idées dans votre demande de devis."
+      },
+      {
+        "q": "Avez-vous un catalogue à faire circuler à l'interne ?",
+        "a": "Oui. Nous avons un catalogue PDF de paniers d'entreprise avec les prix, conçu pour être transmis à la personne qui approuve la dépense. Il est en anglais pour le moment. Écrivez-nous ou mentionnez-le dans votre demande de devis et nous vous l'enverrons en un jour ouvrable."
       },
       {
         "q": "Quand aurons-nous une réponse ?",

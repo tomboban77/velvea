@@ -240,7 +240,10 @@
     "inc3Sub": "Offices on one day, homes on another. Each address gets its own date.",
     "chaptersEyebrow": "Shop by programme",
     "chaptersTitle": "Shortlist from the live collection.",
-    "chaptersLede": "No catalogue to go out of date. Each collection shows what is available today, at today's prices.",
+    "chaptersLede": "Each collection shows what is available today, at today's prices.",
+    "catalogueNote": "Need something to pass around the office? We have a PDF catalogue of corporate hampers with prices.",
+    "catalogueLink": "Email us and we will send it",
+    "catalogueSubject": "Corporate catalogue request",
     "chapterMeta": "{count, plural, one {# basket} other {# baskets}} · from {price}",
     "shopOnline": "Shop online",
     "browseAll": "Browse all baskets",
@@ -282,6 +285,10 @@
       {
         "q": "Can we add our logo?",
         "a": "Yes. Any corporate order can include a printed card with your logo and a different message for each recipient. Tell us about anything else you have in mind in your quote request."
+      },
+      {
+        "q": "Do you have a catalogue we can share internally?",
+        "a": "Yes. We have a PDF catalogue of corporate hampers with prices, made to be forwarded to whoever approves the spend. Email us or mention it in your quote request and we will send it within one business day."
       },
       {
         "q": "How quickly will we hear back?",
