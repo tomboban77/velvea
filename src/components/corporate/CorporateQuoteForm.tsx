@@ -62,7 +62,7 @@ export function CorporateQuoteForm() {
 
   return (
     <form onSubmit={submit} className="relative rounded-lg border border-line bg-white p-6 sm:p-8">
-      <Honeypot name="website" value={f.website} onChange={(v) => set("website", v)} />
+      <Honeypot value={f.website} onChange={(v) => set("website", v)} />
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label">{fr ? "Entreprise" : "Company"} *</label>

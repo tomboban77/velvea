@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useCart } from "@/components/cart/CartProvider";
+import { useCart, CHECKOUT_DRAFT_KEY } from "@/components/cart/CartProvider";
 
 /**
  * Empties the bag once the customer is back from Stripe with a paid order.
@@ -27,6 +27,12 @@ export function ClearBagOnPaid({ orderNumber }: { orderNumber: string }) {
       window.localStorage.setItem(key, "1");
     } catch {
       // Storage blocked: the bag only lives in memory then, so emptying it is safe.
+    }
+    // The recipient and card message belong to the order just paid for.
+    try {
+      window.sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);
+    } catch {
+      /* storage blocked: nothing was kept */
     }
     clear();
   }, [hydrated, orderNumber, clear]);

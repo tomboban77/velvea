@@ -69,7 +69,7 @@ export function BrandPartnerForm() {
 
   return (
     <form id="partner-form" onSubmit={submit} className="relative rounded-lg border border-line bg-white p-6 sm:p-8">
-      <Honeypot name="company" value={f.company} onChange={(v) => set("company", v)} />
+      <Honeypot value={f.company} onChange={(v) => set("company", v)} />
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label">{fr ? "Marque" : "Brand name"} *</label>

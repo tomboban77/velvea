@@ -124,13 +124,48 @@ export function normalizeCity(city: string): string {
 }
 
 /**
+ * Undo the usual slip in a postal code: the letter O typed for a zero, or I or
+ * L for a one, where a digit belongs. "L5B OB9" for L5B 0B9 was refused with
+ * "enter the full postal code" although every character was there. Digits sit
+ * at the 2nd, 4th and 6th places, and none of the three letters can be a
+ * digit, so the swap is never a guess. Takes the cleaned, upper-case code.
+ */
+export function fixPostalTypos(cleaned: string): string {
+  return cleaned
+    .split("")
+    .map((ch, i) => (i % 2 === 1 && i < 6 ? (ch === "O" ? "0" : ch === "I" || ch === "L" ? "1" : ch) : ch))
+    .join("");
+}
+
+/**
  * A full Canadian postal code, "A1A 1A1", or null. Canada Post never uses D, F,
  * I, O, Q or U, and never starts a code with W or Z, so those are typos.
  */
 export function normalizePostalCode(raw: string): string | null {
-  const s = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const s = fixPostalTypos(raw.toUpperCase().replace(/[^A-Z0-9]/g, ""));
   if (!/^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\d[ABCEGHJ-NPRSTV-Z]\d$/.test(s)) return null;
   return `${s.slice(0, 3)} ${s.slice(3)}`;
+}
+
+/** Letters to change, add or drop to turn one word into the other. */
+function editDistance(a: string, b: string): number {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+/** The typed city is this name misspelt, or this name with more words around it. */
+function closeTo(typed: string, name: string): boolean {
+  if (name.length >= 6 && typed.includes(name)) return true;
+  // Short names get no slack: "Ajax", "York" and "King" are a letter from too much.
+  const slack = name.length >= 8 ? 2 : name.length >= 6 ? 1 : 0;
+  return slack > 0 && Math.abs(typed.length - name.length) <= slack && editDistance(typed, name) <= slack;
 }
 
 export type CityCheck =
@@ -148,6 +183,14 @@ export function checkCityForPostal(city: string, fsa: string, localZone: boolean
 
   if (here.length) {
     if (here.some((p) => p.names.some((n) => normalizeCity(n) === typed))) return { ok: true };
+    // A slip of the keyboard is not a wrong city. "Missisauga" or "Mississauga
+    // Ontario Canada" with a Mississauga postal code used to be turned away at
+    // the pay button. A name that is exactly another place we list ("Milton"
+    // is one letter from "Malton") is never treated as a typo.
+    const elsewhere = LOCAL_PLACES.some((p) => p.names.some((n) => normalizeCity(n) === typed));
+    if (!elsewhere && here.some((p) => p.names.some((n) => closeTo(typed, normalizeCity(n))))) {
+      return { ok: true };
+    }
     return { ok: false, reason: "mismatch", expected: [...new Set(here.map((p) => p.names[0]))] };
   }
   if (localZone) return { ok: false, reason: "unknown-local" };

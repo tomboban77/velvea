@@ -499,7 +499,15 @@
     "enterPostal": "Entrez un code postal",
     "chooseLocal": "Choisissez la livraison locale ou le ramassage",
     "pay": "Payer {amount}",
-    "finalNote": "Les taxes et la livraison sont finalisées sur cette page. Vous pouvez tout vérifier avant de payer."
+    "finalNote": "Les taxes et la livraison sont finalisées sur cette page. Vous pouvez tout vérifier avant de payer.",
+    "checkingOptions": "Nous vérifions les options de livraison pour ce code postal. Choisissez-en une, puis réessayez.",
+    "sameDayDateHint": "La livraison le jour même arrive aujourd'hui. Pour une autre date, choisissez la livraison locale.",
+    "pickDateInstead": "Choisir une date",
+    "quoteFailed": "Nous n'avons pas pu charger les options de livraison. Actualisez la page : vos renseignements sont conservés.",
+    "refreshPage": "Actualiser la page",
+    "optionsUnavailable": "Options de livraison indisponibles",
+    "checkPostal": "Vérifiez le code postal",
+    "chooseMethod": "Choisissez un mode de livraison"
   },
   "cart": {
     "remove": "Retirer",

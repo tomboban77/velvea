@@ -241,7 +241,7 @@ export function CustomBasketRequestForm({
 
   return (
     <form ref={formRef} onSubmit={submit} noValidate className="relative rounded-lg border border-line bg-white p-6 sm:p-8">
-      <Honeypot name="website" value={website} onChange={setWebsite} />
+      <Honeypot value={website} onChange={setWebsite} />
 
       {product && (
         <div className="mb-7 rounded-lg border border-line bg-cream/60 p-4">

@@ -80,6 +80,12 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "velvea_cart_v1";
+/**
+ * What the customer has typed at checkout, kept for this tab only so a refresh
+ * or a trip back from the payment page does not empty the form. Lives here
+ * because both the checkout form and the paid-order cleanup need it.
+ */
+export const CHECKOUT_DRAFT_KEY = "velvea_checkout_draft_v1";
 
 /** Baskets that still fit in the bag, leaving out one line's own quantity. */
 function roomFor(items: CartItem[], exceptId?: string): number {

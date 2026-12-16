@@ -14,6 +14,14 @@ describe("normalizePostalCode", () => {
     expect(normalizePostalCode(" L5B-1M2 ")).toBe("L5B 1M2");
   });
 
+  it("reads the letter O as a zero, and I or L as a one, where a digit belongs", () => {
+    expect(normalizePostalCode("L5B OB9")).toBe("L5B 0B9");
+    expect(normalizePostalCode("l5b ob9")).toBe("L5B 0B9");
+    expect(normalizePostalCode("L5B IMl")).toBe("L5B 1M1");
+    // A letter place is left alone: O is not a letter Canada Post uses.
+    expect(normalizePostalCode("L5O 1M2")).toBeNull();
+  });
+
   it("refuses partial codes and letters Canada Post never uses", () => {
     expect(normalizePostalCode("L5B")).toBeNull();
     expect(normalizePostalCode("L5B 1M")).toBeNull();
@@ -37,6 +45,19 @@ describe("checkCityForPostal", () => {
     expect(checkCityForPostal("Scarborough", "M1B", true)).toEqual({ ok: true });
     expect(checkCityForPostal("Woodbridge", "L4L", true)).toEqual({ ok: true });
     expect(checkCityForPostal("Thornhill", "L3T", true)).toEqual({ ok: true });
+  });
+
+  it("forgives a misspelt city and extra words around the right one", () => {
+    expect(checkCityForPostal("Missisauga", "L5B", true)).toEqual({ ok: true });
+    expect(checkCityForPostal("Mississuaga", "L5B", true)).toEqual({ ok: true });
+    expect(checkCityForPostal("Mississauga Ontario Canada", "L5B", true)).toEqual({ ok: true });
+    expect(checkCityForPostal("Bramton", "L6P", true)).toEqual({ ok: true });
+  });
+
+  it("never reads another listed place as a typo", () => {
+    // Milton is one letter from Malton, which is a Mississauga neighbourhood.
+    expect(checkCityForPostal("Milton", "L4T", true)).toMatchObject({ reason: "mismatch" });
+    expect(checkCityForPostal("Acton", "L7C", true)).toMatchObject({ reason: "mismatch" });
   });
 
   it("refuses a cheaper zone's postal code on an address in another city", () => {

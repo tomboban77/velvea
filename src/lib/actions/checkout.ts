@@ -89,15 +89,20 @@ async function supersedePendingCheckouts(userId?: string | null) {
   }
 }
 
+// Everything typed is trimmed before it is measured: a space left behind by a
+// phone keyboard or by autofill must not fail a field the customer filled in.
 const addressSchema = z.object({
-  fullName: z.string().min(1).max(120),
-  line1: z.string().min(1).max(160),
-  line2: z.string().max(160).optional().default(""),
-  city: z.string().min(1).max(80),
-  province: z.string().min(2).max(2),
-  postalCode: z.string().min(3).max(12),
+  fullName: z.string().trim().min(1).max(120),
+  line1: z.string().trim().min(1).max(160),
+  line2: z.string().trim().max(160).optional().default(""),
+  city: z.string().trim().min(1).max(80),
+  // Only a hint: delivery reads the province off the postal code, and pickup
+  // sends the studio's own from settings, which may be spelt out in full.
+  province: z.string().trim().max(40).optional().default("ON"),
+  // Its shape is judged below, where the customer can be told what is wrong.
+  postalCode: z.string().trim().max(20),
   country: z.string().max(2).default("CA"),
-  phone: z.string().max(40).optional().default(""),
+  phone: z.string().trim().max(40).optional().default(""),
 });
 
 /**
@@ -111,33 +116,37 @@ const customConfigSchema = z.object({
   note: z.string().max(300).optional().default(""),
 });
 
+// The bag lives in the browser's storage as JSON, where an empty value can come
+// back as null rather than missing, so every optional field accepts both. A
+// null used to fail the whole order with "complete all required fields".
 const itemSchema = z.object({
-  productId: z.string().optional(),
-  variantId: z.string().optional(),
-  slug: z.string().optional(),
-  name: z.string().max(200),
+  productId: z.string().nullish(),
+  variantId: z.string().nullish(),
+  slug: z.string().nullish(),
+  name: z.string().max(300),
   unitPriceCents: z.number().int().nonnegative(),
   quantity: z.number().int().min(1).max(99),
-  isCustom: z.boolean().optional(),
+  isCustom: z.boolean().nullish(),
   customConfig: z.unknown().optional(),
-  image: z.string().max(500).optional(),
+  // Only shown back for a custom basket, so an odd value is dropped, not refused.
+  image: z.string().max(1000).nullish().catch(undefined),
   /** Per-basket message card. Falls back to the order-level message. */
-  giftMessage: z.string().max(300).optional(),
+  giftMessage: z.string().max(300).nullish(),
   /** Upgrade to a full-size store greeting card; the fee is re-read from settings. */
-  premiumCard: z.boolean().optional(),
+  premiumCard: z.boolean().nullish(),
   /** The fee the cart showed, so a change is surfaced rather than silently charged. */
-  cardFeeCents: z.number().int().nonnegative().optional(),
+  cardFeeCents: z.number().int().nonnegative().nullish(),
 });
 
 const checkoutSchema = z.object({
-  email: z.string().email().max(200),
-  phone: z.string().max(40).optional().default(""),
+  email: z.string().trim().max(200).pipe(z.email()),
+  phone: z.string().trim().max(40).optional().default(""),
   deliveryMethod: z.enum(["SHIPPING", "LOCAL_SAMEDAY", "LOCAL_STANDARD", "PICKUP"]),
   shipping: addressSchema,
-  giftMessage: z.string().max(500).optional().default(""),
-  deliveryDate: z.string().max(10).optional().default(""),
-  deliveryNotes: z.string().max(500).optional().default(""),
-  discountCode: z.string().max(40).optional().default(""),
+  giftMessage: z.string().trim().max(500).optional().default(""),
+  deliveryDate: z.string().trim().max(10).optional().default(""),
+  deliveryNotes: z.string().trim().max(500).optional().default(""),
+  discountCode: z.string().trim().max(40).optional().default(""),
   locale: z.enum(["en", "fr"]).optional().default("en"),
   items: z.array(itemSchema).min(1).max(40),
   /** Honeypot — a real browser leaves it empty; bots fill every field. */
@@ -828,18 +837,79 @@ export type CheckoutResult =
   | { ok: true; mode: "offline"; orderNumber: string; token: string }
   | { ok: false; error: string; changes?: CartChange[] };
 
+const FIELD_LABELS: Record<string, [en: string, fr: string]> = {
+  email: ["email address", "adresse courriel"],
+  phone: ["phone number", "numéro de téléphone"],
+  "shipping.fullName": ["recipient's full name", "nom complet du destinataire"],
+  "shipping.line1": ["street address", "adresse municipale"],
+  "shipping.line2": ["apartment or suite", "appartement ou bureau"],
+  "shipping.city": ["city", "ville"],
+  "shipping.postalCode": ["postal code", "code postal"],
+  "shipping.phone": ["phone number", "numéro de téléphone"],
+  giftMessage: ["gift message", "message cadeau"],
+  deliveryDate: ["delivery date", "date de livraison"],
+  deliveryNotes: ["delivery notes", "notes de livraison"],
+  discountCode: ["discount code", "code de rabais"],
+};
+
+/**
+ * Names the field that failed. The old reply to every failure was "Please
+ * complete all required fields", which sent customers who had filled in
+ * everything back over a form with nothing visibly wrong on it.
+ */
+function describeInvalidInput(error: z.ZodError, locale: string): string {
+  const issue = error.issues[0];
+  const path = issue?.path.join(".") ?? "";
+  if (path.startsWith("items")) {
+    return say(
+      locale,
+      "Something in your bag couldn't be read. Please remove it, add it again and retry.",
+      "Un article de votre sac n'a pas pu être lu. Veuillez le retirer, l'ajouter de nouveau et réessayer."
+    );
+  }
+  const label = FIELD_LABELS[path];
+  if (!label) {
+    return say(
+      locale,
+      "We couldn't read your order details. Please refresh the page and try again.",
+      "Nous n'avons pas pu lire les détails de votre commande. Veuillez actualiser la page et réessayer."
+    );
+  }
+  if (issue.code === "too_big") {
+    return say(
+      locale,
+      `The ${label[0]} is too long. Please shorten it and try again.`,
+      `Ce champ est trop long : ${label[1]}. Veuillez le raccourcir et réessayer.`
+    );
+  }
+  if (issue.code === "too_small") {
+    return say(
+      locale,
+      `Please enter the ${label[0]}.`,
+      `Veuillez remplir ce champ : ${label[1]}.`
+    );
+  }
+  return say(
+    locale,
+    `Please check the ${label[0]}.`,
+    `Veuillez vérifier ce champ : ${label[1]}.`
+  );
+}
+
 export async function createCheckout(rawInput: CheckoutInput): Promise<CheckoutResult> {
-  let input: z.infer<typeof checkoutSchema>;
-  try {
-    input = checkoutSchema.parse(rawInput);
-  } catch {
+  const parsed = checkoutSchema.safeParse(rawInput);
+  if (!parsed.success) {
     // The parse failed, so the locale is read off the raw input.
     const rawLocale = (rawInput as { locale?: unknown } | null)?.locale === "fr" ? "fr" : "en";
-    return {
-      ok: false,
-      error: say(rawLocale, "Please complete all required fields.", "Veuillez remplir tous les champs obligatoires."),
-    };
+    // Which field and why, never what was typed: this is the only trace of an
+    // order that was turned away before it existed.
+    console.error(
+      "[checkout] input refused:",
+      parsed.error.issues.map((i) => `${i.path.join(".")} (${i.code})`).join(", ")
+    );
+    return { ok: false, error: describeInvalidInput(parsed.error, rawLocale) };
   }
+  const input = parsed.data;
 
   const locale = input.locale;
 
@@ -956,8 +1026,8 @@ export async function createCheckout(rawInput: CheckoutInput): Promise<CheckoutR
     const addressProblem = !postalCode
       ? say(
           locale,
-          "Please enter the full postal code, for example L5B 1M2.",
-          "Veuillez entrer le code postal complet, par exemple L5B 1M2."
+          "Please check the postal code. It should be six characters, letters and numbers alternating, for example L5B 1M2.",
+          "Veuillez vérifier le code postal. Il compte six caractères, lettres et chiffres en alternance, par exemple L5B 1M2."
         )
       : !cityCheck || cityCheck.ok
       ? null

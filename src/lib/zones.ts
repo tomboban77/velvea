@@ -1,5 +1,6 @@
 import { prisma } from "./prisma";
 import type { DeliveryZone, DeliveryMethod } from "@prisma/client";
+import { fixPostalTypos } from "./address-check";
 
 /**
  * Delivery zone resolution.
@@ -44,7 +45,9 @@ export function toFsa(postalCode: string | undefined | null): string | null {
   if (!postalCode) return null;
   const cleaned = postalCode.toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (cleaned.length < 3) return null;
-  const fsa = cleaned.slice(0, 3);
+  // Same correction checkout applies to the whole code, so the quote and the
+  // charge agree about a code typed with the letter O for a zero.
+  const fsa = fixPostalTypos(cleaned.slice(0, 3));
   // Every Canadian FSA is letter-digit-letter. Anything else is a typo or a
   // US ZIP, and must not be routed as though it were an address we serve.
   return /^[A-Z]\d[A-Z]$/.test(fsa) ? fsa : null;

@@ -14,6 +14,7 @@ import {
   isAdminRole,
 } from "@/lib/auth";
 import { rateLimitBoth, rateLimitMessage } from "@/lib/rate-limit";
+import { HONEYPOT_FIELD } from "@/lib/honeypot";
 import { issueToken, consumeToken } from "@/lib/tokens";
 import { sendPasswordReset, sendEmailVerification, sendAdminLoginCode } from "@/lib/email";
 import {
@@ -94,7 +95,7 @@ function field(formData: FormData, name: string): string {
 
 /** Bots fill every input; a real browser leaves the hidden one empty. */
 function trippedHoneypot(formData: FormData): boolean {
-  return Boolean(String(formData.get("company") || "").trim());
+  return Boolean(String(formData.get(HONEYPOT_FIELD) || "").trim());
 }
 
 // ---------------------------------------------------------------------------

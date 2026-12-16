@@ -499,7 +499,15 @@
     "enterPostal": "Enter a postal code",
     "chooseLocal": "Choose local delivery or pickup",
     "pay": "Pay {amount}",
-    "finalNote": "Taxes and delivery are finalized on this page. You can review everything before paying."
+    "finalNote": "Taxes and delivery are finalized on this page. You can review everything before paying.",
+    "checkingOptions": "We're checking delivery options for that postal code. Choose one, then try again.",
+    "sameDayDateHint": "Same-day delivery arrives today. Need it on another day? Choose local delivery and pick your date.",
+    "pickDateInstead": "Pick a date instead",
+    "quoteFailed": "We couldn't load the delivery options. Refresh the page: your details are saved.",
+    "refreshPage": "Refresh the page",
+    "optionsUnavailable": "Delivery options didn't load",
+    "checkPostal": "Check the postal code",
+    "chooseMethod": "Choose a delivery method"
   },
   "cart": {
     "remove": "Remove",

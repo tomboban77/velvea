@@ -62,7 +62,9 @@ export type DeliveryQuote =
     };
 
 const quoteSchema = z.object({
-  postalCode: z.string().max(12),
+  // Cut, not refused: autofill can drop a whole address line in the postal
+  // field, and a thrown quote left the page asking for a postal code forever.
+  postalCode: z.string().transform((s) => s.trim().slice(0, 12)),
   subtotalCents: z.number().int().nonnegative().max(100_000_00),
   itemCount: z.number().int().min(0).max(999),
   productIds: z.array(z.string().max(40)).max(40).default([]),

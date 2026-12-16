@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { Lock, Truck, Clock, MapPin, Store, Tag, Check, Loader2, ShoppingBag, Gift, AlertTriangle } from "lucide-react";
-import { useCart, lineUnitCents } from "@/components/cart/CartProvider";
+import { useCart, lineUnitCents, CHECKOUT_DRAFT_KEY } from "@/components/cart/CartProvider";
 import { createCheckout, validateDiscountCode, type CartChange } from "@/lib/actions/checkout";
 import { quoteDelivery, type DeliveryQuote } from "@/lib/actions/delivery";
 import { Honeypot } from "@/components/ui/Honeypot";
@@ -112,6 +112,64 @@ export function CheckoutForm({
   });
   // "" means the customer is typing an address rather than using a saved one.
   const [savedId, setSavedId] = useState(defaultSaved?.id ?? "");
+
+  // --- Draft ---------------------------------------------------------------
+  // Kept for this tab so a refresh, or coming back from the payment page
+  // without paying, does not hand the customer an empty form to fill again.
+  const [draftReady, setDraftReady] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(CHECKOUT_DRAFT_KEY);
+      const draft = raw ? (JSON.parse(raw) as { f?: Record<string, unknown>; savedId?: unknown }) : null;
+      if (draft?.f && typeof draft.f === "object") {
+        const kept = draft.f;
+        setF((p) => {
+          const next = { ...p };
+          for (const k of Object.keys(p) as (keyof typeof p)[]) {
+            const v = kept[k];
+            if (typeof v === "string" && v) next[k] = v;
+          }
+          return next;
+        });
+        if (typeof draft.savedId === "string") setSavedId(draft.savedId);
+      }
+    } catch {
+      /* storage blocked or unreadable: start from the empty form */
+    }
+    setDraftReady(true);
+  }, []);
+  useEffect(() => {
+    if (!draftReady) return;
+    try {
+      window.sessionStorage.setItem(CHECKOUT_DRAFT_KEY, JSON.stringify({ f, savedId }));
+    } catch {
+      /* ignore */
+    }
+  }, [f, savedId, draftReady]);
+
+  // --- Autofill ------------------------------------------------------------
+  // Some browsers and password managers fill a field without telling React,
+  // so the box shows an address while the value we hold is still empty. The
+  // browser's own "required" check then passes and the server refused the
+  // order for missing fields the customer could see were filled. The page is
+  // the truth: it is read back whenever focus leaves a field and on submit.
+  const formRef = useRef<HTMLFormElement>(null);
+  function readFields(): Partial<typeof f> {
+    const out: Partial<typeof f> = {};
+    formRef.current
+      ?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-field]")
+      .forEach((el) => {
+        const k = el.dataset.field as keyof typeof f;
+        if (k in f) out[k] = el.value;
+      });
+    return out;
+  }
+  function syncFields(): typeof f {
+    const merged = { ...f, ...readFields() };
+    const changed = (Object.keys(merged) as (keyof typeof f)[]).some((k) => merged[k] !== f[k]);
+    if (changed) setF((p) => ({ ...p, ...readFields() }));
+    return merged;
+  }
   const [method, setMethod] = useState<DeliveryMethod | null>(null);
   const [code, setCode] = useState("");
   const [discount, setDiscount] = useState<{ label: string; cents: number; freeShip: boolean } | null>(null);
@@ -132,6 +190,10 @@ export function CheckoutForm({
   // so editing a fee in the admin left this page quoting the old number.
   const [quote, setQuote] = useState<DeliveryQuote | null>(null);
   const [quoting, setQuoting] = useState(false);
+  // The request itself failed (connection dropped, or this tab was opened
+  // before a site update). Said out loud: it used to look exactly like an
+  // empty postal code, with the pay button asking for one already typed.
+  const [quoteFailed, setQuoteFailed] = useState(false);
 
   const itemCount = useMemo(() => items.reduce((n, i) => n + i.quantity, 0), [items]);
   const productKey = useMemo(
@@ -175,9 +237,15 @@ export function CheckoutForm({
           builderItemIds: addonKey ? addonKey.split(",") : [],
           locale: locale === "fr" ? "fr" : "en",
         });
-        if (mine === seq.current) setQuote(res);
+        if (mine === seq.current) {
+          setQuote(res);
+          setQuoteFailed(false);
+        }
       } catch {
-        if (mine === seq.current) setQuote(null);
+        if (mine === seq.current) {
+          setQuote(null);
+          setQuoteFailed(true);
+        }
       } finally {
         if (mine === seq.current) setQuoting(false);
       }
@@ -223,6 +291,18 @@ export function CheckoutForm({
   const shippingBlocked = method === "SHIPPING" && blockedItems.length > 0;
   const canSubmit = Boolean(method) && !shippingBlocked;
 
+  // Why the pay button is not ready. It used to say "Enter a postal code" in
+  // every case, including to someone who had typed one and was waiting on us.
+  const idleLabel = !f.postalCode.trim()
+    ? tc("enterPostal")
+    : quoting
+    ? tc("checkingAddress")
+    : quoteFailed
+    ? tc("optionsUnavailable")
+    : quote && !quote.ok && quote.reason === "invalid-postal"
+    ? tc("checkPostal")
+    : tc("chooseMethod");
+
   async function applyCode() {
     setCodeMsg(null);
     if (!code) return;
@@ -248,9 +328,13 @@ export function CheckoutForm({
     e.preventDefault();
     setError(null);
     setChanges([]);
+    // What the page holds, not only what React was told (see syncFields).
+    const v = syncFields();
     if (!method) {
       setError(
-        fr
+        v.postalCode.trim()
+          ? tc("checkingOptions")
+          : fr
           ? "Entrez un code postal pour voir les options de livraison."
           : "Enter a postal code to see delivery options."
       );
@@ -268,12 +352,12 @@ export function CheckoutForm({
           postalCode: studio.postalCode,
         }
       : {
-          line1: f.line1,
-          line2: f.line2,
-          city: f.city,
+          line1: v.line1,
+          line2: v.line2,
+          city: v.city,
           // Derived from the postal code server-side; this is only a hint.
           province: (quote?.ok && quote.province) || "ON",
-          postalCode: f.postalCode,
+          postalCode: v.postalCode,
         };
     startTransition(async () => {
       // A thrown action (network drop, server crash) would otherwise leave the
@@ -281,20 +365,20 @@ export function CheckoutForm({
       let res: Awaited<ReturnType<typeof createCheckout>>;
       try {
         res = await createCheckout({
-          email: f.email,
-          phone: f.phone,
+          email: v.email,
+          phone: v.phone,
           deliveryMethod: method,
           shipping: {
-            fullName: f.fullName,
+            fullName: v.fullName,
             ...address,
             country: "CA",
-            phone: f.phone,
+            phone: v.phone,
           },
-          giftMessage: f.giftMessage,
+          giftMessage: v.giftMessage,
           // The date field is hidden for same-day, so a date picked before
           // switching must not be sent: the server would refuse it.
-          deliveryDate: method === "LOCAL_SAMEDAY" ? "" : f.deliveryDate,
-          deliveryNotes: f.deliveryNotes,
+          deliveryDate: method === "LOCAL_SAMEDAY" ? "" : v.deliveryDate,
+          deliveryNotes: v.deliveryNotes,
           discountCode: discount ? code : "",
           locale: locale === "fr" ? "fr" : "en",
           company,
@@ -316,8 +400,8 @@ export function CheckoutForm({
       } catch {
         setError(
           fr
-            ? "Impossible de lancer le paiement pour le moment. Veuillez réessayer."
-            : "We couldn't start the payment right now. Please try again."
+            ? "Impossible de lancer le paiement pour le moment. Rien n'a été facturé. Actualisez la page et réessayez : vos renseignements sont conservés."
+            : "We couldn't start the payment right now. Nothing was charged. Refresh the page and try again: your details are saved."
         );
         return;
       }
@@ -333,6 +417,11 @@ export function CheckoutForm({
         window.location.href = res.url;
       } else {
         clear();
+        try {
+          window.sessionStorage.removeItem(CHECKOUT_DRAFT_KEY);
+        } catch {
+          /* ignore */
+        }
         // The confirmation page is gated, so carry the signed token across.
         router.push(`/order/${res.orderNumber}?t=${encodeURIComponent(res.token)}`);
       }
@@ -354,7 +443,7 @@ export function CheckoutForm({
   }
 
   return (
-    <form onSubmit={submit} className="container-x relative grid gap-10 py-12 lg:grid-cols-[1.3fr_1fr]">
+    <form ref={formRef} onSubmit={submit} onBlur={syncFields} className="container-x relative grid gap-10 py-12 lg:grid-cols-[1.3fr_1fr]">
       <Honeypot value={company} onChange={setCompany} />
       {/* left: form */}
       <div className="space-y-8">
@@ -376,10 +465,12 @@ export function CheckoutForm({
 
         <Section title="Contact">
           <div className="grid gap-3 sm:grid-cols-2">
-            <input required type="email" id="checkout-email" autoComplete="email"
+            <input required type="email" id="checkout-email" name="email" autoComplete="email"
+              data-field="email" maxLength={200}
               placeholder={tc("email")} aria-label={tc("email")} className="field"
               value={f.email} onChange={(e) => set("email", e.target.value)} />
-            <input id="checkout-phone" type="tel" autoComplete="tel"
+            <input id="checkout-phone" name="phone" type="tel" autoComplete="tel"
+              data-field="phone" maxLength={40}
               placeholder={tc("phone")}
               aria-label={tc("phone")} className="field"
               value={f.phone} onChange={(e) => set("phone", e.target.value)} />
@@ -415,7 +506,8 @@ export function CheckoutForm({
                 </select>
               </div>
             )}
-            <input required id="checkout-full-name" autoComplete="name"
+            <input required id="checkout-full-name" name="fullName" autoComplete="name"
+              data-field="fullName" maxLength={120}
               placeholder={tc("recipientName")}
               aria-label={tc("recipientName")} className="field"
               value={f.fullName} onChange={(e) => set("fullName", e.target.value)} />
@@ -433,22 +525,26 @@ export function CheckoutForm({
               </div>
             ) : (
               <>
-                <input required id="checkout-line1" autoComplete="address-line1"
+                <input required id="checkout-line1" name="line1" autoComplete="address-line1"
+                  data-field="line1" maxLength={160}
                   placeholder={tc("streetAddress")} aria-label={tc("streetAddress")} className="field"
                   value={f.line1} onChange={(e) => set("line1", e.target.value)} />
-                <input id="checkout-line2" autoComplete="address-line2"
+                <input id="checkout-line2" name="line2" autoComplete="address-line2"
+                  data-field="line2" maxLength={160}
                   placeholder={tc("apartment")}
                   aria-label={tc("apartment")} className="field"
                   value={f.line2} onChange={(e) => set("line2", e.target.value)} />
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <input required id="checkout-city" autoComplete="address-level2"
+                  <input required id="checkout-city" name="city" autoComplete="address-level2"
+                    data-field="city" maxLength={80}
                     placeholder={tc("city")} aria-label={tc("city")} className="field"
                     value={f.city} onChange={(e) => set("city", e.target.value)} />
                   {/* No province selector: the postal code already determines
                       it, and a dropdown that can disagree with the address is
                       how an order to Toronto got taxed at another province's
                       rate. */}
-                  <input required id="checkout-postal-code" autoComplete="postal-code"
+                  <input required id="checkout-postal-code" name="postalCode" autoComplete="postal-code"
+                    data-field="postalCode" maxLength={12} autoCapitalize="characters"
                     placeholder={tc("postalCode")} aria-label={tc("postalCode")} className="field uppercase"
                     value={f.postalCode} onChange={(e) => set("postalCode", e.target.value)} />
                 </div>
@@ -465,7 +561,8 @@ export function CheckoutForm({
               <label className="label" htmlFor="pickup-postal-code">
                 {tc("postalForOptions")}
               </label>
-              <input id="pickup-postal-code" autoComplete="postal-code"
+              <input id="pickup-postal-code" name="postalCode" autoComplete="postal-code"
+                data-field="postalCode" maxLength={12} autoCapitalize="characters"
                 placeholder={tc("postalCode")} className="field uppercase"
                 value={f.postalCode} onChange={(e) => set("postalCode", e.target.value)} />
             </div>
@@ -477,6 +574,17 @@ export function CheckoutForm({
                 <span className="flex items-center justify-center gap-2">
                   <Loader2 className="h-4 w-4 animate-spin" />{" "}
                   {tc("checkingAddress")}
+                </span>
+              ) : quoteFailed ? (
+                <span className="block text-danger">
+                  {tc("quoteFailed")}
+                  <button
+                    type="button"
+                    onClick={() => window.location.reload()}
+                    className="btn btn-outline btn-sm mx-auto mt-3 flex"
+                  >
+                    {tc("refreshPage")}
+                  </button>
                 </span>
               ) : quote && !quote.ok ? (
                 quote.message
@@ -534,18 +642,35 @@ export function CheckoutForm({
               {tc("giftKeepNote")}
             </p>
           )}
-          <textarea rows={3} id="checkout-gift-message"
+          <textarea rows={3} id="checkout-gift-message" name="giftMessage"
+            data-field="giftMessage" maxLength={500}
             placeholder={tc("giftPlaceholder")}
             aria-label={tc("giftLabel")} className="field resize-y"
             value={f.giftMessage} onChange={(e) => set("giftMessage", e.target.value)} />
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {/* Same-day is always today, so there is nothing to pick. */}
+            {/* Same-day is picked for the customer when it is open, and the date
+                field goes with it, so say where the date went: people wanting
+                a later day could not find anywhere to ask for it. */}
+            {method === "LOCAL_SAMEDAY" && options.some((o) => o.method === "LOCAL_STANDARD") && (
+              <div className="rounded-lg border border-line bg-cream/50 px-4 py-3 text-xs text-ink-soft">
+                <p>{tc("sameDayDateHint")}</p>
+                <button
+                  type="button"
+                  onClick={() => setMethod("LOCAL_STANDARD")}
+                  className="mt-1 font-semibold text-ink underline"
+                >
+                  {tc("pickDateInstead")}
+                </button>
+              </div>
+            )}
             {method !== "LOCAL_SAMEDAY" && (
               <div>
                 <label className="label" htmlFor="checkout-delivery-date">
                   {tc("preferredDate")}
                 </label>
-                <input type="date" id="checkout-delivery-date" className="field"
+                <input type="date" id="checkout-delivery-date" name="deliveryDate"
+                  data-field="deliveryDate" className="field"
                   min={selected?.earliestDate}
                   value={f.deliveryDate} onChange={(e) => set("deliveryDate", e.target.value)} />
                 {method === "LOCAL_STANDARD" && (
@@ -561,7 +686,8 @@ export function CheckoutForm({
               <label className="label" htmlFor="checkout-delivery-notes">
                 {tc("deliveryNotes")}
               </label>
-              <input id="checkout-delivery-notes"
+              <input id="checkout-delivery-notes" name="deliveryNotes"
+                data-field="deliveryNotes" maxLength={500}
                 placeholder={tc("deliveryNotesPlaceholder")} className="field"
                 value={f.deliveryNotes} onChange={(e) => set("deliveryNotes", e.target.value)} />
             </div>
@@ -706,7 +832,7 @@ export function CheckoutForm({
             {pending
               ? tc("processing")
               : !method
-              ? tc("enterPostal")
+              ? idleLabel
               : shippingBlocked
               ? tc("chooseLocal")
               : tc("pay", { amount: money(totals.totalCents) })}
