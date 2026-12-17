@@ -123,7 +123,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
           )}
           <Field
             label="No delivery before"
-            hint="For busy stretches, when custom and phone orders have filled the days ahead. Customers see every earlier day as fully booked for local delivery, same-day and pickup, and checkout offers this day first. It switches off by itself once the day arrives. Courier shipping is not affected."
+            hint="For busy stretches, when custom and phone orders have filled the days ahead. Customers see every earlier day as fully booked for local delivery, same-day and pickup, and checkout offers this day first. Shipped orders are told they leave from this day. Orders already placed are not changed. It switches off by itself once the day arrives."
           >
             <div className="flex gap-2">
               <TextInput

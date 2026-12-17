@@ -28,6 +28,7 @@ import {
   bookedLocalDeliveries,
   bouquetProductIds,
   earliestScheduledDay,
+  earliestShippedDay,
   firstOpenDay,
   isFull,
   isClosed,
@@ -774,14 +775,16 @@ function validateDelivery({
   // Shipping dates are a preference passed to the courier, not a slot on our
   // own route, so the daily delivery limit does not apply to them.
   if (method === "SHIPPING") {
-    if (deliveryDate && deliveryDate < earliest) {
+    // The owner's hold is the exception: nothing is packed before it.
+    const shipEarliest = earliestShippedDay(earliest, zone, capacity);
+    if (deliveryDate && deliveryDate < shipEarliest) {
       changes.push({
         kind: "delivery-date",
         subject: dateSubject,
         message: say(
           locale,
-          `The earliest we can deliver this basket to ${t(zone.name, "en")} is ${earliest}.`,
-          `La date la plus proche pour ce panier vers ${t(zone.name, "fr")} est le ${earliest}.`
+          `The earliest we can deliver this basket to ${t(zone.name, "en")} is ${shipEarliest}.`,
+          `La date la plus proche pour ce panier vers ${t(zone.name, "fr")} est le ${shipEarliest}.`
         ),
       });
     }

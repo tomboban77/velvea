@@ -8,6 +8,7 @@ import {
   capacityFor,
   earliestPickupDay,
   earliestScheduledDay,
+  earliestShippedDay,
   firstOpenDay,
   fullDays,
   isWeekend,
@@ -252,6 +253,16 @@ describe("no delivery before (owner hold)", () => {
     expect(
       earliestPickupDay({ leadTimeDays: 1, hasBouquet: false, handoffCutoff: "19:00", notBefore: "2026-10-31", now: MON_10AM })
     ).toBe("2026-10-31");
+  });
+
+  it("holds courier orders too: packed on the hold date, then the zone's travel time", () => {
+    const zone = { minLeadDays: 2 };
+    expect(earliestShippedDay("2026-10-28", zone, HELD, MON_10AM)).toBe("2026-11-02");
+    // A basket that already needs longer than the hold keeps its own date.
+    expect(earliestShippedDay("2026-11-10", zone, HELD, MON_10AM)).toBe("2026-11-10");
+    // No hold, or one that has lapsed, changes nothing.
+    expect(earliestShippedDay("2026-10-28", zone, { notBefore: "" }, MON_10AM)).toBe("2026-10-28");
+    expect(earliestShippedDay("2026-10-28", zone, { notBefore: "2026-10-26" }, MON_10AM)).toBe("2026-10-28");
   });
 
   it("does nothing once the day has arrived, or when unset", () => {

@@ -11,6 +11,8 @@ import {
   bookedLocalDeliveries,
   bouquetProductIds,
   earliestScheduledDay,
+  earliestShippedDay,
+  isHeld,
   firstOpenDay,
   fullDays,
   sameDayBlocker,
@@ -36,7 +38,11 @@ export type DeliveryOption = {
   label: string;
   sub: string;
   feeCents: number;
-  /** Local delivery only: the first day with room on the route, "YYYY-MM-DD". */
+  /**
+   * The first day the date field may offer, "YYYY-MM-DD": for local delivery
+   * the first day with room on the route, for pickup the first day it is
+   * ready, for shipping only while the owner's hold is on.
+   */
   earliestDate?: string;
   /** Local delivery only: days in the next month that are already full. */
   fullDates?: string[];
@@ -227,13 +233,36 @@ export async function quoteDelivery(
   }
 
   if (zone.kind === "SHIPPING") {
+    // While the owner's hold is on, nothing is packed before it, so the
+    // estimate has to say when the parcel leaves and the date field must not
+    // offer an earlier day.
+    const notBefore = settings.delivery.notBefore;
+    const held = isHeld(storeYmd(), settings.delivery);
+    const window = windowLabel(zone.minLeadDays, zone.maxLeadDays, fr);
     options.push({
       method: "SHIPPING",
       label: say("Shipping", "Expédition"),
       // Shipped orders are an estimate, never a promise — the carrier owns the
       // last leg and we should not guarantee a date we do not control.
-      sub: windowLabel(zone.minLeadDays, zone.maxLeadDays, fr),
+      sub: held
+        ? say(
+            `Ships from ${dayLabel(notBefore, "en-CA")}. ${window} after that`,
+            `Expédié à partir du ${dayLabel(notBefore, "fr-CA")}. ${window} ensuite`
+          )
+        : window,
       feeCents: feeFor("SHIPPING"),
+      earliestDate: held
+        ? earliestShippedDay(
+            earliestScheduledDay({
+              zone,
+              leadTimeDays,
+              hasBouquet,
+              handoffCutoff: settings.delivery.orderCutoff,
+            }),
+            zone,
+            settings.delivery
+          )
+        : undefined,
     });
   }
 

@@ -51,7 +51,8 @@ change.
 - No delivery before: `settings.delivery.notBefore` (Admin -> Settings -> Delivery, a date or
   empty). For days taken by custom and phone orders the site cannot count. Every earlier day has
   zero capacity (reads as "fully booked", not "closed") for local delivery, same-day and pickup;
-  it lapses once the day arrives. Courier shipping is not affected.
+  it lapses once the day arrives. Courier orders are still taken, but the quote says "Ships from
+  <date>" and a preferred date earlier than hold + zone travel time is refused.
 - One-per-customer and first-order codes: an earlier unpaid checkout by the same customer with the
   code is cancelled when a new one starts, so two cannot both be paid.
 - Stock is checked per product across lines, not per line.

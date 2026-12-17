@@ -206,6 +206,25 @@ export function earliestScheduledDay({
 }
 
 /**
+ * The earliest day a courier order can arrive while the owner's hold is on.
+ *
+ * Shipped orders take no slot on our route, so capacity never applied to them,
+ * but a hold means nothing is packed before that day (owner's rule, 17 Dec
+ * 2026: no order of any kind for the held days). The parcel leaves on the hold
+ * date at the earliest and then needs the zone's travel time.
+ */
+export function earliestShippedDay(
+  earliest: string,
+  zone: Pick<DeliveryZone, "minLeadDays">,
+  cap: Pick<DeliveryCapacity, "notBefore">,
+  now: Date = new Date()
+): string {
+  if (!isHeld(storeYmd(now), cap)) return earliest;
+  const held = addStoreDays(cap.notBefore!, zone.minLeadDays);
+  return held > earliest ? held : earliest;
+}
+
+/**
  * The earliest pickup day, or null when the bag can be collected as usual.
  *
  * Pickup has no travel, so standard baskets keep their existing pickup terms.
