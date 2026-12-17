@@ -48,6 +48,10 @@ change.
 - Closed days: `settings.delivery.closedDates` (Admin -> Settings -> Delivery) have zero capacity:
   no local delivery, same-day or pickup on them. Pickup for a standard bag is today until the
   order cutoff, tomorrow after it (was: any time today, even 10:30 pm).
+- No delivery before: `settings.delivery.notBefore` (Admin -> Settings -> Delivery, a date or
+  empty). For days taken by custom and phone orders the site cannot count. Every earlier day has
+  zero capacity (reads as "fully booked", not "closed") for local delivery, same-day and pickup;
+  it lapses once the day arrives. Courier shipping is not affected.
 - One-per-customer and first-order codes: an earlier unpaid checkout by the same customer with the
   code is cancelled when a new one starts, so two cannot both be paid.
 - Stock is checked per product across lines, not per line.

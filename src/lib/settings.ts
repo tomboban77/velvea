@@ -56,6 +56,13 @@ export type SiteSettings = {
      * delivery, same-day or pickup is booked on them. See delivery-schedule.ts.
      */
     closedDates: string[];
+    /**
+     * "No delivery before" ("YYYY-MM-DD", or "" when off). Set when the days
+     * ahead are already taken by orders the site cannot count: custom baskets,
+     * phone orders. Every day before it is treated as fully booked for local
+     * delivery, same-day and pickup. It lapses by itself once the day arrives.
+     */
+    notBefore: string;
   };
   home: {
     /**
@@ -116,6 +123,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     weekdayCapacity: 4,
     weekendCapacity: 10,
     closedDates: [],
+    notBefore: "",
   },
   home: {
     heroProductIds: [],

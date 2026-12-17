@@ -114,11 +114,39 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
           >
             <TextArea rows={4} value={closedText} onChange={setClosed} placeholder="2026-12-25" />
           </Field>
-          {badClosed.length > 0 && (
+          {badClosed.length > 0 ? (
             <p className="self-end text-xs text-danger">
               Not a date, so it will not be saved: {badClosed.join(", ")}
             </p>
+          ) : (
+            <div />
           )}
+          <Field
+            label="No delivery before"
+            hint="For busy stretches, when custom and phone orders have filled the days ahead. Customers see every earlier day as fully booked for local delivery, same-day and pickup, and checkout offers this day first. It switches off by itself once the day arrives. Courier shipping is not affected."
+          >
+            <div className="flex gap-2">
+              <TextInput
+                type="date"
+                value={s.delivery.notBefore ?? ""}
+                onChange={(v) => setS({ ...s, delivery: { ...s.delivery, notBefore: v } })}
+              />
+              {s.delivery.notBefore && (
+                <button
+                  type="button"
+                  onClick={() => setS({ ...s, delivery: { ...s.delivery, notBefore: "" } })}
+                  className="shrink-0 rounded-full border border-line px-4 text-sm font-medium text-ink hover:border-line-strong"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </Field>
+          <p className="self-center text-xs text-muted">
+            {s.delivery.notBefore
+              ? `Earliest day on offer: ${s.delivery.notBefore}. Press Save settings to apply.`
+              : "Off. Customers are offered the normal earliest day."}
+          </p>
         </div>
         <p className="text-xs text-muted">
           Delivery fees, same-day cutoffs and the areas we serve now live in{" "}

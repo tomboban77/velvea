@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SameDayNotice } from "@/components/ui/SameDayNotice";
 import { advertisedSameDayCutoff } from "@/lib/zones";
 import { getSettings } from "@/lib/settings";
+import { storeYmd } from "@/lib/dates";
 import { formatMoney, cn } from "@/lib/utils";
 import { CUSTOM_BUILDER_ENABLED } from "@/lib/features";
 
@@ -72,7 +73,9 @@ export async function Hero({ products }: { products: HeroProduct[] }) {
               </Link>
             )}
           </div>
-          {cutoff && (
+          {/* No countdown while the owner is holding deliveries back: it would
+              promise a same-day or next-day run that checkout then refuses. */}
+          {cutoff && !(settings.delivery.notBefore > storeYmd()) && (
             <div className="hero-note">
               <SameDayNotice cutoff={cutoff} orderCutoff={settings.delivery.orderCutoff} />
             </div>

@@ -76,7 +76,19 @@ export type DeliveryCapacity = {
    * be bookable with full capacity. Courier shipping is not affected.
    */
   closedDates?: string[];
+  /**
+   * "No delivery before" ("YYYY-MM-DD", Toronto; empty when off). The owner
+   * sets it when the coming days are taken by work the site cannot see, such as
+   * custom baskets. Days before it have no capacity, like a day that filled
+   * up, so the customer reads "fully booked" and not "closed".
+   */
+  notBefore?: string;
 };
+
+/** Is this day held back by the owner's "no delivery before" date? */
+export function isHeld(ymd: string, cap: Pick<DeliveryCapacity, "notBefore">): boolean {
+  return !!cap.notBefore && ymd < cap.notBefore;
+}
 
 export function isClosed(ymd: string, cap: Pick<DeliveryCapacity, "closedDates">): boolean {
   return cap.closedDates?.includes(ymd) ?? false;
@@ -89,7 +101,7 @@ export function isWeekend(ymd: string): boolean {
 }
 
 export function capacityFor(ymd: string, cap: DeliveryCapacity): number {
-  if (isClosed(ymd, cap)) return 0;
+  if (isClosed(ymd, cap) || isHeld(ymd, cap)) return 0;
   return isWeekend(ymd) ? cap.weekendCapacity : cap.weekdayCapacity;
 }
 
@@ -132,8 +144,11 @@ export function firstOpenDay(
   booked: Map<string, number>,
   cap: DeliveryCapacity
 ): string | null {
+  // Start at the hold date, so a hold set far ahead does not use up the search
+  // window and read as "nothing available".
+  const start = isHeld(earliest, cap) ? cap.notBefore! : earliest;
   for (let i = 0; i < SEARCH_DAYS; i++) {
-    const day = addStoreDays(earliest, i);
+    const day = addStoreDays(start, i);
     if (!isFull(day, booked, cap)) return day;
   }
   return null;
@@ -202,12 +217,15 @@ export function earliestPickupDay({
   hasBouquet,
   handoffCutoff,
   closedDates,
+  notBefore,
   now = new Date(),
 }: {
   leadTimeDays: number;
   hasBouquet: boolean;
   handoffCutoff: string;
   closedDates?: string[];
+  /** The owner's "no delivery before" date; pickup waits for it too. */
+  notBefore?: string;
   now?: Date;
 }): string {
   // A standard bag can be collected today, but not once the day's orders have
@@ -219,7 +237,7 @@ export function earliestPickupDay({
         ? addStoreDays(storeYmd(now), 1)
         : storeYmd(now)
       : earliestScheduledDay({ zone: { minLeadDays: 0 }, leadTimeDays, hasBouquet, handoffCutoff, now });
-  return nextOpenDay(day, { closedDates });
+  return nextOpenDay(isHeld(day, { notBefore }) ? notBefore! : day, { closedDates });
 }
 
 /** The first day on or after `ymd` the studio is open. */

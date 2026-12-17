@@ -224,3 +224,38 @@ describe("closed days", () => {
     ).toBe("full");
   });
 });
+
+describe("no delivery before (owner hold)", () => {
+  // Monday 26 Oct 2026; the owner holds everything until Saturday the 31st.
+  const HELD = { ...CAP, notBefore: "2026-10-31" };
+
+  it("leaves earlier days with no capacity and the day itself open", () => {
+    expect(capacityFor("2026-10-30", HELD)).toBe(0);
+    expect(capacityFor("2026-10-31", HELD)).toBe(10);
+    expect(fullDays("2026-10-29", new Map(), HELD, 4)).toEqual(["2026-10-29", "2026-10-30"]);
+  });
+
+  it("offers the hold date as the first local delivery day", () => {
+    expect(firstOpenDay("2026-10-27", new Map(), HELD)).toBe("2026-10-31");
+    // A day after the hold is untouched.
+    expect(firstOpenDay("2026-11-02", new Map(), HELD)).toBe("2026-11-02");
+  });
+
+  it("still finds a day when the hold is further out than the search window", () => {
+    expect(firstOpenDay("2026-10-27", new Map(), { ...CAP, notBefore: "2027-02-01" })).toBe("2027-02-01");
+  });
+
+  it("switches off same-day and moves pickup too", () => {
+    expect(
+      sameDayBlocker({ zone: { sameDayCutoff: "12:00" }, hasBouquet: false, booked: new Map(), cap: HELD, now: MON_10AM })
+    ).toBe("full");
+    expect(
+      earliestPickupDay({ leadTimeDays: 1, hasBouquet: false, handoffCutoff: "19:00", notBefore: "2026-10-31", now: MON_10AM })
+    ).toBe("2026-10-31");
+  });
+
+  it("does nothing once the day has arrived, or when unset", () => {
+    expect(firstOpenDay("2026-10-27", new Map(), { ...CAP, notBefore: "2026-10-26" })).toBe("2026-10-27");
+    expect(firstOpenDay("2026-10-27", new Map(), { ...CAP, notBefore: "" })).toBe("2026-10-27");
+  });
+});

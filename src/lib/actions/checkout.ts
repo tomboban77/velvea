@@ -628,6 +628,7 @@ function validateDelivery({
       hasBouquet,
       handoffCutoff,
       closedDates: capacity.closedDates,
+      notBefore: capacity.notBefore,
     });
     if (deliveryDate && deliveryDate >= earliestPickup && isClosed(deliveryDate, capacity)) {
       changes.push({
@@ -646,8 +647,8 @@ function validateDelivery({
         subject: pickupSubject,
         message: say(
           locale,
-          `This order needs time to prepare. The earliest pickup is ${earliestPickup}.`,
-          `Cette commande demande un temps de préparation. Le ramassage est possible à partir du ${earliestPickup}.`
+          `The earliest pickup for this order is ${earliestPickup}.`,
+          `Le ramassage de cette commande est possible à partir du ${earliestPickup}.`
         ),
       });
     }

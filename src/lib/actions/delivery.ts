@@ -115,6 +115,7 @@ export async function quoteDelivery(
     hasBouquet,
     handoffCutoff: settings.delivery.orderCutoff,
     closedDates: settings.delivery.closedDates,
+    notBefore: settings.delivery.notBefore,
   });
 
   // Pickup is a property of us, not of the customer's address, so it is

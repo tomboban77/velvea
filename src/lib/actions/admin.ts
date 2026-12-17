@@ -381,6 +381,7 @@ const settingsSchema = z.object({
       weekdayCapacity: z.number().int().min(0).max(100),
       weekendCapacity: z.number().int().min(0).max(100),
       closedDates: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD")).max(120),
+      notBefore: z.union([z.literal(""), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD")]),
     })
     .partial()
     .optional(),
