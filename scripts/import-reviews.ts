@@ -31,8 +31,10 @@ type Row = { product: string; author: string; rating: number; body: string; date
 const toDate = (d: string) => new Date(`${d}T17:00:00Z`);
 
 const REVIEWS: Row[] = [
+  // First listed under Christmas Rose Gourmet Gift Basket; the owner corrected
+  // the product on 20 Dec 2026 and the existing row was moved, not re-added.
   {
-    product: "Christmas Rose Gourmet Gift Basket",
+    product: "The Grand Artisan Gourmet Basket",
     author: "Alex Vincent",
     rating: 5, date: "2026-11-17",
     body: "Really happy with the gift hamper from velvea. Everything looked beautiful and the packaging was lovely. Would definitely recommend.",
@@ -124,7 +126,9 @@ const REVIEWS: Row[] = [
 
   // Second list, supplied 18 Nov 2026. The owner confirmed these are real
   // customers; several ordered more than one product.
-  { product: "Christmas Rose Gourmet Gift Basket", author: "Jeslin Chacko", rating: 5, date: "2026-09-01", body: "Such a beautiful basket. Loved the presentation!" },
+  // First listed under Christmas Rose Gourmet Gift Basket; the owner corrected
+  // the product on 20 Dec 2026 and the existing row was moved, not re-added.
+  { product: "Blush & Bloom Luxury Spa Gift Basket", author: "Jeslin Chacko", rating: 5, date: "2026-09-01", body: "Such a beautiful basket. Loved the presentation!" },
   { product: "Canadian Gourmet Delights Gift Basket", author: "Justin Spudic", rating: 5, date: "2026-09-03", body: "Nice selection of treats and lovely packaging." },
   { product: "Crimson & Ivory Rose Bouquet", author: "Ayush Dev", rating: 5, date: "2026-09-05", body: "The roses looked gorgeous. Really nice arrangement." },
   { product: "Rosé Radiance Gift Basket", author: "Michael Shaji", rating: 5, date: "2026-09-07", body: "Beautiful gift basket. Everything looked so pretty." },
