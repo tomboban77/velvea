@@ -212,6 +212,14 @@ const REVIEWS: Row[] = [
   // order from the same customer as the row above. The owner typed it out with typos
   // and asked for them to be fixed (13 Dec 2026).
   { product: "The Golden Signature Gourmet Gift Box", author: "Cyril Zazharia", rating: 5, date: "2026-12-09", body: "Loved the Christmas hamper I bought from Velvea for my church function and everyone loved it. Highly recommend it." },
+
+  // Thirteenth list, supplied 20 Dec 2026 from the Google profile. Neither
+  // review names a product; the owner said which one each customer ordered.
+  // Google shows the first as "JJMB"; she signs the review "Jen", and that
+  // sign-off is part of her text. Dates are the day posted on Google, worked
+  // out from "10 hours ago" and "21 hours ago" on a 20 Dec screenshot.
+  { product: "The Grand Indulgence Gourmet Gift Box", author: "Jen", rating: 5, date: "2026-12-20", body: "I was thoroughly impressed with my experience with Velvea! The quality of the basket exceeded my expectations, the pricing was great, and delivery was incredibly fast. The exceptional customer service made the entire experience even better. I highly recommend Velvea and will definitely be ordering from them again!\n\nThank you!\nJen" },
+  { product: "The Grand Artisan Gourmet Basket", author: "Tijo Zacharia", rating: 5, date: "2026-12-19", body: "Such a lovely Christmas hamper! Beautifully packed with a great selection of goodies. Really loved the little festive touches. Thank you so much!" },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */

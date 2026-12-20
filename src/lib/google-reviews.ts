@@ -25,13 +25,13 @@ export type GoogleReview = {
 };
 
 /** The figures Google shows at the top of the profile. */
-export const GOOGLE_RATING = { average: 5.0, count: 32 };
+export const GOOGLE_RATING = { average: 5.0, count: 34 };
 
 /**
  * The carousel shows these in this order, so the list is the running order:
  * the owner picks which reviews lead. The first seven are from 29 Oct 2026;
  * the next five were added 8 Nov 2026, five more on 14 Nov 2026, six on
- * 22 Nov 2026, five on 29 Nov 2026, two on 5 Dec 2026, two on 9 Dec 2026 and the last one on 13 Dec 2026, each time to the end of the list. Names Google shows in
+ * 22 Nov 2026, five on 29 Nov 2026, two on 5 Dec 2026, two on 9 Dec 2026, one on 13 Dec 2026 and the last two on 20 Dec 2026, each time to the end of the list. Names Google shows in
  * capitals or lowercase (PRACHI PAL, ADARSH REDDY, angela binny, keshav yadav, shradhdha parekh) are written in
  * normal case so the cards match.
  */
@@ -240,5 +240,21 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     date: "2026-12-13",
     rating: 5,
     text: "I had a wonderful experience with Velvea Gift Hampers! I booked a special hamper for an important occasion, and they did an absolutely fantastic job. What I loved most was how beautifully they understood and incorporated both my taste and my partner’s preferences into the hamper. The attention to detail, thoughtful presentation, and personal touch made the whole experience even more special.\n\nHighly impressed with their service and creativity.",
+  },
+  // Posted 19 and 20 Dec 2026. Neither names a product; the owner said Tijo's
+  // was The Grand Artisan Gourmet Basket and Jen's The Grand Indulgence Gourmet
+  // Gift Box, which is where the on-site copies live. Google shows Jen as
+  // "JJMB"; the sign-off is hers.
+  {
+    author: "Tijo Zacharia",
+    date: "2026-12-19",
+    rating: 5,
+    text: "Such a lovely Christmas hamper! Beautifully packed with a great selection of goodies. Really loved the little festive touches. Thank you so much!",
+  },
+  {
+    author: "JJMB",
+    date: "2026-12-20",
+    rating: 5,
+    text: "I was thoroughly impressed with my experience with Velvea! The quality of the basket exceeded my expectations, the pricing was great, and delivery was incredibly fast. The exceptional customer service made the entire experience even better. I highly recommend Velvea and will definitely be ordering from them again!\n\nThank you!\nJen",
   },
 ];
