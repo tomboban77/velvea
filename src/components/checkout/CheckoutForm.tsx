@@ -807,8 +807,8 @@ export function CheckoutForm({
                 promise above. Same terms as the Substitutions section of /terms. */}
             <p className="mt-1">
               {locale === "fr"
-                ? "Si un article n'est plus disponible, nous pourrons le remplacer par un produit de valeur égale ou supérieure qui respecte le style et le thème du panier."
-                : "If an item is unavailable, we may replace it with one of equal or greater value that keeps the basket's look and theme."}
+                ? "Si un article n'est plus disponible, nous pourrons le remplacer par un produit de valeur égale ou supérieure qui respecte le style et le thème du panier. Il en va de même pour la boîte ou le panier montré en photo : s'il n'est plus en stock, nous utilisons un contenant de taille semblable et de valeur égale ou supérieure."
+                : "If an item is unavailable, we may replace it with one of equal or greater value that keeps the basket's look and theme. The same goes for the box or basket shown in the photo: if it is out of stock, we use a container of similar size and equal or greater value."}
             </p>
             <p className="mt-2 text-muted">
               {locale === "fr" ? "En passant cette commande, vous acceptez nos " : "By placing this order you agree to our "}

@@ -516,6 +516,7 @@ export function ProductDetail({
                 {/* Substitution notice in the same quiet style as the allergen line: the buyer sees
                     it before adding to the bag, not only in the checkout terms box and /terms. */}
                 <p className="mt-4 text-xs text-muted">{t("itemsVary")}</p>
+                <p className="mt-1.5 text-xs text-muted">{t("containerVary")}</p>
                 {product.hasFlowers && <p className="mt-1.5 text-xs text-muted">{t("flowersVary")}</p>}
                 <p className="mt-1.5 text-xs text-muted">{t("allergen")}</p>
               </div>

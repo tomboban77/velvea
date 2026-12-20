@@ -5,6 +5,7 @@
  *   npm run seed:guides -- --write             apply, as DRAFT
  *   npm run seed:guides -- --write --publish   apply and put them live
  *   npm run seed:guides -- --write --force     also overwrite PUBLISHED guides
+ *   npm run seed:guides -- --only=slug-a,slug-b    limit any of the above to those guides
  *
  * Report-only by default, because the local `.env` DATABASE_URL points at the
  * production database and a guide seeder is not worth a surprise. Same shape as
@@ -27,6 +28,16 @@ const prisma = new PrismaClient();
 const WRITE = process.argv.includes("--write");
 const FORCE = process.argv.includes("--force");
 const PUBLISH = process.argv.includes("--publish");
+
+/**
+ * --only exists because --publish applies to every guide that is not in the
+ * database yet. Without it, publishing one new guide would also put live any
+ * other file that is still waiting for its date.
+ */
+const ONLY = (process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length) ?? "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 
 const AUTHOR = "Velvea";
 
@@ -72,9 +83,17 @@ async function main() {
     return;
   }
 
+  const unknown = ONLY.filter((slug) => !GUIDES.some((g) => g.slug === slug));
+  if (unknown.length) {
+    console.error(`--only names no guide: ${unknown.join(", ")}`);
+    process.exitCode = 1;
+    return;
+  }
+  const selected = ONLY.length ? GUIDES.filter((g) => ONLY.includes(g.slug)) : GUIDES;
+
   console.log(WRITE ? "Writing guides…\n" : "Report only — pass --write to apply.\n");
 
-  for (const guide of GUIDES) {
+  for (const guide of selected) {
     const existing = await prisma.article.findUnique({
       where: { slug: guide.slug },
       select: { id: true, status: true },

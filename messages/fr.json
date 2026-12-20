@@ -572,6 +572,7 @@
     "inside": "À l'intérieur",
     "flowersVary": "Les fleurs peuvent varier selon la disponibilité et la saison. Si une fleur n'est pas disponible, nous la remplaçons par une autre de valeur égale ou supérieure, dans les mêmes tons.",
     "itemsVary": "Si un article n'est plus disponible, nous le remplaçons par un produit de valeur égale ou supérieure qui respecte le style et le thème du panier.",
+    "containerVary": "Si la boîte ou le panier montré n'est plus en stock, nous utilisons un autre contenant de taille semblable et de valeur égale ou supérieure. Le contenu reste le même.",
     "allergen": "Peut contenir des noix, des produits laitiers, du gluten et du soya, ou avoir été emballé à proximité. Veuillez lire l'étiquette de chaque article.",
     "care": "Entretien & notes",
     "shipping": "Livraison",

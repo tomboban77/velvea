@@ -9,7 +9,7 @@ const EN = {
   eyebrow: "Legal",
   title: "Terms of Service",
   intro: "These terms govern purchases from Velvea and use of velvea.ca. Please read them before placing an order.",
-  lastUpdated: "Last updated: December 8, 2026",
+  lastUpdated: "Last updated: December 20, 2026",
 
   whoH: "Who we are",
   whoA: "Velvea is a gift-basket studio based at ",
@@ -41,7 +41,15 @@ const EN = {
 
   subsH: "Substitutions",
   subsP:
-    "Our baskets are curated from seasonal and small-batch products. If an item is unavailable, we may substitute one of equal or greater value that keeps the basket's overall look, quality and theme. A basket that includes a substitute made this way is still the basket you ordered, and is not treated as damaged, incomplete or different from your order.",
+    "Our baskets are curated from seasonal and small-batch products. If an item is unavailable, we may substitute one of equal or greater value that keeps the basket's overall look, quality and theme.",
+  // The container is what the photo shows, so it gets its own paragraph with objective
+  // limits (similar size, equal or greater value, contents unchanged) and fixed triggers
+  // for asking first. A vague "we may change anything" clause would not survive a
+  // "not as described" complaint under the Consumer Protection Act.
+  subsP2:
+    "The box, basket, tray or other container shown in a photo may also be replaced if it is out of stock, for example a basket in place of a box. We will use a container of similar size and equal or greater value, and the contents stay the same. If your order is for several matching gifts, or you tell us when ordering that the container matters to you, we will contact you before we send it.",
+  subsP3:
+    "A basket that includes a substitute made this way, whether of an item or of its container, is still the basket you ordered, and is not treated as damaged, incomplete or different from your order.",
 
   foodH: "Food, allergens and dietary needs",
   foodP:
@@ -91,7 +99,7 @@ const FR: typeof EN = {
   title: "Conditions d'utilisation",
   intro:
     "Les présentes conditions régissent les achats effectués auprès de Velvea et l'utilisation de velvea.ca. Veuillez les lire avant de passer une commande.",
-  lastUpdated: "Dernière mise à jour : 8 décembre 2026",
+  lastUpdated: "Dernière mise à jour : 20 décembre 2026",
 
   whoH: "Qui nous sommes",
   whoA: "Velvea est un atelier de paniers-cadeaux situé au ",
@@ -123,7 +131,11 @@ const FR: typeof EN = {
 
   subsH: "Substitutions",
   subsP:
-    "Nos paniers sont composés de produits de saison et en petites séries. Si un article n'est pas disponible, nous pouvons le remplacer par un article de valeur égale ou supérieure qui préserve l'apparence, la qualité et le thème d'ensemble du panier. Un panier qui contient un article ainsi remplacé demeure le panier que vous avez commandé : il n'est pas considéré comme endommagé, incomplet ou différent de votre commande.",
+    "Nos paniers sont composés de produits de saison et en petites séries. Si un article n'est pas disponible, nous pouvons le remplacer par un article de valeur égale ou supérieure qui préserve l'apparence, la qualité et le thème d'ensemble du panier.",
+  subsP2:
+    "La boîte, le panier, le plateau ou tout autre contenant montré en photo peut aussi être remplacé s'il n'est plus en stock, par exemple une boîte remplacée par un panier. Nous utilisons alors un contenant de taille semblable et de valeur égale ou supérieure, et le contenu reste le même. Si votre commande comprend plusieurs cadeaux assortis, ou si vous nous indiquez au moment de commander que le contenant compte pour vous, nous communiquerons avec vous avant l'envoi.",
+  subsP3:
+    "Un panier qui contient un article ou un contenant ainsi remplacé demeure le panier que vous avez commandé : il n'est pas considéré comme endommagé, incomplet ou différent de votre commande.",
 
   foodH: "Aliments, allergènes et besoins alimentaires",
   foodP:
@@ -214,6 +226,8 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
       <h2>{c.subsH}</h2>
       <p>{c.subsP}</p>
+      <p>{c.subsP2}</p>
+      <p>{c.subsP3}</p>
 
       <h2>{c.foodH}</h2>
       <p>{c.foodP}</p>
