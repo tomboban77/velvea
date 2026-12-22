@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendAbandonedCart } from "@/lib/email";
+// Shared with /admin/orders/abandoned, which reports on the same set of orders.
+import {
+  EXPIRED_NOTE,
+  REMINDER_MAX_AGE_HOURS,
+  REMINDER_MIN_AGE_MINUTES,
+} from "@/lib/abandoned-checkouts";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,12 +21,10 @@ export const dynamic = "force-dynamic";
  * payment problem, and its customer has already been charged. The email links
  * to the order page, which offers to put the same baskets back in the bag.
  */
-const MIN_AGE_MINUTES = 90;
-const MAX_AGE_HOURS = 20;
+const MIN_AGE_MINUTES = REMINDER_MIN_AGE_MINUTES;
+const MAX_AGE_HOURS = REMINDER_MAX_AGE_HOURS;
 /** Per run. A backlog drains over the following runs rather than in one burst. */
 const BATCH = 25;
-/** The note cancelOrder records for the checkout.session.expired webhook. */
-const EXPIRED_NOTE = "Checkout expired";
 
 export async function GET(req: NextRequest) {
   // Vercel Cron signs its calls with CRON_SECRET. Without the secret set the

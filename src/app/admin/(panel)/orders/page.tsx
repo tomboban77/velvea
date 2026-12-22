@@ -62,7 +62,15 @@ export default async function OrdersPage({
 
   return (
     <>
-      <PageHeader title="Orders" subtitle="Every order placed on your store." />
+      <PageHeader
+        title="Orders"
+        subtitle="Every order placed on your store."
+        action={
+          <Link href="/admin/orders/abandoned" className="btn btn-outline btn-sm">
+            Abandoned checkouts
+          </Link>
+        }
+      />
 
       <form className="mb-5 flex flex-wrap items-center gap-3">
         {/* Same layout as the products search: the button stays beside the
