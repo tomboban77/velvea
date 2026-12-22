@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSettings } from "@/lib/settings";
 import { GOOGLE_RATING, GOOGLE_REVIEWS } from "@/lib/google-reviews";
-import { Reviews } from "./Reviews";
 import { GoogleReviewsCarousel, type GoogleReviewCard, type GoogleReviewLabels } from "./GoogleReviewsCarousel";
 
 const DAY = 86_400_000;
@@ -70,21 +69,15 @@ export async function googleReviewsData(): Promise<{
   };
 }
 
-/**
- * The homepage's one reviews section: Google Business Profile reviews, styled
- * after Google's own cards, with the reviews left on this site underneath once
- * some are approved. They used to be two separate bands a few screens apart.
- */
+/** Google Business Profile reviews, styled after Google's own review cards. */
 export async function GoogleReviews() {
-  // No Google reviews listed: the on-site ones still get their own band.
-  if (!GOOGLE_REVIEWS.length) return <Reviews />;
+  if (!GOOGLE_REVIEWS.length) return null;
   const data = await googleReviewsData();
 
   return (
     <section className="section band-cream border-y border-line" aria-labelledby="google-reviews-title">
       <div className="container-x">
         <GoogleReviewsCarousel {...data} />
-        <Reviews embedded />
       </div>
     </section>
   );

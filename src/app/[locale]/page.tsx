@@ -129,8 +129,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <GiftFinderBar />
       <Collection tabs={tabs} />
       {/* Proof straight after the baskets, while someone is still deciding.
-          One section for both sources: Google's reviews, then the ones left on
-          this site once some are approved in the admin. */}
+          Google's reviews only (owner's call, 21 Dec 2026): the on-site
+          reviews live on /reviews and the product pages, not here. */}
       <GoogleReviews />
       {/* Looks to start from, for someone who knows the occasion but not the
           design. Sits directly above the request band it leads into. */}
