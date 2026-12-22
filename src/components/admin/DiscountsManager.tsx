@@ -151,8 +151,8 @@ export function DiscountsManager({ initial }: { initial: Discount[] }) {
         {initial.map((d) => (
           <Card key={d.code} className="flex items-center justify-between gap-4">
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-mono font-semibold text-ink">{d.code}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="break-all font-mono font-semibold text-ink">{d.code}</span>
                 <Badge tone={d.active ? "green" : "gray"}>{d.active ? "Active" : "Off"}</Badge>
                 {d.usageLimit !== null && d.usedCount >= d.usageLimit && (
                   <Badge tone="red">Fully redeemed</Badge>

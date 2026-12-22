@@ -11,9 +11,9 @@ export function PageHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-4 sm:mb-7">
       <div>
-        <h1 className="font-display text-3xl text-ink">{title}</h1>
+        <h1 className="font-display text-2xl text-ink sm:text-3xl">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>
       {action}
@@ -29,7 +29,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={cn("rounded-2xl border border-line bg-shell p-6", className)}>
+    <div className={cn("rounded-2xl border border-line bg-shell p-4 sm:p-6", className)}>
       {children}
     </div>
   );
@@ -45,9 +45,9 @@ export function StatCard({
   hint?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-line bg-shell p-5">
+    <div className="min-w-0 rounded-2xl border border-line bg-shell p-4 sm:p-5">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</p>
-      <p className="mt-2 font-display text-3xl text-ink">{value}</p>
+      <p className="mt-1.5 break-words font-display text-2xl text-ink sm:mt-2 sm:text-3xl">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );

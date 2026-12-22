@@ -65,16 +65,33 @@ export default async function OrdersPage({
       <PageHeader title="Orders" subtitle="Every order placed on your store." />
 
       <form className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="relative flex-1 min-w-56">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-          <input
-            name="q"
-            defaultValue={q ?? ""}
-            placeholder="Order number, email, phone, tracking…"
-            className="field w-full pl-9"
-          />
+        {/* Same layout as the products search: the button stays beside the
+            input on a phone, and the keyboard gets a Search key. */}
+        <div className="flex min-w-0 basis-full gap-2 sm:flex-1 sm:basis-auto">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+            <input
+              type="search"
+              name="q"
+              defaultValue={q ?? ""}
+              enterKeyHint="search"
+              autoComplete="off"
+              aria-label="Search orders"
+              placeholder="Order number, email, phone, tracking…"
+              className="field w-full pl-9"
+            />
+          </div>
+          <button type="submit" className="btn btn-primary shrink-0 px-4">
+            <Search aria-hidden />
+            <span className="sr-only sm:not-sr-only">Search</span>
+          </button>
         </div>
-        <select name="status" defaultValue={status ?? "all"} className="field w-44">
+        <select
+          name="status"
+          defaultValue={status ?? "all"}
+          aria-label="Status"
+          className="field min-w-0 flex-1 sm:w-44 sm:flex-none"
+        >
           <option value="all">All statuses</option>
           {STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -82,12 +99,9 @@ export default async function OrdersPage({
             </option>
           ))}
         </select>
-        <button type="submit" className="btn btn-primary btn-sm">
-          Search
-        </button>
         <Link
           href={`/admin/orders/export${params.size ? `?${params}` : ""}`}
-          className="btn btn-outline btn-sm"
+          className="btn btn-outline shrink-0 px-4"
           prefetch={false}
         >
           <Download className="h-4 w-4" /> CSV
@@ -107,32 +121,36 @@ export default async function OrdersPage({
         />
       ) : (
         <>
-          <div className="overflow-hidden rounded-2xl border border-line bg-shell">
+          {/* overflow-hidden clipped the right-hand columns on a phone. Small
+              screens keep order, status and total, with the email under the
+              order number; the rest returns from tablet width up. */}
+          <div className="overflow-x-auto rounded-2xl border border-line bg-shell">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-line bg-cream/50 text-left text-xs uppercase tracking-wider text-muted">
-                  <th className="px-5 py-3 font-medium">Order</th>
-                  <th className="px-3 py-3 font-medium">Customer</th>
-                  <th className="px-3 py-3 font-medium">Items</th>
+                  <th className="px-4 py-3 font-medium sm:px-5">Order</th>
+                  <th className="hidden px-3 py-3 font-medium md:table-cell">Customer</th>
+                  <th className="hidden px-3 py-3 font-medium md:table-cell">Items</th>
                   <th className="px-3 py-3 font-medium">Status</th>
                   <th className="px-3 py-3 text-right font-medium">Total</th>
-                  <th className="px-5 py-3 text-right font-medium">Profit</th>
+                  <th className="hidden px-5 py-3 text-right font-medium sm:table-cell">Profit</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {orders.map((o) => (
                   <tr key={o.id} className="hover:bg-cream/30">
-                    <td className="px-5 py-3">
+                    <td className="px-4 py-3 sm:px-5">
                       <Link
                         href={`/admin/orders/${o.id}`}
                         className="font-medium text-ink hover:text-violet"
                       >
                         {o.orderNumber}
                       </Link>
+                      <div className="break-all text-xs text-ink-soft md:hidden">{o.email}</div>
                       <div className="text-xs text-muted">{formatDate(o.createdAt)}</div>
                     </td>
-                    <td className="px-3 py-3 text-ink-soft">{o.email}</td>
-                    <td className="px-3 py-3 text-ink-soft">{o._count.items}</td>
+                    <td className="hidden px-3 py-3 text-ink-soft md:table-cell">{o.email}</td>
+                    <td className="hidden px-3 py-3 text-ink-soft md:table-cell">{o._count.items}</td>
                     <td className="px-3 py-3">
                       <Badge tone={tone[o.status] ?? "gray"}>{o.status}</Badge>
                     </td>
@@ -141,7 +159,7 @@ export default async function OrdersPage({
                     </td>
                     {/* A dash is "not entered yet", which is not the same as $0. */}
                     <td
-                      className={`px-5 py-3 text-right ${
+                      className={`hidden px-5 py-3 text-right sm:table-cell ${
                         o.profitCents === null
                           ? "text-muted"
                           : o.profitCents < 0
@@ -157,7 +175,7 @@ export default async function OrdersPage({
             </table>
           </div>
 
-          <div className="mt-4 flex items-center justify-between text-sm text-muted">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
             <span>
               {total} order{total === 1 ? "" : "s"} · page {current} of {pages}
             </span>

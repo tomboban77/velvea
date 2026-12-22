@@ -1,6 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Check, X } from "lucide-react";
 import { BrandPartnerForm } from "@/components/partners/BrandPartnerForm";
+import { ClientLogoRow } from "@/components/corporate/ClientLogos";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -133,6 +134,34 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Who the baskets reach. These are companies we have delivered corporate
+          orders for, not brands we stock, and the wording says so: a maker
+          reading this is being shown the audience, not a list of peers. */}
+      <section className="container-x pb-16 lg:pb-20">
+        <div className="grid gap-8 rounded-lg border border-line bg-white p-7 sm:p-9 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-7">
+            <p className="caps">{fr ? "Où vont vos produits" : "Where your products go"}</p>
+            <p className="mt-3 font-display text-[1.6rem] leading-tight text-ink balance">
+              {fr
+                ? "Nos paniers sont commandés par des entreprises pour leurs clients et leurs équipes."
+                : "Companies order our baskets for their clients and teams."}
+            </p>
+            <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft pretty">
+              {fr
+                ? "Une commande d'entreprise met le même produit entre les mains de dizaines de personnes d'un seul coup."
+                : "One corporate order puts the same product in front of dozens of people at once."}
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <ClientLogoRow
+              tone="light"
+              label={fr ? "Parmi nos clients d'entreprise" : "Corporate clients include"}
+              only={["Buckingham Steel Design Inc.", "Dominus Group"]}
+            />
+          </div>
         </div>
       </section>
 

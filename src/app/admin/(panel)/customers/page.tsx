@@ -71,17 +71,22 @@ export default async function CustomersPage({
       <PageHeader title="Customers" subtitle="Everyone with a Velvea account." />
 
       <form className="mb-5 flex items-center gap-3">
-        <div className="relative flex-1 min-w-56">
+        <div className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
+            type="search"
             name="q"
             defaultValue={term ?? ""}
+            enterKeyHint="search"
+            autoComplete="off"
+            aria-label="Search customers"
             placeholder="Name or email…"
             className="field w-full pl-9"
           />
         </div>
-        <button type="submit" className="btn btn-primary btn-sm">
-          Search
+        <button type="submit" className="btn btn-primary shrink-0 px-4">
+          <Search aria-hidden />
+          <span className="sr-only sm:not-sr-only">Search</span>
         </button>
       </form>
 
@@ -91,12 +96,12 @@ export default async function CustomersPage({
         <EmptyState title={term ? "No matching customers" : "No customers yet"} />
       ) : (
         <>
-          <div className="overflow-hidden rounded-2xl border border-line bg-shell">
+          <div className="overflow-x-auto rounded-2xl border border-line bg-shell">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-line bg-cream/50 text-left text-xs uppercase tracking-wider text-muted">
-                  <th className="px-5 py-3 font-medium">Customer</th>
-                  <th className="px-3 py-3 font-medium">Joined</th>
+                  <th className="px-4 py-3 font-medium sm:px-5">Customer</th>
+                  <th className="hidden px-3 py-3 font-medium sm:table-cell">Joined</th>
                   <th className="px-3 py-3 font-medium">Orders</th>
                   <th className="px-3 py-3 text-right font-medium">Lifetime</th>
                 </tr>
@@ -106,20 +111,20 @@ export default async function CustomersPage({
                   const spent = u.orders.reduce((s, o) => s + o.totalCents, 0);
                   return (
                     <tr key={u.id} className="hover:bg-cream/30">
-                      <td className="px-5 py-3">
-                        <div className="flex items-center gap-2">
+                      <td className="px-4 py-3 sm:px-5">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <span className="font-medium text-ink">{u.name || "—"}</span>
                           {u.role !== "CUSTOMER" && <Badge tone="iris">{u.role}</Badge>}
                           {!u.emailVerified && <Badge tone="gray">Unverified</Badge>}
                         </div>
                         <Link
                           href={`/admin/orders?q=${encodeURIComponent(u.email)}`}
-                          className="text-xs text-muted hover:text-violet"
+                          className="break-all text-xs text-muted hover:text-violet"
                         >
                           {u.email}
                         </Link>
                       </td>
-                      <td className="px-3 py-3 text-muted">{formatDate(u.createdAt)}</td>
+                      <td className="hidden px-3 py-3 text-muted sm:table-cell">{formatDate(u.createdAt)}</td>
                       <td className="px-3 py-3 text-ink-soft">{u.orders.length}</td>
                       <td className="px-3 py-3 text-right font-semibold text-ink">
                         {formatMoney(spent)}
@@ -131,7 +136,7 @@ export default async function CustomersPage({
             </table>
           </div>
 
-          <div className="mt-4 flex items-center justify-between text-sm text-muted">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
             <span>
               {total} customer{total === 1 ? "" : "s"} · page {current} of {pages}
             </span>

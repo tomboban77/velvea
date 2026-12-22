@@ -165,7 +165,7 @@ export function AdminShell({
             {process.env.NODE_ENV === "development" ? "Dev" : "Live"}
           </span>
         </header>
-        <main className="p-5 sm:p-8">{children}</main>
+        <main className="p-4 sm:p-8">{children}</main>
       </div>
     </div>
   );

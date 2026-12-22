@@ -25,13 +25,13 @@ export type GoogleReview = {
 };
 
 /** The figures Google shows at the top of the profile. */
-export const GOOGLE_RATING = { average: 5.0, count: 34 };
+export const GOOGLE_RATING = { average: 5.0, count: 35 };
 
 /**
  * The carousel shows these in this order, so the list is the running order:
  * the owner picks which reviews lead. The first seven are from 29 Oct 2026;
  * the next five were added 8 Nov 2026, five more on 14 Nov 2026, six on
- * 22 Nov 2026, five on 29 Nov 2026, two on 5 Dec 2026, two on 9 Dec 2026, one on 13 Dec 2026 and the last two on 20 Dec 2026, each time to the end of the list. Names Google shows in
+ * 22 Nov 2026, five on 29 Nov 2026, two on 5 Dec 2026, two on 9 Dec 2026, one on 13 Dec 2026, two on 20 Dec 2026 and one on 21 Dec 2026, each time to the end of the list. Names Google shows in
  * capitals or lowercase (PRACHI PAL, ADARSH REDDY, angela binny, keshav yadav, shradhdha parekh) are written in
  * normal case so the cards match.
  */
@@ -256,5 +256,14 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     date: "2026-12-20",
     rating: 5,
     text: "I was thoroughly impressed with my experience with Velvea! The quality of the basket exceeded my expectations, the pricing was great, and delivery was incredibly fast. The exceptional customer service made the entire experience even better. I highly recommend Velvea and will definitely be ordering from them again!\n\nThank you!\nJen",
+  },
+  // Posted 21 Dec 2026 from a corporate client's company account. It names no
+  // product; the owner said the order was the Blush & Bliss Gift Basket, which
+  // is where the on-site copy lives.
+  {
+    author: "Egemen Buckingham Steel Design Inc.",
+    date: "2026-12-21",
+    rating: 5,
+    text: "The products were delivered wonderfully! They met all of our requests in a very short time. Great job, highly recommended!",
   },
 ];

@@ -29,8 +29,8 @@ export default async function InquiriesPage() {
         <div className="space-y-4">
           {inquiries.map((q) => (
             <Card key={q.id} className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-              <div className="flex-1">
-                <div className="flex items-center gap-3">
+              <div className="min-w-0 flex-1 break-words">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Building2 className="h-4 w-4 text-violet" />
                   <span className="font-semibold text-ink">{q.company}</span>
                   <Badge tone={tone[q.status]}>{q.status}</Badge>

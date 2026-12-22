@@ -267,8 +267,10 @@ Editorial pass before publishing: zero emoji, em dashes cut to 1 per 649 words (
       Santa, 2026 office-shutdown timeline). The Christmas guide now links to it, so seed with
       `npm run seed:guides -- --write --publish --force`. Same editorial audit passed; sanitiser
       changed nothing; links resolve. Its 2026 dates join the yearly update below.
-- [ ] Cover images: every guide has `coverImage` null. They render without one; add photography when
-      there is some.
+- [x] Cover images: every guide has its own cover (21 Dec 2026). 28 are the stock photos in
+      `import/guide-covers/` (credits in `credits.tsv`), 25 are a Velvea basket on white, 3 were
+      already set in the admin. All are copies under `velvea/guides/` in Cloudinary. A new guide
+      needs a cover added in Admin -> Articles.
 - [x] **"How a Mississauga studio is making inroads in GTA gift hampers"** published 29 Oct 2026
       (`velvea-gift-hampers-gta`, source `docs/articles/`). It quotes delivery fees, cutoffs and the
       shipping provinces, so it needs editing whenever those change.

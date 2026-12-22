@@ -2,10 +2,13 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import {
-  ArrowRight, CalendarDays, Download, Mail, PackagePlus, PenLine, Phone, Plus, Ribbon, Stamp,
+  ArrowRight, CalendarDays, Download, FileSpreadsheet, Mail, MessagesSquare, PackagePlus, PenLine,
+  Phone, Plus, Ribbon, ShoppingBag, Stamp,
 } from "lucide-react";
 import { ProductRail } from "@/components/shop/ProductRail";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ClientLogoWall } from "@/components/corporate/ClientLogos";
+import { SectionNav } from "@/components/corporate/SectionNav";
 import { getActiveProductCount, getCollectionPreviews, getCorporateProducts } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
 import { BULK_FORM, CORPORATE_CHAPTERS, chapterPath } from "@/lib/corporate";
@@ -14,6 +17,9 @@ import { cn, formatMoney } from "@/lib/utils";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+// Clears the sticky site header plus the section nav when an anchor is followed.
+const SECTION_ANCHOR = "scroll-mt-[7.25rem]";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -70,6 +76,39 @@ export default async function CorporatePage({ params }: { params: Promise<{ loca
     { title: t("s4"), sub: t("s4Sub"), us: true },
   ];
 
+  // Three routes in, sized by order: without this a buyer has to read the whole
+  // page to learn whether they should check out, fill in the form or ask.
+  const ways = [
+    {
+      icon: ShoppingBag, fit: t("way1Fit"), title: t("way1"), sub: t("way1Sub"),
+      // No corporate boxes live: send them to the full shop, not a missing anchor.
+      link: products.length > 0
+        ? { href: "#ready", label: t("way1Link"), external: true }
+        : { href: "/baskets", label: t("browseAll"), external: false },
+      featured: false,
+    },
+    {
+      icon: FileSpreadsheet, fit: t("way2Fit"), title: t("way2"), sub: t("way2Sub"),
+      link: { href: "#bulk", label: t("way2Link"), external: true },
+      featured: false,
+    },
+    {
+      icon: MessagesSquare, fit: t("way3Fit"), title: t("way3"), sub: t("way3Sub"),
+      link: { href: "/corporate/quote", label: tCorp("requestQuote"), external: false },
+      featured: true,
+    },
+  ];
+  // Only sections that actually render get a nav entry.
+  const nav = [
+    { id: "clients", label: t("navClients") },
+    { id: "order", label: t("navOrder") },
+    chapters.length > 0 && { id: "collections", label: t("navCollections") },
+    products.length > 0 && { id: "ready", label: t("navReady") },
+    { id: "branding", label: t("navBranding") },
+    { id: "bulk", label: t("navBulk") },
+    { id: "faq", label: t("navFaq") },
+  ].filter((n): n is { id: string; label: string } => Boolean(n));
+
   return (
     <div>
       <JsonLd data={faqJsonLd(faq)} />
@@ -125,6 +164,60 @@ export default async function CorporatePage({ params }: { params: Promise<{ loca
         </div>
       </section>
 
+      <SectionNav items={nav} label={t("navLabel")}>
+        <Link href="/corporate/quote" className="btn btn-primary btn-sm">
+          {tCorp("requestQuote")}
+        </Link>
+      </SectionNav>
+
+      {/* named clients, straight after the pitch: proof before the detail */}
+      <ClientLogoWall />
+
+      {/* ways to order */}
+      <section id="order" className={cn("band-cream border-y border-line", SECTION_ANCHOR)}>
+        <div className="container-x section">
+          <div className="max-w-2xl">
+            <p className="caps">{t("waysEyebrow")}</p>
+            <h2 className="h-section mt-4 balance">{t("waysTitle")}</h2>
+            <p className="mt-4 text-ink-soft pretty">{t("waysLede")}</p>
+          </div>
+          <ul className="mt-10 grid gap-5 lg:grid-cols-3">
+            {ways.map(({ icon: Icon, fit, title, sub, link, featured }) => {
+              const linkClass = cn(
+                "mt-7 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline",
+                featured ? "text-white" : "text-violet-deep",
+              );
+              return (
+                <li
+                  key={title}
+                  className={cn(
+                    "flex flex-col rounded-lg border p-7 sm:p-8",
+                    featured ? "band-ink border-transparent" : "border-line bg-white",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "flex h-11 w-11 items-center justify-center rounded-md border",
+                      featured ? "border-white/20" : "border-line-strong",
+                    )}
+                  >
+                    <Icon className={cn("h-5 w-5", featured ? "text-gold-pale" : "text-violet-deep")} strokeWidth={1.6} />
+                  </span>
+                  <p className={cn("caps mt-7", featured ? "text-gold-pale" : "text-muted")}>{fit}</p>
+                  <h3 className={cn("mt-2 font-display text-[1.6rem] leading-tight", featured ? "text-white" : "text-ink")}>{title}</h3>
+                  <p className={cn("mt-3 flex-1 text-[0.95rem] leading-relaxed", featured ? "text-white/72" : "text-ink-soft")}>{sub}</p>
+                  {link.external ? (
+                    <a href={link.href} className={linkClass}>{link.label} <ArrowRight className="h-3.5 w-3.5" /></a>
+                  ) : (
+                    <Link href={link.href} className={linkClass}>{link.label} <ArrowRight className="h-3.5 w-3.5" /></Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
       {/* holiday planning */}
       <section className="band-ink">
         <div className="container-x section grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -155,7 +248,7 @@ export default async function CorporatePage({ params }: { params: Promise<{ loca
 
       {/* chapters: live collections in place of a printed catalogue */}
       {chapters.length > 0 && (
-        <section className="container-x section">
+        <section id="collections" className={cn("container-x section", SECTION_ANCHOR)}>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <div className="max-w-2xl">
               <p className="caps">{t("chaptersEyebrow")}</p>
@@ -208,18 +301,20 @@ export default async function CorporatePage({ params }: { params: Promise<{ loca
         </section>
       )}
 
-      <ProductRail
-        products={products}
-        eyebrow={tCorp("readyEyebrow")}
-        title={tCorp("readyTitle")}
-        lede={tCorp("readyLede")}
-        link="/recipients/clients"
-        linkLabel={tCorp("shopCorporate")}
-        tone="cream"
-      />
+      <div id="ready" className={SECTION_ANCHOR}>
+        <ProductRail
+          products={products}
+          eyebrow={tCorp("readyEyebrow")}
+          title={tCorp("readyTitle")}
+          lede={tCorp("readyLede")}
+          link="/recipients/clients"
+          linkLabel={tCorp("shopCorporate")}
+          tone="cream"
+        />
+      </div>
 
       {/* branding */}
-      <section className="band-ink">
+      <section id="branding" className={cn("band-ink", SECTION_ANCHOR)}>
         <div className="container-x section">
           <p className="caps text-gold-pale">{t("brandEyebrow")}</p>
           <h2 className="h-section mt-4 text-white balance">{t("brandTitle")}</h2>
@@ -238,7 +333,7 @@ export default async function CorporatePage({ params }: { params: Promise<{ loca
       </section>
 
       {/* bulk order */}
-      <section className="container-x section">
+      <section id="bulk" className={cn("container-x section", SECTION_ANCHOR)}>
         <p className="caps">{t("bulkEyebrow")}</p>
         <h2 className="h-section mt-4 balance">{t("bulkTitle")}</h2>
         <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
@@ -271,7 +366,7 @@ export default async function CorporatePage({ params }: { params: Promise<{ loca
       </section>
 
       {/* FAQ: native <details>, so it works without client JS */}
-      <section className="section band-cream border-t border-line">
+      <section id="faq" className={cn("section band-cream border-t border-line", SECTION_ANCHOR)}>
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <p className="caps">{t("faqEyebrow")}</p>
@@ -295,19 +390,28 @@ export default async function CorporatePage({ params }: { params: Promise<{ loca
         </div>
       </section>
 
-      {/* closing CTA */}
-      <section className="container-x section text-center">
-        <h2 className="h-section balance">{t("ctaTitle")}</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-ink-soft pretty">{t("ctaBody")}</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/corporate/quote" className="btn btn-primary btn-lg">
-            {tCorp("requestQuote")} <ArrowRight />
-          </Link>
-          {phone && (
-            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="btn btn-outline btn-lg">
-              <Phone /> {t("ctaCall", { phone })}
+      {/* closing CTA: every way to reach us in one place */}
+      <section className="container-x section">
+        <div className="band-ink grid gap-10 rounded-lg px-7 py-12 sm:px-12 lg:grid-cols-12 lg:items-center lg:px-16 lg:py-16">
+          <div className="lg:col-span-7">
+            <p className="caps text-gold-pale">{t("ctaEyebrow")}</p>
+            <h2 className="h-section mt-4 text-white balance">{t("ctaTitle")}</h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-white/72 pretty">{t("ctaBody")}</p>
+          </div>
+          <div className="flex flex-col gap-3 lg:col-span-4 lg:col-start-9">
+            <Link href="/corporate/quote" className="btn btn-light btn-lg">
+              {tCorp("requestQuote")} <ArrowRight />
+            </Link>
+            {phone && (
+              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="btn btn-outline-light btn-lg">
+                <Phone /> {t("ctaCall", { phone })}
+              </a>
+            )}
+            <a href={`mailto:${email}`} className="btn btn-outline-light btn-lg">
+              <Mail /> {t("emailUs", { email })}
             </a>
-          )}
+            <p className="mt-1 text-sm text-white/50">{tCorp("note")}</p>
+          </div>
         </div>
       </section>
     </div>

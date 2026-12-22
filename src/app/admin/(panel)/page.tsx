@@ -109,7 +109,9 @@ export default async function AdminDashboard() {
         subtitle="A snapshot of your store today."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      {/* Two-up on phones: five full-width cards pushed the orders list three
+          screens down. Five tiles leave an orphan, so the last one spans the row. */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
         <StatCard label="Revenue" value={formatMoney(data.revenue)} hint="Paid orders" />
         <StatCard
           label="Total profit"
@@ -129,8 +131,8 @@ export default async function AdminDashboard() {
         <StatCard label="Pending reviews" value={data.pendingReviews} />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+      <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-3">
+        <Card className="min-w-0 lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-xl">Recent orders</h2>
             <Link
@@ -143,7 +145,29 @@ export default async function AdminDashboard() {
           {data.recentOrders.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted">No orders yet.</p>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+            {/* Phones get a stacked list: the four-column table needed sideways
+                scrolling to reach the total, and each row is one tap target. */}
+            <ul className="divide-y divide-line sm:hidden">
+              {data.recentOrders.map((o) => (
+                <li key={o.id}>
+                  <Link href={`/admin/orders/${o.id}`} className="block py-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="truncate font-medium text-ink">{o.orderNumber}</span>
+                      <span className="shrink-0 font-semibold text-ink">
+                        {formatMoney(o.totalCents)}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 truncate text-sm text-ink-soft">{o.email}</p>
+                    <div className="mt-1.5 flex items-center justify-between gap-3">
+                      <span className="text-xs text-muted">{formatDate(o.createdAt)}</span>
+                      <Badge tone={statusTone[o.status] ?? "gray"}>{o.status}</Badge>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto sm:block">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-line text-left text-xs uppercase tracking-wider text-muted">
@@ -174,10 +198,11 @@ export default async function AdminDashboard() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </Card>
 
-        <Card>
+        <Card className="min-w-0">
           <h2 className="mb-4 font-display text-xl">Quick actions</h2>
           <div className="space-y-2.5">
             <QuickLink href="/admin/products/new" icon={Package} label="Add a product" />

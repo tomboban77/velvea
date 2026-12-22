@@ -56,15 +56,20 @@ export default async function NewsletterPage() {
               <tr className="border-b border-line text-left text-xs uppercase tracking-wider text-muted">
                 <th className="pb-2 font-medium">Email</th>
                 <th className="pb-2 font-medium">Status</th>
-                <th className="pb-2 font-medium">Locale</th>
-                <th className="pb-2 font-medium">Joined</th>
+                <th className="hidden pb-2 font-medium sm:table-cell">Locale</th>
+                <th className="hidden pb-2 font-medium sm:table-cell">Joined</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {subs.map((s) => (
                 <tr key={s.id}>
-                  <td className="py-2.5 text-ink">{s.email}</td>
-                  <td className="py-2.5">
+                  <td className="py-2.5 pr-3 text-ink">
+                    <span className="break-all">{s.email}</span>
+                    <span className="block text-xs text-muted sm:hidden">
+                      {formatDate(s.createdAt)} · {s.locale.toUpperCase()}
+                    </span>
+                  </td>
+                  <td className="py-2.5 align-top sm:align-middle">
                     {s.unsubscribedAt ? (
                       <Badge tone="red">Unsubscribed</Badge>
                     ) : s.confirmedAt ? (
@@ -73,8 +78,8 @@ export default async function NewsletterPage() {
                       <Badge tone="amber">Pending</Badge>
                     )}
                   </td>
-                  <td className="py-2.5 uppercase text-muted">{s.locale}</td>
-                  <td className="py-2.5 text-muted">{formatDate(s.createdAt)}</td>
+                  <td className="hidden py-2.5 uppercase text-muted sm:table-cell">{s.locale}</td>
+                  <td className="hidden py-2.5 text-muted sm:table-cell">{formatDate(s.createdAt)}</td>
                 </tr>
               ))}
             </tbody>

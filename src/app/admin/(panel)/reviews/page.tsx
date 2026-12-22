@@ -40,8 +40,8 @@ export default async function ReviewsPage() {
         <div className="space-y-4">
           {reviews.map((r) => (
             <Card key={r.id} className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-              <div className="flex-1">
-                <div className="flex items-center gap-3">
+              <div className="min-w-0 flex-1 break-words">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <div className="flex text-violet">
                     {Array.from({ length: r.rating }).map((_, i) => (
                       <Star key={i} className="h-3.5 w-3.5 fill-current" />

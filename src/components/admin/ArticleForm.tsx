@@ -59,7 +59,7 @@ export function ArticleForm({ initial }: { initial: ArticleFormData }) {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <Link href="/admin/articles" className="flex items-center gap-2 text-sm text-muted hover:text-ink"><ArrowLeft className="h-4 w-4" /> Gift Guides</Link>
         <div className="flex items-center gap-3">
           {d.id && (

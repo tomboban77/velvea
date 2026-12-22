@@ -3,6 +3,7 @@ import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { getCorporateProducts } from "@/lib/queries";
+import { ClientLogoRow } from "@/components/corporate/ClientLogos";
 import { t as tc } from "@/lib/i18n-content";
 import { formatMoney } from "@/lib/utils";
 
@@ -90,6 +91,10 @@ export async function Corporate() {
               ))}
             </ol>
           </div>
+        </div>
+
+        <div className="lg:col-span-12">
+          <ClientLogoRow />
         </div>
       </div>
     </section>

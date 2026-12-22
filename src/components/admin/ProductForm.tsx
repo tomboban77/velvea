@@ -166,7 +166,9 @@ export function ProductForm({
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
+      {/* Sticky on phones: the form is several screens long there, and Save
+          used to be reachable only by scrolling back to the top. */}
+      <div className="sticky top-16 z-20 -mx-4 mb-4 flex items-center justify-between gap-3 border-b border-line bg-canvas/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:mb-6 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
         <Link href="/admin/products" className="flex items-center gap-2 text-sm text-muted hover:text-ink">
           <ArrowLeft className="h-4 w-4" /> Products
         </Link>
@@ -200,7 +202,7 @@ export function ProductForm({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Your admin password"
-                className="field w-64"
+                className="field w-full sm:w-64"
               />
               <button
                 type="submit"
@@ -223,9 +225,9 @@ export function ProductForm({
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
         {/* main */}
-        <div className="space-y-6 lg:col-span-2">
+        <div className="min-w-0 space-y-4 sm:space-y-6 lg:col-span-2">
           <Card className="space-y-5">
             <LocalizedInput
               label="Name"
@@ -275,7 +277,9 @@ export function ProductForm({
             )}
             <div className="space-y-2">
               {d.contents.map((c, i) => (
-                <div key={i} className="flex items-center gap-2">
+                // Phones stack EN over FR; side by side each input was too
+                // narrow to read an item name.
+                <div key={i} className="grid grid-cols-[1fr_auto] items-center gap-2 sm:grid-cols-[1fr_1fr_auto]">
                   <TextInput
                     value={c.en}
                     onChange={(v) =>
@@ -295,11 +299,13 @@ export function ProductForm({
                       )
                     }
                     placeholder="Item (FR)"
+                    className="row-start-2 sm:row-start-auto"
                   />
                   <button
                     type="button"
+                    aria-label="Remove item"
                     onClick={() => set("contents", d.contents.filter((_, idx) => idx !== i))}
-                    className="text-muted hover:text-danger"
+                    className="p-2 text-muted hover:text-danger"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -328,7 +334,7 @@ export function ProductForm({
               <p className="text-sm text-muted">Optional. Leave empty for a single-size product.</p>
             )}
             {d.variants.map((v, i) => (
-              <div key={v.id ?? `new-${i}`} className="grid grid-cols-[1fr_1fr_auto_auto] items-center gap-2">
+              <div key={v.id ?? `new-${i}`} className="grid grid-cols-2 items-center gap-2 border-b border-line pb-4 last:border-0 last:pb-0 sm:grid-cols-[1fr_1fr_auto_auto] sm:border-0 sm:pb-0">
                 <TextInput
                   value={v.label.en}
                   onChange={(val) =>
@@ -353,7 +359,7 @@ export function ProductForm({
                   }
                   placeholder="Libellé (FR)"
                 />
-                <div className="w-28">
+                <div className="sm:w-28">
                   <MoneyInput
                     cents={v.priceCents}
                     onChange={(c) =>
@@ -368,8 +374,9 @@ export function ProductForm({
                 </div>
                 <button
                   type="button"
+                  aria-label="Remove variant"
                   onClick={() => set("variants", d.variants.filter((_, idx) => idx !== i))}
-                  className="text-muted hover:text-danger"
+                  className="justify-self-end p-2 text-muted hover:text-danger"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -399,7 +406,7 @@ export function ProductForm({
         </div>
 
         {/* sidebar */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-4 sm:space-y-6">
           <Card className="space-y-4">
             <h3 className="font-display text-lg">Status</h3>
             <Select

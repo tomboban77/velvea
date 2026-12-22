@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { CorporateQuoteForm } from "@/components/corporate/CorporateQuoteForm";
+import { ClientLogoRow } from "@/components/corporate/ClientLogos";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Check, Clock } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
@@ -52,6 +53,9 @@ export default async function CorporateQuotePage({ params }: { params: Promise<{
           <div className="mt-8 flex items-start gap-3 rounded-lg bg-cream p-5 text-sm text-ink-soft">
             <Clock className="mt-0.5 h-4 w-4 shrink-0 text-violet-deep" strokeWidth={1.7} />
             {t("corporate.note")}
+          </div>
+          <div className="mt-8 border-t border-line pt-8">
+            <ClientLogoRow tone="light" />
           </div>
         </aside>
         <div className="lg:col-span-8">

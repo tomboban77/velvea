@@ -224,6 +224,12 @@ const REVIEWS: Row[] = [
   // out from "10 hours ago" and "21 hours ago" on a 20 Dec screenshot.
   { product: "The Grand Indulgence Gourmet Gift Box", author: "Jen", rating: 5, date: "2026-12-20", body: "I was thoroughly impressed with my experience with Velvea! The quality of the basket exceeded my expectations, the pricing was great, and delivery was incredibly fast. The exceptional customer service made the entire experience even better. I highly recommend Velvea and will definitely be ordering from them again!\n\nThank you!\nJen" },
   { product: "The Grand Artisan Gourmet Basket", author: "Tijo Zacharia", rating: 5, date: "2026-12-19", body: "Such a lovely Christmas hamper! Beautifully packed with a great selection of goodies. Really loved the little festive touches. Thank you so much!" },
+
+  // Fourteenth list, supplied 21 Dec 2026 from the Google profile. A corporate
+  // client posting from the company's Google account, so the author is the
+  // name Google shows. The review names no product; the owner said they bought
+  // this basket. Posted 21 Dec ("15 hours ago" on a screenshot sent late that day).
+  { product: "Blush & Bliss Gift Basket", author: "Egemen Buckingham Steel Design Inc.", rating: 5, date: "2026-12-21", body: "The products were delivered wonderfully! They met all of our requests in a very short time. Great job, highly recommended!" },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */

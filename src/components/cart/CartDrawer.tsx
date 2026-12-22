@@ -89,7 +89,10 @@ export function CartDrawer() {
         )}
       >
         <header className="flex items-center justify-between border-b border-line px-6 py-5">
-          <h2 id={titleId} className="font-display text-xl">{t("nav.cart")}</h2>
+          <h2 id={titleId} className="font-display text-xl">
+            {t("nav.cart")}
+            {count > 0 && <span className="ml-2 text-base text-muted">({count})</span>}
+          </h2>
           <button onClick={closeCart} className="btn-ghost p-2" aria-label={t("nav.close")}>
             <X className="h-5 w-5" />
           </button>
@@ -137,7 +140,7 @@ export function CartDrawer() {
               <ul className="divide-y divide-line">
                 {items.map((item) => (
                   <li key={item.id} className="flex gap-4 py-4">
-                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-sand">
+                    <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-md border border-line bg-cream">
                       {item.image && (
                         <Image
                           src={item.image}
@@ -150,8 +153,15 @@ export function CartDrawer() {
                     </div>
                     <div className="flex flex-1 flex-col">
                       <div className="flex justify-between gap-2">
-                        <p className="font-display text-[0.98rem] leading-snug text-ink">
-                          {item.name}
+                        <p className="font-display text-[1.02rem] leading-snug text-ink">
+                          {/* Custom lines have no product page to go back to. */}
+                          {item.slug && !item.isCustom ? (
+                            <Link href={`/products/${item.slug}`} onClick={closeCart} className="hover:underline">
+                              {item.name}
+                            </Link>
+                          ) : (
+                            item.name
+                          )}
                         </p>
                         <button
                           onClick={() => removeItem(item.id)}
@@ -168,7 +178,7 @@ export function CartDrawer() {
                         <p className="text-xs text-violet">{t("cart.customItem")}</p>
                       )}
                       {item.giftMessage && (
-                        <p className="mt-1 line-clamp-2 rounded-lg bg-cream px-2 py-1 text-[0.7rem] italic text-ink-soft">
+                        <p className="mt-1 line-clamp-2 rounded-md bg-cream px-2 py-1 text-[0.72rem] italic text-ink-soft">
                           &ldquo;{item.giftMessage}&rdquo;
                         </p>
                       )}
@@ -179,10 +189,10 @@ export function CartDrawer() {
                         </p>
                       )}
                       <div className="mt-auto flex items-center justify-between pt-2">
-                        <div className="inline-flex items-center rounded-full border border-line-strong">
+                        <div className="inline-flex items-center rounded-[4px] border border-line-strong">
                           <button
                             onClick={() => updateQty(item.id, item.quantity - 1)}
-                            className="p-1.5 text-ink-soft hover:text-ink"
+                            className="p-2 text-ink-soft hover:text-ink"
                             aria-label={t("cart.decrease")}
                           >
                             <Minus className="h-3.5 w-3.5" />
@@ -193,7 +203,7 @@ export function CartDrawer() {
                           <button
                             onClick={() => updateQty(item.id, item.quantity + 1)}
                             disabled={atLimit}
-                            className="p-1.5 text-ink-soft hover:text-ink disabled:opacity-40"
+                            className="p-2 text-ink-soft hover:text-ink disabled:opacity-40"
                             aria-label={t("cart.increase")}
                           >
                             <Plus className="h-3.5 w-3.5" />
@@ -209,7 +219,7 @@ export function CartDrawer() {
               </ul>
             </div>
 
-            <footer className="border-t border-line px-6 py-5">
+            <footer className="border-t border-line bg-white px-6 py-5">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted">{t("common.subtotal")}</span>
                 <span className="font-display text-2xl">{money(subtotalCents)}</span>
@@ -220,7 +230,7 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={closeCart}
-                className="btn btn-gold btn-lg mt-4 w-full"
+                className="btn btn-primary btn-lg mt-4 w-full"
               >
                 {t("common.checkout")} <ArrowRight className="h-4 w-4" />
               </Link>

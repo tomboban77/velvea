@@ -50,14 +50,14 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
       </Link>
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl text-ink">{order.orderNumber}</h1>
-          <p className="text-sm text-muted">
+        <div className="min-w-0">
+          <h1 className="font-display text-2xl text-ink sm:text-3xl">{order.orderNumber}</h1>
+          <p className="break-words text-sm text-muted">
             {formatDate(order.createdAt)} · {order.email}
             {order.phone ? ` · ${order.phone}` : ""} · {order.locale.toUpperCase()}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/admin/orders/${order.id}/packing-slip`}
             className="btn btn-outline btn-sm"
@@ -71,8 +71,10 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
+      {/* min-w-0 on both columns: a grid item will not shrink below its longest
+          unbroken word, so a long email or note widened the page on a phone. */}
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
+        <div className="min-w-0 space-y-4 sm:space-y-6 lg:col-span-2">
           <Card>
             <h2 className="mb-4 font-display text-lg">Items</h2>
             <ul className="divide-y divide-line">
@@ -83,8 +85,8 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                   note?: string;
                 } | null;
                 return (
-                  <li key={i.id} className="flex items-center justify-between py-3 text-sm">
-                    <div>
+                  <li key={i.id} className="flex items-start justify-between gap-3 py-3 text-sm sm:items-center">
+                    <div className="min-w-0 break-words">
                       <p className="font-medium text-ink">{i.name}</p>
                       {i.variantLabel && <p className="text-xs text-muted">{i.variantLabel}</p>}
                       {i.isCustom && cfg ? (
@@ -112,7 +114,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                       )}
                       <p className="text-xs text-muted">Qty {i.quantity}</p>
                     </div>
-                    <span className="font-semibold">
+                    <span className="shrink-0 font-semibold">
                       {formatMoney((i.unitPriceCents + i.cardFeeCents) * i.quantity)}
                     </span>
                   </li>
@@ -175,7 +177,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
               {order.timeline.map((e) => (
                 <li key={e.id} className="flex gap-3 text-sm">
                   <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold" />
-                  <div>
+                  <div className="min-w-0 break-words">
                     <p className="font-medium text-ink">{e.label}</p>
                     {e.note && <p className="text-xs text-muted">{e.note}</p>}
                     <p className="text-xs text-muted">{formatDate(e.createdAt)}</p>
@@ -186,7 +188,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
           </Card>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-4 sm:space-y-6">
           <Card>
             <h2 className="mb-3 font-display text-lg">Status</h2>
             <OrderStatusControl id={order.id} current={order.status} />

@@ -1,11 +1,12 @@
 import { setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import { Link } from "@/i18n/routing";
-import { CheckCircle2, Clock, Package, Truck, Home, Lock } from "lucide-react";
+import { CheckCircle2, Clock, Package, Truck, Home, Lock, Mail, PenLine } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { settleFromSession } from "@/lib/actions/orders";
 import { getSession, getVerifiedAdmin } from "@/lib/auth";
 import { verifyOrderToken } from "@/lib/tokens";
-import { formatMoney, formatDate } from "@/lib/utils";
+import { cn, formatMoney, formatDate } from "@/lib/utils";
 import { formatStoreDate, storeYmd } from "@/lib/dates";
 import { LOCAL_METHODS, sameDayWindow } from "@/lib/delivery-schedule";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
@@ -184,6 +185,47 @@ export default async function OrderPage({
     : "Payment wasn't completed, so nothing was charged.";
   const money = (c: number) => formatMoney(c, fr ? "fr-CA" : "en-CA");
 
+  const progress = [
+    { icon: CheckCircle2, label: fr ? "Confirmée" : "Confirmed", done: paid },
+    {
+      icon: Package,
+      label: fr ? "Préparée" : "Packed",
+      done: ["PROCESSING", "FULFILLED", "SHIPPED", "DELIVERED"].includes(order!.status),
+    },
+    { icon: Truck, label: fr ? "Expédiée" : "Shipped", done: ["SHIPPED", "DELIVERED"].includes(order!.status) },
+    { icon: Home, label: fr ? "Livrée" : "Delivered", done: order!.status === "DELIVERED" },
+  ];
+  // A cancelled or refunded order is not on its way anywhere.
+  const showProgress = !["CANCELLED", "REFUNDED"].includes(order!.status);
+  // What the customer can expect from here. Each line matches an email we
+  // really send (shipped, delivered), so nothing is promised that won't arrive.
+  const nextSteps =
+    paid && !["DELIVERED", "REFUNDED"].includes(order!.status)
+      ? [
+          {
+            icon: PenLine,
+            title: fr ? "Nous l'emballons à la main" : "We pack it by hand",
+            sub: fr
+              ? "Votre panier est préparé dans notre atelier de Mississauga, avec votre message à l'intérieur."
+              : "Your basket is put together in our Mississauga studio, with your card message inside.",
+          },
+          {
+            icon: Truck,
+            title: fr ? "Il part en livraison" : "It goes out for delivery",
+            sub: fr
+              ? "Nous vous écrivons dès qu'il est en route, avec le suivi lorsqu'un transporteur s'en charge."
+              : "We email you when it is on its way, with tracking when a courier carries it.",
+          },
+          {
+            icon: Mail,
+            title: fr ? "Il arrive" : "It arrives",
+            sub: fr
+              ? "Vous recevez un dernier courriel une fois la livraison faite."
+              : "You get a final email once it has been delivered.",
+          },
+        ]
+      : [];
+
   return (
     <div className="container-x max-w-3xl py-16">
       {/* Only on the return from Stripe: the email link, a signed-in customer
@@ -281,14 +323,43 @@ export default async function OrderPage({
         )}
       </div>
 
+      {/* progress: where the order is, before the detail */}
+      {showProgress && (
+        <ol className="mt-10 grid grid-cols-4">
+          {progress.map((s, i) => (
+            <li key={s.label} className="relative flex flex-col items-center gap-2 text-center">
+              {/* the rail from the previous step's centre to this one's */}
+              {i > 0 && (
+                <span
+                  aria-hidden
+                  className={cn("absolute right-1/2 top-5 h-px w-full", s.done ? "bg-violet-deep" : "bg-line-strong")}
+                />
+              )}
+              <span
+                className={cn(
+                  "relative z-10 flex h-10 w-10 items-center justify-center rounded-full border",
+                  s.done ? "border-violet-deep bg-violet-deep text-white" : "border-line-strong bg-white text-muted",
+                )}
+              >
+                <s.icon className="h-4 w-4" strokeWidth={1.8} />
+              </span>
+              <span className={s.done ? "text-xs font-semibold text-ink" : "text-xs text-muted"}>{s.label}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+
       <div className="mt-10 rounded-lg border border-line bg-white p-6 sm:p-8">
         <ul className="divide-y divide-line">
           {order!.items.map((i) => {
             const cfg = i.customConfig as { items?: { name: string; qty: number }[] } | null;
             return (
-              <li key={i.id} className="flex items-center justify-between gap-4 py-3">
-                <div>
-                  <p className="text-sm font-medium text-ink">{i.name}</p>
+              <li key={i.id} className="flex items-center gap-4 py-4 first:pt-0">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-line bg-cream">
+                  {i.imageUrl && <Image src={i.imageUrl} alt="" fill sizes="64px" className="object-cover" />}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-[1.05rem] leading-snug text-ink">{i.name}</p>
                   {i.variantLabel && <p className="text-xs text-muted">{i.variantLabel}</p>}
                   {i.isCustom && cfg?.items?.length ? (
                     <p className="text-xs text-violet">
@@ -410,38 +481,31 @@ export default async function OrderPage({
         )}
       </div>
 
-      {/* timeline */}
-      <div className="mt-8 flex items-center justify-between rounded-lg border border-line bg-cream/50 px-6 py-5">
-        {[
-          { icon: CheckCircle2, label: fr ? "Confirmée" : "Confirmed", done: paid },
-          {
-            icon: Package,
-            label: fr ? "Préparée" : "Packed",
-            done: ["PROCESSING", "FULFILLED", "SHIPPED", "DELIVERED"].includes(order!.status),
-          },
-          {
-            icon: Truck,
-            label: fr ? "Expédiée" : "Shipped",
-            done: ["SHIPPED", "DELIVERED"].includes(order!.status),
-          },
-          { icon: Home, label: fr ? "Livrée" : "Delivered", done: order!.status === "DELIVERED" },
-        ].map((s, i) => (
-          <div key={i} className="flex flex-1 flex-col items-center gap-1.5 text-center">
-            <s.icon className={s.done ? "h-5 w-5 text-violet-deep" : "h-5 w-5 text-line-strong"} />
-            <span className={s.done ? "text-xs font-medium text-ink" : "text-xs text-muted"}>
-              {s.label}
-            </span>
-          </div>
-        ))}
-      </div>
+      {nextSteps.length > 0 && (
+        <div className="mt-8 rounded-lg bg-cream p-6 sm:p-8">
+          <p className="caps">{fr ? "La suite" : "What happens next"}</p>
+          <ol className="mt-5 grid gap-6 sm:grid-cols-3">
+            {nextSteps.map((n) => (
+              <li key={n.title}>
+                <n.icon className="h-5 w-5 text-violet-deep" strokeWidth={1.6} />
+                <p className="mt-3 font-semibold text-ink">{n.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{n.sub}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
 
       <p className="mt-4 text-center text-xs text-muted">
         {fr ? "Commandée le" : "Placed"} {formatDate(order!.createdAt, fr ? "fr-CA" : "en-CA")}
       </p>
 
-      <div className="mt-8 text-center">
-        <Link href="/baskets" className="btn btn-outline">
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link href="/baskets" className="btn btn-primary">
           {fr ? "Continuer vos achats" : "Continue shopping"}
+        </Link>
+        <Link href="/contact" className="btn btn-outline">
+          {fr ? "Une question ? Écrivez-nous" : "A question? Contact us"}
         </Link>
       </div>
     </div>

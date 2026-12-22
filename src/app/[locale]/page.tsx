@@ -12,7 +12,6 @@ import { CUSTOM_BUILDER_ENABLED } from "@/lib/features";
 import { TheWay } from "@/components/home/TheWay";
 import { Corporate } from "@/components/home/Corporate";
 import { Atelier } from "@/components/home/Atelier";
-import { Reviews } from "@/components/home/Reviews";
 import { GoogleReviews } from "@/components/home/GoogleReviews";
 import { Journal } from "@/components/home/Journal";
 import { Faq } from "@/components/home/Faq";
@@ -130,8 +129,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <GiftFinderBar />
       <Collection tabs={tabs} />
       {/* Proof straight after the baskets, while someone is still deciding.
-          The on-site <Reviews /> further down only renders once reviews are
-          approved in the admin. */}
+          One section for both sources: Google's reviews, then the ones left on
+          this site once some are approved in the admin. */}
       <GoogleReviews />
       {/* Looks to start from, for someone who knows the occasion but not the
           design. Sits directly above the request band it leads into. */}
@@ -142,7 +141,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <TheWay />
       <Corporate />
       <Atelier />
-      <Reviews />
       <Journal />
       <Faq limit={6} />
     </>

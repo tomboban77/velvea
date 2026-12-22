@@ -22,7 +22,7 @@ export default async function ArticlesPage() {
           {articles.map((a) => (
             <Card key={a.id} className="!p-0">
               <Link href={`/admin/articles/${a.id}`} className="flex items-center gap-4 p-4">
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <p className="font-medium text-ink">{t(a.title, "en")}</p>
                   <p className="text-xs text-muted">{a.category.toLowerCase()} · /{a.slug} · {formatDate(a.updatedAt)}</p>
                 </div>

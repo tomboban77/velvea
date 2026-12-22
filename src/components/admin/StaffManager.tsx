@@ -64,23 +64,23 @@ export function StaffManager({ users, currentUserId }: { users: StaffUser[]; cur
         <p className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-line bg-shell">
+      <div className="overflow-x-auto rounded-2xl border border-line bg-shell">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-line bg-cream/50 text-left text-xs uppercase tracking-wider text-muted">
-              <th className="px-5 py-3 font-medium">Person</th>
-              <th className="px-3 py-3 font-medium">Joined</th>
+              <th className="px-4 py-3 font-medium sm:px-5">Person</th>
+              <th className="hidden px-3 py-3 font-medium sm:table-cell">Joined</th>
               <th className="px-3 py-3 font-medium">Role</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             {users.map((u) => (
               <tr key={u.id} className="hover:bg-cream/30">
-                <td className="px-5 py-3">
+                <td className="px-4 py-3 sm:px-5">
                   <p className="font-medium text-ink">{u.name || "—"}</p>
-                  <p className="text-xs text-muted">{u.email}</p>
+                  <p className="break-all text-xs text-muted">{u.email}</p>
                 </td>
-                <td className="px-3 py-3 text-muted">{formatDate(u.createdAt)}</td>
+                <td className="hidden px-3 py-3 text-muted sm:table-cell">{formatDate(u.createdAt)}</td>
                 <td className="px-3 py-3">
                   {u.id === currentUserId ? (
                     <Badge tone="iris">You · {u.role}</Badge>

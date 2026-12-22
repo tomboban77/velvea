@@ -61,7 +61,10 @@ export default async function PriceLogPage({
         />
       ) : (
         <Card>
-          <table className="w-full text-sm">
+          {/* Six columns do not fit a phone; the table scrolls sideways inside
+              the card instead of stretching the whole page. */}
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="border-b border-line text-left text-xs uppercase tracking-wider text-muted">
                 <th className="pb-2 font-medium">When</th>
@@ -97,6 +100,7 @@ export default async function PriceLogPage({
               ))}
             </tbody>
           </table>
+          </div>
           {pages > 1 && (
             <div className="mt-4 flex items-center justify-between text-sm text-muted">
               <span>
