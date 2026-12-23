@@ -25,13 +25,13 @@ export type GoogleReview = {
 };
 
 /** The figures Google shows at the top of the profile. */
-export const GOOGLE_RATING = { average: 5.0, count: 35 };
+export const GOOGLE_RATING = { average: 5.0, count: 37 };
 
 /**
  * The carousel shows these in this order, so the list is the running order:
  * the owner picks which reviews lead. The first seven are from 29 Oct 2026;
  * the next five were added 8 Nov 2026, five more on 14 Nov 2026, six on
- * 22 Nov 2026, five on 29 Nov 2026, two on 5 Dec 2026, two on 9 Dec 2026, one on 13 Dec 2026, two on 20 Dec 2026 and one on 21 Dec 2026, each time to the end of the list. Names Google shows in
+ * 22 Nov 2026, five on 29 Nov 2026, two on 5 Dec 2026, two on 9 Dec 2026, one on 13 Dec 2026, two on 20 Dec 2026, one on 21 Dec 2026 and two on 23 Dec 2026, each time to the end of the list. Names Google shows in
  * capitals or lowercase (PRACHI PAL, ADARSH REDDY, angela binny, keshav yadav, shradhdha parekh) are written in
  * normal case so the cards match.
  */
@@ -265,5 +265,21 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     date: "2026-12-21",
     rating: 5,
     text: "The products were delivered wonderfully! They met all of our requests in a very short time. Great job, highly recommended!",
+  },
+  // Posted 22 and 23 Dec 2026. Matilda's names no product; the owner said the
+  // order was the Cozy New Beginnings Housewarming Basket, which is where the
+  // on-site copy lives. "Realtor" is part of the name Google shows for her.
+  {
+    author: "Priyanka Kaundal",
+    date: "2026-12-22",
+    rating: 5,
+    product: "Blush & Bloom Luxury Spa Gift Basket",
+    text: "Got the Blush & Bloom hamper for my friend's birthday and she absolutely loved it! So glad I went with this one.",
+  },
+  {
+    author: "Matilda Nestoroska Realtor",
+    date: "2026-12-23",
+    rating: 5,
+    text: "I ordered a gift basket and needed it very fast. Even though it is busy Christmas season, they managed to deliver it on time. My clients were impressed with the gift basket too. I love that I was able to choose my own price range, what I want in the basket, and they sent the picture of the product first, before delivering. Velvea stands out from all those online gift basket stores. Highly recommending it.",
   },
 ];

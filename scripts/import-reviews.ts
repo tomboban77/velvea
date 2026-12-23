@@ -230,6 +230,14 @@ const REVIEWS: Row[] = [
   // name Google shows. The review names no product; the owner said they bought
   // this basket. Posted 21 Dec ("15 hours ago" on a screenshot sent late that day).
   { product: "Blush & Bliss Gift Basket", author: "Egemen Buckingham Steel Design Inc.", rating: 5, date: "2026-12-21", body: "The products were delivered wonderfully! They met all of our requests in a very short time. Great job, highly recommended!" },
+
+  // Fifteenth list, supplied 23 Dec 2026 from the Google profile. Priyanka's
+  // names the Blush & Bloom hamper; Matilda's names no product and the owner
+  // said she ordered this housewarming basket. Dates are the day posted on
+  // Google, worked out from "17 hours ago" and "10 mins ago" on screenshots
+  // sent late morning on 23 Dec. "Realtor" is part of Matilda's Google name.
+  { product: "Blush & Bloom Luxury Spa Gift Basket", author: "Priyanka Kaundal", rating: 5, date: "2026-12-22", body: "Got the Blush & Bloom hamper for my friend's birthday and she absolutely loved it! So glad I went with this one." },
+  { product: "Cozy New Beginnings Housewarming Basket", author: "Matilda Nestoroska Realtor", rating: 5, date: "2026-12-23", body: "I ordered a gift basket and needed it very fast. Even though it is busy Christmas season, they managed to deliver it on time. My clients were impressed with the gift basket too. I love that I was able to choose my own price range, what I want in the basket, and they sent the picture of the product first, before delivering. Velvea stands out from all those online gift basket stores. Highly recommending it." },
 ];
 
 /** Case, accents, "&" vs "and" and punctuation should not block a match. */

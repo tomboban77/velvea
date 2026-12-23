@@ -395,6 +395,31 @@ describe("buildRobots", () => {
     expect(rule.disallow).not.toContain("/search");
     expect(robots.sitemap).toBe(`${ORIGIN}/sitemap.xml`);
   });
+
+  // The whole point of the second group is that it names training crawlers
+  // only. One search or user-fetch token slipping in would silently remove the
+  // shop from that assistant's answers.
+  it("refuses AI training crawlers without naming any search or answer crawler", () => {
+    const rules = buildRobots(ORIGIN).rules as { userAgent: string | string[]; disallow?: string | string[] }[];
+    const blocked = rules.filter((r) => r.disallow === "/").flatMap((r) => r.userAgent);
+    expect(blocked).toEqual(expect.arrayContaining(["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"]));
+    for (const keep of [
+      "*",
+      "Googlebot",
+      "Bingbot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "Claude-SearchBot",
+      "Claude-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Applebot",
+      "Meta-WebIndexer",
+      "facebookexternalhit",
+    ]) {
+      expect(blocked).not.toContain(keep);
+    }
+  });
 });
 
 describe("recipient titles", () => {

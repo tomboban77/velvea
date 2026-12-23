@@ -9,7 +9,7 @@ const EN = {
   eyebrow: "Legal",
   title: "Terms of Service",
   intro: "These terms govern purchases from Velvea and use of velvea.ca. Please read them before placing an order.",
-  lastUpdated: "Last updated: December 20, 2026",
+  lastUpdated: "Last updated: December 23, 2026",
 
   whoH: "Who we are",
   whoA: "Velvea is a gift-basket studio based at ",
@@ -74,6 +74,11 @@ const EN = {
   siteH: "Our website and content",
   siteP:
     "The text, photographs, designs and branding on velvea.ca belong to Velvea or our licensors and may not be copied or used commercially without our written permission. We try to keep the site accurate and available, but it is provided as is and we do not guarantee uninterrupted access.",
+  // Names scraping explicitly and disclaims the brands inside the baskets: we
+  // sell other makers' products, so a blanket "everything here is ours" would
+  // be untrue.
+  siteP2:
+    "You may not use automated tools to copy or extract our product photographs, descriptions or other content in bulk, or use them to train software, without our written permission, except as the law allows. Search engines and assistants that follow our robots.txt file are welcome. The brand names, trademarks and packaging of the products in our baskets belong to their respective owners.",
 
   liabilityH: "Limitation of liability",
   liabilityP:
@@ -99,7 +104,7 @@ const FR: typeof EN = {
   title: "Conditions d'utilisation",
   intro:
     "Les présentes conditions régissent les achats effectués auprès de Velvea et l'utilisation de velvea.ca. Veuillez les lire avant de passer une commande.",
-  lastUpdated: "Dernière mise à jour : 20 décembre 2026",
+  lastUpdated: "Dernière mise à jour : 23 décembre 2026",
 
   whoH: "Qui nous sommes",
   whoA: "Velvea est un atelier de paniers-cadeaux situé au ",
@@ -160,6 +165,8 @@ const FR: typeof EN = {
   siteH: "Notre site Web et son contenu",
   siteP:
     "Les textes, photographies, designs et éléments de marque figurant sur velvea.ca appartiennent à Velvea ou à ses concédants de licence et ne peuvent être copiés ni utilisés à des fins commerciales sans notre permission écrite. Nous nous efforçons de garder le site exact et accessible, mais il est fourni tel quel et nous ne garantissons pas un accès ininterrompu.",
+  siteP2:
+    "Il est interdit d'utiliser des outils automatisés pour copier ou extraire en masse nos photographies de produits, nos descriptions ou tout autre contenu, ou de s'en servir pour entraîner un logiciel, sans notre permission écrite, sauf dans la mesure permise par la loi. Les moteurs de recherche et les assistants qui respectent notre fichier robots.txt sont les bienvenus. Les noms de marque, les marques de commerce et les emballages des produits contenus dans nos paniers appartiennent à leurs propriétaires respectifs.",
 
   liabilityH: "Limitation de responsabilité",
   liabilityP:
@@ -248,6 +255,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
       <h2>{c.siteH}</h2>
       <p>{c.siteP}</p>
+      <p>{c.siteP2}</p>
 
       <h2>{c.liabilityH}</h2>
       <p>{c.liabilityP}</p>

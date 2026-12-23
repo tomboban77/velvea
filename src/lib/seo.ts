@@ -752,6 +752,30 @@ export function buildSitemap(input: {
  * carry their own noindex for any crawler that ignores robots.txt. `/search`
  * is deliberately not listed: it is noindex, and blocking it would hide that.
  */
+/**
+ * Crawlers whose only job is collecting text and images to train AI models.
+ * Each vendor documents these as separate from its search and answer crawlers
+ * (checked against their published pages on 23 Dec 2026), so refusing them
+ * costs no visibility in ChatGPT, Claude, Google, Siri, Meta AI or Perplexity.
+ *
+ * Never add the search or user-requested fetchers here: OAI-SearchBot,
+ * ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User,
+ * Applebot, Meta-WebIndexer, facebookexternalhit (link previews), Googlebot,
+ * Bingbot. Blocking any of those removes Velvea from that product's answers.
+ *
+ * robots.txt is a request, not a lock. A scraper that ignores it is a job for
+ * the Vercel Firewall, not this list.
+ */
+export const AI_TRAINING_CRAWLERS = [
+  "GPTBot", // OpenAI model training
+  "ClaudeBot", // Anthropic model training
+  "Google-Extended", // Gemini training opt-out token; Google Search does not read it
+  "Applebot-Extended", // Apple model training opt-out token; Applebot search unaffected
+  "meta-externalagent", // Meta model training
+  "CCBot", // Common Crawl, the archive most training sets are built from
+  "Bytespider", // ByteDance model training
+];
+
 export function buildRobots(origin: string): MetadataRoute.Robots {
   const locales = ["", "/fr"];
   const privatePaths = ["/admin", "/api/", "/checkout", "/account", "/order/"];
@@ -762,6 +786,7 @@ export function buildRobots(origin: string): MetadataRoute.Robots {
         allow: "/",
         disallow: locales.flatMap((prefix) => privatePaths.map((p) => `${prefix}${p}`)),
       },
+      { userAgent: AI_TRAINING_CRAWLERS, disallow: "/" },
     ],
     sitemap: `${origin}/sitemap.xml`,
     host: origin,

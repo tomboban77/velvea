@@ -204,6 +204,11 @@ export function ProductDetail({
                     fill
                     priority
                     sizes="(max-width:1023px) 100vw, 55vw"
+                    // Casual-copy deterrent on product photos only: no drag-out and
+                    // no image context menu. Right-click and text selection stay
+                    // normal everywhere else, and screenshots cannot be stopped.
+                    draggable={false}
+                    onContextMenu={(e) => e.preventDefault()}
                     className="anim-fade object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                   />
                   <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition-opacity duration-300 lg:opacity-0 lg:group-hover:opacity-100">
@@ -680,6 +685,10 @@ export function ProductDetail({
               alt={product.images[activeImg].alt || product.name}
               fill
               sizes="86vw"
+              // Deterrent only (see the gallery image above): stops drag-to-desktop
+              // and "Save image as" on the full-size photo, nothing more.
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
               className="object-contain"
             />
           </figure>

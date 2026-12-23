@@ -37,7 +37,11 @@ export async function uploadImage(
   const res = await cloudinary.uploader.upload(dataUri, {
     folder,
     resource_type: "image",
-    transformation: [{ quality: "auto", fetch_format: "auto" }],
+    // The stored asset is the public one (its URL is in the page, JSON-LD and
+    // OG tags), so cap it: 2000px covers the lightbox on a high-density screen
+    // and keeps print-resolution originals off the internet. "limit" never
+    // upscales a smaller photo.
+    transformation: [{ width: 2000, height: 2000, crop: "limit", quality: "auto", fetch_format: "auto" }],
   });
   return {
     url: res.secure_url,
